@@ -81,27 +81,21 @@ The grid also keeps a square card, “More articles to come as I expand my resea
 
 ## Projects page
 
-`/projects` lists Wanderquest, We The Pixies, MARSworx, HerAI, and Laviart Interiors. The copy and any real website link live in `src/data/projects.ts`. Leave `url` as `""` until you have a real address. The button then says the link is coming soon and does not invent one.
+`/projects` lists Wanderquest, We The Pixies, HerAI, Knee MRI Abnormality Detection, and the Interactive Wedding Invitation. MARSworx and Laviart Interiors stay on the homepage Experience timeline. The copy and links live in `src/data/projects.ts` as a `links` array of `{ label, url }`. Leave `links` empty until you have a real address. The modal then says the link is coming soon and does not invent one.
 
-Each project modal has three image slots. Drop a JPG, PNG, or WebP into `public/images/projects/` using these names and the slot fills in on the next build:
+Each project modal has three image slots. Drop a JPG, PNG, or WebP into `public/images/projects/` using these names and the slot fills in on the next build. Wanderquest and We The Pixies already have images.
 
 | File | Slot |
 | --- | --- |
-| `public/images/projects/wanderquest-1.jpg` | Wanderquest mockup 1 |
-| `public/images/projects/wanderquest-2.jpg` | Wanderquest mockup 2 |
-| `public/images/projects/wanderquest-3.jpg` | Map / challenges screen |
-| `public/images/projects/pixies-1.jpg` | Gameplay screenshot |
-| `public/images/projects/pixies-2.jpg` | UI screenshot |
-| `public/images/projects/pixies-3.jpg` | World screenshot |
-| `public/images/projects/marsworx-1.jpg` | Product screenshot |
-| `public/images/projects/marsworx-2.jpg` | Blazor screen |
-| `public/images/projects/marsworx-3.jpg` | Test workflow |
+| `public/images/projects/wanderquest-1.jpg` | WanderQuest challenges |
+| `public/images/projects/wanderquest-2.jpg` | WanderQuest challenge detail |
+| `public/images/projects/wanderquest-3.jpg` | WanderQuest leaderboard |
+| `public/images/projects/wethepixies-1.jpg` | We The Pixies homepage |
+| `public/images/projects/wethepixies-2.jpg` | Legacy and latest posts |
+| `public/images/projects/wethepixies-3.jpg` | Site artwork |
 | `public/images/projects/herai-1.jpg` | Workshop photo |
 | `public/images/projects/herai-2.jpg` | Session slide |
 | `public/images/projects/herai-3.jpg` | Community moment |
-| `public/images/projects/laviart-1.jpg` | Homepage screenshot |
-| `public/images/projects/laviart-2.jpg` | Interiors page |
-| `public/images/projects/laviart-3.jpg` | Mobile view |
 | `public/images/projects/knee-mri-1.jpg` | MRI preprocessing visual |
 | `public/images/projects/knee-mri-2.jpg` | Model experiment visual |
 | `public/images/projects/knee-mri-3.jpg` | Evaluation visual |

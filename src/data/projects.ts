@@ -1,6 +1,12 @@
 export type ProjectMockup = {
   file: string;
   label: string;
+  alt: string;
+};
+
+export type ProjectLink = {
+  label: string;
+  url: string;
 };
 
 export type Project = {
@@ -13,9 +19,8 @@ export type Project = {
   story: string;
   workedOn: string[];
   mockups: ProjectMockup[];
-  /** Real https URL, or "" until one exists. Do not invent a link. */
-  url: string;
-  ctaLabel: string;
+  /** Real https links only. Leave the array empty when there is no public URL. */
+  links: ProjectLink[];
 };
 
 /**
@@ -26,26 +31,41 @@ export const projects: Project[] = [
   {
     id: "wanderquest",
     title: "Wanderquest – Travel Challenge App",
-    eyebrow: "Co-founder & product design · Flutter",
+    eyebrow: "Co-founder · UI/UX · Flutter",
     summary:
-      "A concept app that turns exploring cities into interactive challenges: maps, prompts, and rewards, built with Flutter and Firebase.",
+      "A travel challenge app I co-founded. I led the UI/UX design, and I built the social feed and the challenges.",
     tags: ["Flutter", "Firebase", "UI/UX", "Product design"],
-    subtitle: "A concept app that turns trips into playful travel challenges, built in collaboration with a colleague.",
+    subtitle: "Co-founded with a collaborator, with shared product decisions and my UI/UX design.",
     story:
-      "I co-created WanderQuest with a colleague — we worked together on the business idea, branding, marketing strategy, and the app itself. Our goal was to help travelers discover cities through curated challenges, rewards, and point-based progress.",
+      "I co-founded WanderQuest, and we made the product decisions together. I led the UI/UX design for the app, and I was primarily responsible for building and coding the social feed and the challenges.",
     workedOn: [
-      "Defining the business idea and core user flows.",
-      "Designing the experience and visual direction.",
-      "Building the cross-platform app with Flutter and Firebase.",
-      "Supporting marketing copy and landing page content.",
+      "Co-founded the app and made product decisions collaboratively.",
+      "Led UI/UX design for the app.",
+      "Built and coded the social feed and challenges features.",
     ],
     mockups: [
-      { file: "wanderquest-1.jpg", label: "Add WanderQuest mockup 1" },
-      { file: "wanderquest-2.jpg", label: "Add WanderQuest mockup 2" },
-      { file: "wanderquest-3.jpg", label: "Add map/challenges screen" },
+      {
+        file: "wanderquest-1.jpg",
+        label: "Challenges",
+        alt: "WanderQuest challenges list on iPhone",
+      },
+      {
+        file: "wanderquest-2.jpg",
+        label: "A challenge",
+        alt: "WanderQuest challenge detail on iPhone",
+      },
+      {
+        file: "wanderquest-3.jpg",
+        label: "Leaderboard",
+        alt: "WanderQuest leaderboard on iPhone",
+      },
     ],
-    url: "",
-    ctaLabel: "View WanderQuest website",
+    links: [
+      {
+        label: "View on App Store",
+        url: "https://apps.apple.com/ca/app/wanderquest/id6473301591",
+      },
+    ],
   },
   {
     id: "pixies",
@@ -63,82 +83,45 @@ export const projects: Project[] = [
       "Building those pieces with TypeScript, Vue.js, and Phaser 3.",
     ],
     mockups: [
-      { file: "pixies-1.jpg", label: "Add gameplay screenshot" },
-      { file: "pixies-2.jpg", label: "Add UI screenshot" },
-      { file: "pixies-3.jpg", label: "Add world screenshot" },
+      {
+        file: "wethepixies-1.jpg",
+        label: "Homepage",
+        alt: "We The Pixies homepage, with the header and Play scene",
+      },
+      {
+        file: "wethepixies-2.jpg",
+        label: "Legacy and news",
+        alt: "We The Pixies Legacy introduction and latest posts",
+      },
+      {
+        file: "wethepixies-3.jpg",
+        label: "Site artwork",
+        alt: "We The Pixies title artwork from the site",
+      },
     ],
-    url: "",
-    ctaLabel: "Project link",
-  },
-  {
-    id: "marsworx",
-    title: "MARSworx – Full-Stack & QA Automation",
-    eyebrow: "Junior software developer · C# / .NET",
-    summary:
-      "Full-stack features and cloud workflows, plus automated UI and component tests, for a Calgary product team.",
-    tags: ["C#", ".NET", "Blazor", "Azure Functions", "Selenium", "bUnit"],
-    subtitle: "Full-stack features, Azure workflows, and automated test suites in Calgary.",
-    story:
-      "At MARSworx I built full-stack features and cloud workflows with C#, .NET, Blazor WebAssembly, and Azure Functions, and I built automated UI and component test suites with Selenium WebDriver and bUnit.",
-    workedOn: [
-      "Building full-stack features with C#, .NET, and Blazor WebAssembly.",
-      "Building cloud workflows with Azure Functions.",
-      "Writing automated UI tests with Selenium WebDriver.",
-      "Writing component tests with bUnit.",
-    ],
-    mockups: [
-      { file: "marsworx-1.jpg", label: "Add product screenshot" },
-      { file: "marsworx-2.jpg", label: "Add Blazor screen" },
-      { file: "marsworx-3.jpg", label: "Add test workflow" },
-    ],
-    url: "",
-    ctaLabel: "Company site",
+    links: [{ label: "Visit We The Pixies", url: "https://wethepixies.net/" }],
   },
   {
     id: "herai",
     title: "HerAI: Women in AI/ML",
-    eyebrow: "Vice president of technology · Workshops",
+    eyebrow: "Vice president of technology · AWS Amplify",
     summary:
-      "Technical AI/ML workshops and community initiatives, led as Vice President of Technology.",
-    tags: ["AI/ML", "Workshops", "Community"],
-    subtitle: "Hands-on AI/ML workshops for the HerAI community.",
+      "Technical AI/ML workshops for the community, and the AWS Amplify setup for HerAI, led as Vice President of Technology.",
+    tags: ["AI/ML", "Workshops", "Community", "AWS Amplify"],
+    subtitle: "Workshops for the HerAI community, and charge of AWS Amplify.",
     story:
-      "As Vice President of Technology at HerAI: Women in AI/ML, I organize and lead technical AI/ML workshops for the community.",
+      "As Vice President of Technology at HerAI: Women in AI/ML, I organize and lead technical AI/ML workshops. I am also in charge of AWS Amplify for HerAI.",
     workedOn: [
+      "Taking charge of AWS Amplify for HerAI.",
       "Organizing technical AI/ML workshops.",
       "Leading hands-on sessions for the community.",
-      "Supporting HerAI’s technology programming as VP of Technology.",
     ],
     mockups: [
-      { file: "herai-1.jpg", label: "Add workshop photo" },
-      { file: "herai-2.jpg", label: "Add session slide" },
-      { file: "herai-3.jpg", label: "Add community moment" },
+      { file: "herai-1.jpg", label: "Add workshop photo", alt: "HerAI workshop photo" },
+      { file: "herai-2.jpg", label: "Add session slide", alt: "HerAI session slide" },
+      { file: "herai-3.jpg", label: "Add community moment", alt: "HerAI community moment" },
     ],
-    url: "",
-    ctaLabel: "HerAI website",
-  },
-  {
-    id: "laviart",
-    title: "Laviart Interiors",
-    eyebrow: "Freelance web developer · WordPress",
-    summary:
-      "WordPress web development and digital customer experience for a Calgary interiors studio.",
-    tags: ["WordPress", "Customer experience"],
-    subtitle: "WordPress development and the digital customer experience, freelance in Calgary.",
-    story:
-      "I freelance as a web developer for Laviart Interiors in Calgary, building the WordPress site and shaping the digital customer experience.",
-    workedOn: [
-      "WordPress web development.",
-      "Shaping the digital customer experience.",
-      "Freelance delivery for a Calgary interiors studio.",
-    ],
-    mockups: [
-      { file: "laviart-1.jpg", label: "Add homepage screenshot" },
-      { file: "laviart-2.jpg", label: "Add interiors page" },
-      { file: "laviart-3.jpg", label: "Add mobile view" },
-    ],
-    url: "",
-    ctaLabel: "View website",
+    links: [{ label: "Visit HerAI", url: "https://herai-ucalgary.ca/#/" }],
   },
   {
     id: "knee-mri",
@@ -156,13 +139,20 @@ export const projects: Project[] = [
       "Evaluating how those models behaved, without treating the result as a diagnosis.",
     ],
     mockups: [
-      { file: "knee-mri-1.jpg", label: "Add MRI preprocessing visual" },
-      { file: "knee-mri-2.jpg", label: "Add model experiment visual" },
-      { file: "knee-mri-3.jpg", label: "Add evaluation visual" },
+      { file: "knee-mri-1.jpg", label: "Add MRI preprocessing visual", alt: "Knee MRI preprocessing visual" },
+      { file: "knee-mri-2.jpg", label: "Add model experiment visual", alt: "Knee MRI model experiment visual" },
+      { file: "knee-mri-3.jpg", label: "Add evaluation visual", alt: "Knee MRI evaluation visual" },
     ],
-    // Optional: set a real https URL when there is one. Leave empty otherwise.
-    url: "",
-    ctaLabel: "Project link",
+    links: [
+      {
+        label: "Training & Augmentation (Kaggle)",
+        url: "https://www.kaggle.com/code/anabindiu/cristina-training-augmentation",
+      },
+      {
+        label: "Fracture & MCL Label Review (Kaggle)",
+        url: "https://www.kaggle.com/code/anabindiu/cristina-fracture-mcl-label-review",
+      },
+    ],
   },
   {
     id: "wedding",
@@ -180,12 +170,16 @@ export const projects: Project[] = [
       "Laying out event details so they stay clear on small screens.",
     ],
     mockups: [
-      { file: "wedding-1.jpg", label: "Add invitation hero" },
-      { file: "wedding-2.jpg", label: "Add event details screen" },
-      { file: "wedding-3.jpg", label: "Add interactive flow" },
+      { file: "wedding-1.jpg", label: "Add invitation hero", alt: "Wedding invitation hero" },
+      { file: "wedding-2.jpg", label: "Add event details screen", alt: "Wedding invitation event details" },
+      { file: "wedding-3.jpg", label: "Add interactive flow", alt: "Wedding invitation interactive flow" },
     ],
-    url: "https://github.com/anabindiu/maria-flaviu-s-wedding-pages",
-    ctaLabel: "View on GitHub",
+    links: [
+      {
+        label: "View on GitHub",
+        url: "https://github.com/anabindiu/maria-flaviu-s-wedding-pages",
+      },
+    ],
   },
 ];
 

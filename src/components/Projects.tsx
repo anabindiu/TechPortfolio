@@ -246,7 +246,10 @@ export function Projects() {
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
-  const href = safeUrl(project.url);
+  const links = project.links.flatMap((link) => {
+    const href = safeUrl(link.url);
+    return href ? [{ label: link.label, href }] : [];
+  });
 
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -276,7 +279,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative my-auto w-full max-w-3xl rounded-[24px] bg-white px-6 py-7 shadow-lift sm:px-8 sm:py-8"
+        className="relative my-auto w-full max-w-5xl rounded-[24px] bg-white px-6 py-7 shadow-lift sm:px-8 sm:py-8"
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -297,7 +300,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         <ul className="mt-6 grid gap-3 sm:grid-cols-3">
           {project.mockups.map((slot) => (
             <li key={slot.file}>
-              <MockupSlot file={slot.file} label={slot.label} />
+              <MockupSlot file={slot.file} label={slot.label} alt={slot.alt} />
             </li>
           ))}
         </ul>
@@ -309,29 +312,29 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           ))}
         </ul>
 
-        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <ul className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <li key={tag} className="rounded-full bg-[#FDF0F5] px-3 py-1 text-sm font-medium text-[#9a4d6c]">
-                {tag}
-              </li>
-            ))}
-          </ul>
-          {href ? (
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#d4537c] px-4 py-2.5 text-sm font-semibold text-white"
-            >
-              <span aria-hidden="true">↗</span>
-              {project.ctaLabel}
-            </a>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <li key={tag} className="rounded-full bg-[#FDF0F5] px-3 py-1 text-sm font-medium text-[#9a4d6c]">
+              {tag}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
+          {links.length > 0 ? (
+            links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#d4537c] px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                <span aria-hidden="true">↗</span>
+                {link.label}
+              </a>
+            ))
           ) : (
-            <span
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#f3d0dc] px-4 py-2.5 text-sm font-semibold text-[#7a3158]"
-              title="Add a real URL in src/data/projects.ts"
-            >
+            <span className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#f3d0dc] px-4 py-2.5 text-sm font-semibold text-[#7a3158]">
               Link coming soon
             </span>
           )}
@@ -345,9 +348,9 @@ function CardPreview({ project }: { project: Project }) {
   const first = project.mockups[0];
   const src = first ? projectImage(first.file) : null;
   return (
-    <span className="block h-44 overflow-hidden rounded-2xl bg-[#FDF0F5] sm:h-52">
+    <span className="flex h-72 items-center justify-center overflow-hidden rounded-2xl bg-[#F7F1F4] sm:h-80">
       {src ? (
-        <img src={src} alt="" className="h-full w-full object-cover" />
+        <img src={src} alt="" className="max-h-full max-w-full object-contain" />
       ) : (
         <span className="flex h-full items-center justify-center px-6 text-center text-sm text-[#c48aa3]">
           {first?.label ?? "Add a project visual"}
@@ -357,11 +360,15 @@ function CardPreview({ project }: { project: Project }) {
   );
 }
 
-function MockupSlot({ file, label }: { file: string; label: string }) {
+function MockupSlot({ file, label, alt }: { file: string; label: string; alt: string }) {
   const src = projectImage(file);
   return (
-    <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-[#FDF0F5] px-3 text-center text-sm text-[#c48aa3]">
-      {src ? <img src={src} alt="" className="h-full w-full object-cover" /> : label}
+    <div className="flex min-h-36 items-center justify-center overflow-hidden rounded-2xl bg-[#F7F1F4] p-2 text-center text-sm text-[#c48aa3]">
+      {src ? (
+        <img src={src} alt={alt} className="max-h-[28rem] max-w-full rounded-xl" />
+      ) : (
+        <span className="flex h-36 items-center px-3">{label}</span>
+      )}
     </div>
   );
 }
