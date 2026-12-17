@@ -80,7 +80,6 @@ export function Projects() {
       scrollLeft: scroller.scrollLeft,
       moved: false,
     };
-    scroller.setPointerCapture(event.pointerId);
   }
 
   function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
@@ -88,7 +87,11 @@ export function Projects() {
     const scroller = scrollerRef.current;
     if (!scroller) return;
     const delta = event.clientX - drag.current.startX;
-    if (Math.abs(delta) > 6) drag.current.moved = true;
+    if (Math.abs(delta) <= 12) return;
+    drag.current.moved = true;
+    if (!scroller.hasPointerCapture(event.pointerId)) {
+      scroller.setPointerCapture(event.pointerId);
+    }
     scroller.scrollLeft = drag.current.scrollLeft - delta;
   }
 
@@ -96,6 +99,11 @@ export function Projects() {
     drag.current.active = false;
     if (scrollerRef.current?.hasPointerCapture(event.pointerId)) {
       scrollerRef.current.releasePointerCapture(event.pointerId);
+    }
+    if (drag.current.moved) {
+      window.setTimeout(() => {
+        drag.current.moved = false;
+      }, 0);
     }
   }
 
@@ -246,6 +254,9 @@ export function Projects() {
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [zoom, setZoom] = useState<number | null>(null);
+  const zoomRef = useRef<number | null>(null);
+  zoomRef.current = zoom;
   const links = project.links.flatMap((link) => {
     const href = safeUrl(link.url);
     return href ? [{ label: link.label, href }] : [];
@@ -258,7 +269,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
     const previous = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onCloseRef.current();
+      if (event.key !== "Escape") return;
+      if (zoomRef.current !== null) {
+        setZoom(null);
+        return;
+      }
+      onCloseRef.current();
     };
     document.addEventListener("keydown", onKey);
     const overflow = document.body.style.overflow;
@@ -295,12 +311,18 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           {project.title}
         </h2>
         <p className="mt-3 text-base leading-7 text-[#4a3f55]">{project.subtitle}</p>
-        <p className="mt-4 text-[0.98rem] leading-7 text-[#3f3848]">{project.story}</p>
+        <h3 className="mt-6 font-serif text-xl text-ink">Overview</h3>
+        <p className="mt-3 text-[0.98rem] leading-7 text-[#3f3848]">{project.story}</p>
 
         <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-          {project.mockups.map((slot) => (
+          {project.mockups.map((slot, index) => (
             <li key={slot.file}>
-              <MockupSlot file={slot.file} label={slot.label} alt={slot.alt} />
+              <MockupSlot
+                file={slot.file}
+                label={slot.label}
+                alt={slot.alt}
+                onOpen={() => setZoom(index)}
+              />
             </li>
           ))}
         </ul>
@@ -319,7 +341,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
+        <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap">
           {links.length > 0 ? (
             links.map((link) => (
               <a
@@ -327,7 +349,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#d4537c] px-4 py-2.5 text-sm font-semibold text-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#c44774] px-5 py-3 text-base font-semibold text-white shadow-card"
               >
                 <span aria-hidden="true">↗</span>
                 {link.label}
@@ -340,6 +362,14 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           )}
         </div>
       </div>
+      {zoom !== null && project.mockups[zoom] ? (
+        <ImageZoom
+          file={project.mockups[zoom].file}
+          alt={project.mockups[zoom].alt}
+          label={project.mockups[zoom].label}
+          onClose={() => setZoom(null)}
+        />
+      ) : null}
     </div>
   );
 }
@@ -360,15 +390,75 @@ function CardPreview({ project }: { project: Project }) {
   );
 }
 
-function MockupSlot({ file, label, alt }: { file: string; label: string; alt: string }) {
+function MockupSlot({
+  file,
+  label,
+  alt,
+  onOpen,
+}: {
+  file: string;
+  label: string;
+  alt: string;
+  onOpen: () => void;
+}) {
   const src = projectImage(file);
+  if (!src) {
+    return (
+      <div className="flex h-36 items-center justify-center rounded-2xl bg-[#F7F1F4] px-3 text-center text-sm text-[#c48aa3]">
+        {label}
+      </div>
+    );
+  }
   return (
-    <div className="flex min-h-36 items-center justify-center overflow-hidden rounded-2xl bg-[#F7F1F4] p-2 text-center text-sm text-[#c48aa3]">
-      {src ? (
-        <img src={src} alt={alt} className="max-h-[28rem] max-w-full rounded-xl" />
-      ) : (
-        <span className="flex h-36 items-center px-3">{label}</span>
-      )}
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`View ${label} full size`}
+      className="flex w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F7F1F4] p-2"
+    >
+      <img src={src} alt={alt} className="max-h-72 max-w-full rounded-xl" />
+    </button>
+  );
+}
+
+function ImageZoom({
+  file,
+  alt,
+  label,
+  onClose,
+}: {
+  file: string;
+  alt: string;
+  label: string;
+  onClose: () => void;
+}) {
+  const src = projectImage(file);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+  }, []);
+  if (!src) return null;
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-[#1c1422]/80 p-4"
+      onClick={(event) => {
+        event.stopPropagation();
+        onClose();
+      }}
+    >
+      <div className="relative max-h-[92vh] max-w-5xl" onClick={(event) => event.stopPropagation()}>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close full-size image"
+          className="absolute right-2 top-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl text-[#5c5466]"
+        >
+          ×
+        </button>
+        <img src={src} alt={alt} className="max-h-[88vh] max-w-full rounded-2xl object-contain" />
+        <p className="mt-3 text-center text-sm font-medium text-white">{label}</p>
+      </div>
     </div>
   );
 }

@@ -93,15 +93,17 @@ Each project modal has three image slots. Drop a JPG, PNG, or WebP into `public/
 | `public/images/projects/wethepixies-1.jpg` | We The Pixies homepage |
 | `public/images/projects/wethepixies-2.jpg` | Legacy and latest posts |
 | `public/images/projects/wethepixies-3.jpg` | Site artwork |
-| `public/images/projects/herai-1.jpg` | Workshop photo |
-| `public/images/projects/herai-2.jpg` | Session slide |
-| `public/images/projects/herai-3.jpg` | Community moment |
-| `public/images/projects/knee-mri-1.jpg` | MRI preprocessing visual |
-| `public/images/projects/knee-mri-2.jpg` | Model experiment visual |
-| `public/images/projects/knee-mri-3.jpg` | Evaluation visual |
-| `public/images/projects/wedding-1.jpg` | Invitation hero |
-| `public/images/projects/wedding-2.jpg` | Event details screen |
-| `public/images/projects/wedding-3.jpg` | Interactive flow |
+| `public/images/projects/herai-1.jpg` | HerAI homepage |
+| `public/images/projects/herai-2.jpg` | HerAI mission |
+| `public/images/projects/herai-3.jpg` | HerAI sign-up |
+| `public/images/projects/knee-mri-1.jpg` | Training notebook card |
+| `public/images/projects/knee-mri-2.jpg` | Label review card |
+| `public/images/projects/knee-mri-3.jpg` | No clinical claim |
+| `public/images/projects/wedding-1.jpg` | Invitation seal |
+| `public/images/projects/wedding-2.jpg` | Reception and venue |
+| `public/images/projects/wedding-3.jpg` | Dress code and RSVP |
+
+The wedding invitation’s live site is `https://flaviumariawedding.com/`, from the project README. Knee MRI images are editorial cards for the two public Kaggle notebooks. Kaggle did not serve the notebook pages to an automated browser, so those cards name the notebooks and do not invent scans or scores.
 
 PNG and WebP work with the same base name, for example `wanderquest-1.png`.
 

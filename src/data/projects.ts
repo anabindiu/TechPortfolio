@@ -35,9 +35,9 @@ export const projects: Project[] = [
     summary:
       "A travel challenge app I co-founded. I led the UI/UX design, and I built the social feed and the challenges.",
     tags: ["Flutter", "Firebase", "UI/UX", "Product design"],
-    subtitle: "Co-founded with a collaborator, with shared product decisions and my UI/UX design.",
+    subtitle: "Co-founded, with the UI/UX and the social feed and challenges in my hands.",
     story:
-      "I co-founded WanderQuest, and we made the product decisions together. I led the UI/UX design for the app, and I was primarily responsible for building and coding the social feed and the challenges.",
+      "I co-founded WanderQuest with a collaborator, and we made the product decisions together. The app turns a city into a set of challenges, with a social side for sharing progress. I led the UI/UX design. I was primarily responsible for building and coding the social feed and the challenges.",
     workedOn: [
       "Co-founded the app and made product decisions collaboratively.",
       "Led UI/UX design for the app.",
@@ -74,9 +74,9 @@ export const projects: Project[] = [
     summary:
       "Gameplay and UI for a community recreation of Pixie Hollow, built with TypeScript, Vue.js, and Phaser 3.",
     tags: ["TypeScript", "Vue.js", "Phaser 3"],
-    subtitle: "A community recreation of Pixie Hollow, contributed as a volunteer game developer.",
+    subtitle: "Volunteer gameplay and UI for a community recreation of Pixie Hollow.",
     story:
-      "I contribute gameplay and UI systems to We The Pixies, a community recreation of Pixie Hollow. The work is in TypeScript, Vue.js, and Phaser 3.",
+      "We The Pixies is a community recreation of Pixie Hollow, built by volunteers. I contribute gameplay systems and UI for the project. Those pieces are written in TypeScript, with Vue.js and Phaser 3. It is ongoing community work, not a product I own.",
     workedOn: [
       "Contributing gameplay systems.",
       "Contributing UI systems for the community project.",
@@ -108,18 +108,18 @@ export const projects: Project[] = [
     summary:
       "Technical AI/ML workshops for the community, and the AWS Amplify setup for HerAI, led as Vice President of Technology.",
     tags: ["AI/ML", "Workshops", "Community", "AWS Amplify"],
-    subtitle: "Workshops for the HerAI community, and charge of AWS Amplify.",
+    subtitle: "Workshops for the community, and charge of AWS Amplify.",
     story:
-      "As Vice President of Technology at HerAI: Women in AI/ML, I organize and lead technical AI/ML workshops. I am also in charge of AWS Amplify for HerAI.",
+      "HerAI: Women in AI/ML is a student community at the University of Calgary. As Vice President of Technology, I organize and lead hands-on AI/ML workshops. I am also in charge of AWS Amplify for the HerAI site. The public site introduces the club, its mission, and how students join.",
     workedOn: [
       "Taking charge of AWS Amplify for HerAI.",
       "Organizing technical AI/ML workshops.",
       "Leading hands-on sessions for the community.",
     ],
     mockups: [
-      { file: "herai-1.jpg", label: "Add workshop photo", alt: "HerAI workshop photo" },
-      { file: "herai-2.jpg", label: "Add session slide", alt: "HerAI session slide" },
-      { file: "herai-3.jpg", label: "Add community moment", alt: "HerAI community moment" },
+      { file: "herai-1.jpg", label: "Home", alt: "HerAI homepage, introducing the student club" },
+      { file: "herai-2.jpg", label: "Mission", alt: "HerAI mission: empower, develop, and connect" },
+      { file: "herai-3.jpg", label: "Join", alt: "HerAI member sign-up and site footer" },
     ],
     links: [{ label: "Visit HerAI", url: "https://herai-ucalgary.ca/#/" }],
   },
@@ -130,18 +130,30 @@ export const projects: Project[] = [
     summary:
       "A machine learning project exploring automated detection of knee abnormalities from MRI scans, focused on image preprocessing, model experimentation, and evaluation.",
     tags: ["Python", "Machine Learning", "Medical Imaging", "Computer Vision"],
-    subtitle: "Exploring how MRI scans of the knee can be prepared, modeled, and evaluated.",
+    subtitle: "Two public Kaggle notebooks on preparing and reviewing knee MRI data.",
     story:
-      "This is a machine learning study of knee MRI scans. The work stays with the practical pieces: preparing images, trying models, and evaluating what those models actually do. It does not claim a clinical result.",
+      "This is a machine learning study of knee MRI scans, shared as two public Kaggle notebooks. One notebook is about training and augmentation: preparing images and trying how a model sees them. The other reviews fracture and MCL labels. I do not treat the work as a clinical result, and this page does not publish an accuracy claim.",
     workedOn: [
       "Preparing MRI images so a model can read them.",
       "Experimenting with model approaches for abnormality detection.",
       "Evaluating how those models behaved, without treating the result as a diagnosis.",
     ],
     mockups: [
-      { file: "knee-mri-1.jpg", label: "Add MRI preprocessing visual", alt: "Knee MRI preprocessing visual" },
-      { file: "knee-mri-2.jpg", label: "Add model experiment visual", alt: "Knee MRI model experiment visual" },
-      { file: "knee-mri-3.jpg", label: "Add evaluation visual", alt: "Knee MRI evaluation visual" },
+      {
+        file: "knee-mri-1.jpg",
+        label: "Training notebook",
+        alt: "Editorial card for the Training and Augmentation Kaggle notebook",
+      },
+      {
+        file: "knee-mri-2.jpg",
+        label: "Label review",
+        alt: "Editorial card for the Fracture and MCL label review notebook",
+      },
+      {
+        file: "knee-mri-3.jpg",
+        label: "No clinical claim",
+        alt: "Editorial card noting the knee MRI study makes no clinical claim",
+      },
     ],
     links: [
       {
@@ -161,20 +173,21 @@ export const projects: Project[] = [
     summary:
       "A custom interactive wedding invitation website in TypeScript: a playful, responsive digital invite with event details and interactive flows.",
     tags: ["TypeScript", "Interactive UI", "Front-End", "Responsive Design"],
-    subtitle: "A playful, responsive digital invitation with event details and interactive flows.",
+    subtitle: "A sealed-envelope invitation for Maria and Flaviu, in TypeScript.",
     story:
-      "I designed and built a custom wedding invitation as a small website. It is written in TypeScript, meant to feel playful on a phone, and it carries the event details through interactive flows.",
+      "I designed and built an interactive wedding invitation for Maria and Flaviu as a small TypeScript site. It opens from a sealed envelope, then carries the date, the venue, a dress-code palette, and an RSVP. The page is responsive and can be read in Romanian or English. The live invitation is on the web, and the source is on GitHub.",
     workedOn: [
       "Designing the invitation as a responsive web page.",
       "Building the interactive flows in TypeScript.",
       "Laying out event details so they stay clear on small screens.",
     ],
     mockups: [
-      { file: "wedding-1.jpg", label: "Add invitation hero", alt: "Wedding invitation hero" },
-      { file: "wedding-2.jpg", label: "Add event details screen", alt: "Wedding invitation event details" },
-      { file: "wedding-3.jpg", label: "Add interactive flow", alt: "Wedding invitation interactive flow" },
+      { file: "wedding-1.jpg", label: "The seal", alt: "Wedding invitation envelope, press the seal to begin" },
+      { file: "wedding-2.jpg", label: "Reception and venue", alt: "Wedding invitation reception time and venue" },
+      { file: "wedding-3.jpg", label: "Dress code and RSVP", alt: "Wedding invitation dress code palette and RSVP form" },
     ],
     links: [
+      { label: "Open the invitation", url: "https://flaviumariawedding.com/" },
       {
         label: "View on GitHub",
         url: "https://github.com/anabindiu/maria-flaviu-s-wedding-pages",
