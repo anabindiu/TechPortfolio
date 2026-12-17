@@ -8,6 +8,10 @@ export function Header() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
+      if (window.location.pathname.replace(/\/+$/, "") === "/articles") {
+        setActive("articles");
+        return;
+      }
       const atBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (atBottom) {
@@ -38,14 +42,14 @@ export function Header() {
       }`}
     >
       <a
-        href="#about"
+        href="/#about"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-rose-deep"
       >
         Skip to content
       </a>
       <div className="mx-auto max-w-6xl px-5 pb-4 pt-6 text-center sm:px-6 sm:pt-7">
         <a
-          href="#top"
+          href="/#top"
           className="inline-block font-serif text-[2.15rem] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[2.55rem]"
         >
           {profile.name}
@@ -57,7 +61,7 @@ export function Header() {
               return (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={`/#${item.id}`}
                     aria-current={isActive ? "location" : undefined}
                     className={`inline-flex min-h-11 items-center whitespace-nowrap text-[0.84rem] font-medium transition-colors sm:text-[0.95rem] ${
                       isActive

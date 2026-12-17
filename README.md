@@ -62,6 +62,23 @@ LinkedIn is intentionally unset. The site does not guess a profile address.
 
 Until that value is an `https://www.linkedin.com/...` or `https://linkedin.com/...` profile URL, the button stays visible and does not navigate anywhere.
 
+## Substack and articles
+
+The Articles section links to Ana's publication:
+
+`https://anabindiu.substack.com`
+
+That address is `SUBSTACK_URL` in `src/data/site.ts`. The **Read on Substack** button opens it in a new tab. Change `SUBSTACK_URL` only if the publication address changes. It must be an `https://` `substack.com` or `*.substack.com` URL. If it is cleared, the button stays visible, explains that the link is unset, and scrolls to the essays on the page.
+
+Published essays live in `src/data/articles.ts`. The first one is already there:
+
+- Title: I work with artificial intelligence, and it makes me appreciate being human
+- URL: `https://anabindiu.substack.com/p/i-work-with-artificial-intelligence`
+
+To add another real post, copy that object and fill in the title, excerpt, date, read time, topics, pull quote, and the full Substack URL. The card opens that URL in a new tab. Leave unpublished ideas in `openQuestions` instead of adding an essay that is not live yet.
+
+The grid also keeps a square card, “More articles to come as I expand my research,” and a vote on which open question to write about next. Votes stay in this browser.
+
 ## Edit the copy
 
-Roles, projects, skills, the short bio, and the Meet Ana persona stories live in `src/data/site.ts`.
+Roles, projects, skills, the short bio, and the Meet Ana persona stories live in `src/data/site.ts`. Articles live in `src/data/articles.ts`.

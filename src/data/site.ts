@@ -4,9 +4,15 @@
  * Photos: replace the files in public/images/ (see README).
  * LinkedIn: set LINKEDIN_URL below. Leave it empty until the real profile
  * URL is known — the site will not invent a slug.
+ *
+ * Substack: SUBSTACK_URL is Ana's publication. Change it only if the
+ * publication address changes.
  */
 
 export const LINKEDIN_URL = "";
+
+/** Ana's Substack publication. */
+export const SUBSTACK_URL = "https://anabindiu.substack.com";
 
 export const profile = {
   name: "Ana Bindiu",
@@ -20,6 +26,7 @@ export const nav = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "articles", label: "Articles" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -395,6 +402,23 @@ export const contact = {
   title: "Let's Connect",
   body: "Open to junior software developer, QA/SDET, and AI trainer roles — Calgary, or remote in Canada and the US.",
 };
+
+/** Returns a real Substack URL, or null when it has not been set. */
+export function substackHref(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+
+  try {
+    const url = new URL(trimmed);
+    const host = url.hostname.toLowerCase();
+    const isSubstack =
+      host === "substack.com" || host === "www.substack.com" || host.endsWith(".substack.com");
+    if (url.protocol !== "https:" || !isSubstack) return null;
+    return trimmed;
+  } catch {
+    return null;
+  }
+}
 
 /** Returns a real LinkedIn profile URL, or null when it has not been set. */
 export function linkedInHref(value: string): string | null {
