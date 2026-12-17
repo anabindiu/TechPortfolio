@@ -40,7 +40,7 @@ export function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
-              href="#projects"
+              href="/projects"
               className="hero-cta inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#6f4df0] px-5 py-3 text-[0.98rem] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(70,40,180,0.9)] transition hover:bg-[#5d3de0]"
             >
               <CodeIcon className="h-4 w-4" />

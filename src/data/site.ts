@@ -25,8 +25,8 @@ export const nav = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
   { id: "articles", label: "Articles" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -142,66 +142,6 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
-export type ProjectItem = {
-  id: string;
-  name: string;
-  role: string;
-  dates: string;
-  summary: string;
-  stack: string[];
-  accent: string;
-};
-
-export const projects: ProjectItem[] = [
-  {
-    id: "wanderquest",
-    name: "Wanderquest",
-    role: "Co-founder & Developer",
-    dates: "2023 – 2025",
-    summary:
-      "A cross-platform travel challenge mobile app, co-founded and built with Flutter and Firebase.",
-    stack: ["Flutter", "Firebase"],
-    accent: "#3aa8e8",
-  },
-  {
-    id: "pixies",
-    name: "We The Pixies",
-    role: "Volunteer Game Developer",
-    dates: "Jul 2026 – Present",
-    summary:
-      "Gameplay and UI systems for a community recreation of Pixie Hollow, built with TypeScript, Vue.js, and Phaser 3.",
-    stack: ["TypeScript", "Vue.js", "Phaser 3"],
-    accent: "#7c4dff",
-  },
-  {
-    id: "marsworx",
-    name: "MARSworx",
-    role: "Junior Software Developer · Calgary, AB",
-    dates: "Apr 2024 – Sep 2025",
-    summary:
-      "Full-stack features and cloud workflows with C#, .NET, Blazor WebAssembly, and Azure Functions, plus automated UI and component tests with Selenium WebDriver and bUnit.",
-    stack: [
-      "C#",
-      ".NET",
-      "Blazor WebAssembly",
-      "Azure Functions",
-      "Selenium WebDriver",
-      "bUnit",
-    ],
-    accent: "#7a3158",
-  },
-  {
-    id: "laviart",
-    name: "Laviart Interiors",
-    role: "Freelance Web Developer · Calgary, AB",
-    dates: "Oct 2025 – Present",
-    summary:
-      "WordPress web development focused on the digital customer experience.",
-    stack: ["WordPress"],
-    accent: "#c47a4a",
-  },
-];
-
 export const skills = [
   {
     id: "languages",
@@ -272,7 +212,7 @@ export const personas: Persona[] = [
       "At MARSworx I built full-stack features and cloud workflows with C#, .NET, Blazor WebAssembly, and Azure Functions. I co-founded Wanderquest, a travel challenge app in Flutter and Firebase, contribute gameplay and UI to We The Pixies with TypeScript, Vue.js, and Phaser 3, and build WordPress experiences for Laviart Interiors.",
     ],
     tags: ["C#", ".NET", "Blazor", "Azure Functions", "Flutter", "Vue.js", "Phaser 3", "WordPress"],
-    cta: { label: "See projects", href: "#projects" },
+    cta: { label: "See projects", href: "/projects" },
     image: "/images/personas/persona-software-engineer.jpg",
     alt: "Illustrated Ana as a software engineer, in a plum sweater with a laptop and a mug of coffee",
     band: "#f3eef8",

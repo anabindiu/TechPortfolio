@@ -74,17 +74,8 @@ export function Articles({ standalone = false }: { standalone?: boolean }) {
             Articles
           </h2>
           <p className="mt-6 max-w-3xl text-[1.05rem] leading-8 text-[#3a3344]">{writingIntro}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8">
             <SubstackLink className={buttonClass} scrollToGrid />
-            {standalone ? (
-              <a href="/#articles" className="text-sm font-semibold text-[#7a3158] underline-offset-4 hover:underline">
-                Back to the portfolio
-              </a>
-            ) : (
-              <a href="/articles" className="text-sm font-semibold text-[#7a3158] underline-offset-4 hover:underline">
-                Open the articles page
-              </a>
-            )}
           </div>
         </Reveal>
 

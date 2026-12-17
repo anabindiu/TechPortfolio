@@ -23,27 +23,51 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const id = window.location.hash.replace(/^#/, "");
-    if (!id || id.startsWith("article/")) return;
-    document.getElementById(id)?.scrollIntoView();
+    const scroll = () => {
+      const id = window.location.hash.replace(/^#/, "");
+      if (path === "/" && id && !id.includes("/")) {
+        document.getElementById(id)?.scrollIntoView();
+        return;
+      }
+      window.scrollTo(0, 0);
+    };
+    scroll();
+    window.addEventListener("hashchange", scroll);
+    return () => window.removeEventListener("hashchange", scroll);
   }, [path]);
 
-  const articlesPage = path === "/articles";
+  const pageClass =
+    path === "/articles" ? "min-h-screen bg-[#FDF0F5]" : path === "/projects" ? "min-h-screen bg-[#FDF6F8]" : "min-h-screen bg-white";
 
   return (
-    <div id="top" className={articlesPage ? "min-h-screen bg-[#FDF0F5]" : "min-h-screen bg-white"}>
+    <div id="top" className={pageClass}>
       <Header />
       <main>
-        {articlesPage ? (
-          <Articles standalone />
+        {path === "/projects" ? (
+          <Projects />
+        ) : path === "/articles" ? (
+          <Articles />
         ) : (
           <>
             <Hero />
             <About />
             <Experience />
-            <Projects />
             <Skills />
-            <Articles />
+            <section className="bg-[#FDF0F5] px-6 py-16 text-center sm:px-8">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#7a3158]">Writing</p>
+              <h2 className="mt-3 font-serif text-3xl font-medium text-ink sm:text-4xl">
+                Essays on technology and being human
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-[#3f3848]">
+                Questions I’m still exploring, and the one essay that’s already on Substack.
+              </p>
+              <a
+                href="/articles"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7a3158] px-5 py-2.5 text-sm font-semibold text-white"
+              >
+                Read articles
+              </a>
+            </section>
             <Contact />
           </>
         )}
