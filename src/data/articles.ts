@@ -25,6 +25,8 @@ export type Article = {
   topics: ArticleTopicFilter[];
   pullQuote: string;
   url: string;
+  /** Public path to the Substack cover. Omit until a real image exists. */
+  cover?: string;
 };
 
 export const articles: Article[] = [
@@ -39,39 +41,6 @@ export const articles: Article[] = [
     pullQuote:
       "I want to build technology that gives people more room to be human, rather than technology that makes being human feel like an inconvenience.",
     url: "https://anabindiu.substack.com/p/i-work-with-artificial-intelligence",
-  },
-];
-
-export type OpenQuestion = {
-  id: string;
-  topic: ArticleTopicFilter;
-  prompt: string;
-};
-
-export const openQuestions: OpenQuestion[] = [
-  {
-    id: "tests-and-trust",
-    topic: "Engineering",
-    prompt: "When does a test suite start protecting people, and when does it only protect the build?",
-  },
-  {
-    id: "model-reasoning",
-    topic: "AI & Future",
-    prompt: "What should we ask of a model that writes code, besides a fluent answer?",
-  },
-  {
-    id: "calm-and-honest",
-    topic: "Philosophy & Tech",
-    prompt: "Can an interface feel calm without hiding the complexity that keeps it honest?",
-  },
-  {
-    id: "workshop-monday",
-    topic: "Curiosity",
-    prompt: "What should a hands-on AI workshop leave someone able to do on Monday?",
-  },
-  {
-    id: "room-to-be-human",
-    topic: "Philosophy & Tech",
-    prompt: "Where does a tool give someone more room to be human, and where does it make being human feel inconvenient?",
+    cover: "/images/articles/ai-and-being-human.png",
   },
 ];

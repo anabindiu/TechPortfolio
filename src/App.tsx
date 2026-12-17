@@ -66,7 +66,7 @@ export default function App() {
                 Essays on technology and being human
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-[#3f3848]">
-                Questions I’m still exploring, and the one essay that’s already on Substack.
+                One essay on Substack, and a place to suggest what I should write next.
               </p>
               <a
                 href="/articles"

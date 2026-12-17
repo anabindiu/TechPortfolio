@@ -14,6 +14,26 @@ export const LINKEDIN_URL = "";
 /** Ana's Substack publication. */
 export const SUBSTACK_URL = "https://anabindiu.substack.com";
 
+/**
+ * Optional endpoint for “suggest what I should write next.”
+ * Leave unset until a real Formspree or Web3Forms URL is ready.
+ * It must be https. An empty or missing value keeps the note on the page
+ * and offers email and copy instead of pretending it was sent.
+ */
+export const ARTICLE_NOTE_ENDPOINT: string | undefined = undefined;
+
+export function articleNoteEndpoint(value: string | undefined): string | null {
+  const trimmed = value?.trim();
+  if (!trimmed) return null;
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol !== "https:") return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 export const profile = {
   name: "Ana Bindiu",
   email: "anabindiu11@gmail.com",

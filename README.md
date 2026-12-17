@@ -74,10 +74,11 @@ Published essays live in `src/data/articles.ts`. The first one is already there:
 
 - Title: I work with artificial intelligence, and it makes me appreciate being human
 - URL: `https://anabindiu.substack.com/p/i-work-with-artificial-intelligence`
+- Cover: `public/images/articles/ai-and-being-human.png`
 
-To add another real post, copy that object and fill in the title, excerpt, date, read time, topics, pull quote, and the full Substack URL. The card opens that URL in a new tab. Leave unpublished ideas in `openQuestions` instead of adding an essay that is not live yet.
+To add another real post, copy that object and fill in the title, excerpt, date, read time, topics, pull quote, and the full Substack URL. Set `cover` only when you have a real image. The card links to that URL in a new tab.
 
-The grid also keeps a square card, “More articles to come as I expand my research,” and a vote on which open question to write about next. Votes stay in this browser.
+The grid also keeps a dashed card, “More articles to come as I expand my research.” At the bottom, visitors can suggest a next topic. `ARTICLE_NOTE_ENDPOINT` in `src/data/site.ts` stays unset, so the note is emailed or copied instead of being sent to a form.
 
 ## Projects page
 
