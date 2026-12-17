@@ -31,17 +31,18 @@ export const projects: Project[] = [
   {
     id: "wanderquest",
     title: "Wanderquest – Travel Challenge App",
-    eyebrow: "Co-founder · UI/UX · Flutter",
+    eyebrow: "Co-founder · Coding lead · UI/UX",
     summary:
-      "A travel challenge app I co-founded. I led the UI/UX design, and I built the social feed and the challenges.",
+      "A travel challenge app I co-founded. I was a coding lead alongside my co-founder — we coded it together — and I led the UI/UX and owned the social feed and challenges.",
     tags: ["Flutter", "Firebase", "UI/UX", "Product design"],
-    subtitle: "Co-founded, with the UI/UX and the social feed and challenges in my hands.",
+    subtitle: "Co-founder and coding lead. We built the app together.",
     story:
-      "I co-founded WanderQuest with a collaborator, and we made the product decisions together. The app turns a city into a set of challenges, with a social side for sharing progress. I led the UI/UX design. I was primarily responsible for building and coding the social feed and the challenges.",
+      "I co-founded WanderQuest with a collaborator, and we made the product decisions together. I was a coding lead alongside my co-founder, and we both coded the app. I led the UI/UX design. I owned the social feed and the challenges.",
     workedOn: [
       "Co-founded the app and made product decisions collaboratively.",
+      "Coded the app together as a coding lead alongside my co-founder.",
       "Led UI/UX design for the app.",
-      "Built and coded the social feed and challenges features.",
+      "Owned the social feed and challenges features.",
     ],
     mockups: [
       {
@@ -70,17 +71,17 @@ export const projects: Project[] = [
   {
     id: "pixies",
     title: "We The Pixies",
-    eyebrow: "Volunteer game developer · TypeScript",
+    eyebrow: "Game developer · TypeScript",
     summary:
-      "Gameplay and UI for a community recreation of Pixie Hollow, built with TypeScript, Vue.js, and Phaser 3.",
+      "Game developer on the We The Pixies team, helping with the coding in TypeScript, Vue.js, and Phaser 3.",
     tags: ["TypeScript", "Vue.js", "Phaser 3"],
-    subtitle: "Volunteer gameplay and UI for a community recreation of Pixie Hollow.",
+    subtitle: "A game developer on the team, helping with the coding.",
     story:
-      "We The Pixies is a community recreation of Pixie Hollow, built by volunteers. I contribute gameplay systems and UI for the project. Those pieces are written in TypeScript, with Vue.js and Phaser 3. It is ongoing community work, not a product I own.",
+      "I am a game developer on the We The Pixies team, a community recreation of Pixie Hollow. I help with the coding: gameplay and UI in TypeScript, Vue.js, and Phaser 3. It is ongoing team work, not a product I own.",
     workedOn: [
-      "Contributing gameplay systems.",
-      "Contributing UI systems for the community project.",
-      "Building those pieces with TypeScript, Vue.js, and Phaser 3.",
+      "Working as a game developer on the team.",
+      "Helping with the coding for gameplay and UI.",
+      "Writing those pieces in TypeScript, Vue.js, and Phaser 3.",
     ],
     mockups: [
       {
@@ -99,7 +100,10 @@ export const projects: Project[] = [
         alt: "We The Pixies title artwork from the site",
       },
     ],
-    links: [{ label: "Visit We The Pixies", url: "https://wethepixies.net/" }],
+    links: [
+      { label: "Visit We The Pixies", url: "https://wethepixies.net/" },
+      { label: "View on GitLab", url: "https://gitlab.com/faradayms/WeThePixies" },
+    ],
   },
   {
     id: "herai",
@@ -126,14 +130,15 @@ export const projects: Project[] = [
   {
     id: "knee-mri",
     title: "Knee MRI Abnormality Detection",
-    eyebrow: "Machine learning · Medical imaging",
+    eyebrow: "Hackathon · Machine learning · Medical imaging",
     summary:
-      "A machine learning project exploring automated detection of knee abnormalities from MRI scans, focused on image preprocessing, model experimentation, and evaluation.",
-    tags: ["Python", "Machine Learning", "Medical Imaging", "Computer Vision"],
-    subtitle: "Two public Kaggle notebooks on preparing and reviewing knee MRI data.",
+      "A hackathon project exploring automated detection of knee abnormalities from MRI scans, focused on image preprocessing, model experimentation, and evaluation.",
+    tags: ["Hackathon", "Python", "Machine Learning", "Medical Imaging", "Computer Vision"],
+    subtitle: "A hackathon study, shared as two public Kaggle notebooks.",
     story:
-      "This is a machine learning study of knee MRI scans, shared as two public Kaggle notebooks. One notebook is about training and augmentation: preparing images and trying how a model sees them. The other reviews fracture and MCL labels. I do not treat the work as a clinical result, and this page does not publish an accuracy claim.",
+      "This hackathon project is a machine learning study of knee MRI scans, shared as two public Kaggle notebooks. One notebook is about training and augmentation: preparing images and trying how a model sees them. The other reviews fracture and MCL labels. I do not treat the work as a clinical result, and this page does not publish an accuracy claim.",
     workedOn: [
+      "Built the study for a hackathon.",
       "Preparing MRI images so a model can read them.",
       "Experimenting with model approaches for abnormality detection.",
       "Evaluating how those models behaved, without treating the result as a diagnosis.",
@@ -172,13 +177,14 @@ export const projects: Project[] = [
     eyebrow: "Web design · Front-end development",
     summary:
       "A custom interactive wedding invitation website in TypeScript: a playful, responsive digital invite with event details and interactive flows.",
-    tags: ["TypeScript", "Interactive UI", "Front-End", "Responsive Design"],
+    tags: ["TypeScript", "Interactive UI", "Front-End", "Responsive Design", "Google Sheets"],
     subtitle: "A sealed-envelope invitation for Maria and Flaviu, in TypeScript.",
     story:
-      "I designed and built an interactive wedding invitation for Maria and Flaviu as a small TypeScript site. It opens from a sealed envelope, then carries the date, the venue, a dress-code palette, and an RSVP. The page is responsive and can be read in Romanian or English. The live invitation is on the web, and the source is on GitHub.",
+      "I designed and built an interactive wedding invitation for Maria and Flaviu as a small TypeScript site. It opens from a sealed envelope, then carries the date, the venue, a dress-code palette, and an RSVP. RSVP responses are stored in Google Sheets. The page is responsive and can be read in Romanian or English.",
     workedOn: [
       "Designing the invitation as a responsive web page.",
       "Building the interactive flows in TypeScript.",
+      "Storing RSVP responses in Google Sheets.",
       "Laying out event details so they stay clear on small screens.",
     ],
     mockups: [

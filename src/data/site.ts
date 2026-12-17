@@ -113,7 +113,7 @@ export const experience: ExperienceItem[] = [
     role: "Volunteer Game Developer",
     dates: "Jul 2026 – Present",
     summary:
-      "Contributing gameplay and UI systems to a community recreation of Pixie Hollow using TypeScript, Vue.js, and Phaser 3.",
+      "Game developer on the team, helping with the coding in TypeScript, Vue.js, and Phaser 3.",
   },
   {
     id: "laviart",
@@ -145,7 +145,7 @@ export const experience: ExperienceItem[] = [
     role: "Co-founder & Developer",
     dates: "2023 – 2025",
     summary:
-      "Co-founded and built a cross-platform travel challenge mobile app using Flutter and Firebase.",
+      "Co-founded the app and coded it with my co-founder as a coding lead, using Flutter and Firebase. Led the UI/UX and owned the social feed and challenges.",
   },
 ];
 
@@ -216,7 +216,7 @@ export const personas: Persona[] = [
     title: "Software Engineer",
     paragraphs: [
       "I like building software that feels clear in the hands and sensible to change later. Clean interfaces, readable code, and the quiet systems underneath.",
-      "At MARSworx I built full-stack features and cloud workflows with C#, .NET, Blazor WebAssembly, and Azure Functions. I co-founded Wanderquest, a travel challenge app in Flutter and Firebase, contribute gameplay and UI to We The Pixies with TypeScript, Vue.js, and Phaser 3, and build WordPress experiences for Laviart Interiors.",
+      "At MARSworx I built full-stack features and cloud workflows with C#, .NET, Blazor WebAssembly, and Azure Functions. I co-founded Wanderquest and coded it with my co-founder as a coding lead. On We The Pixies I am a game developer helping with the coding in TypeScript, Vue.js, and Phaser 3, and I build WordPress experiences for Laviart Interiors.",
     ],
     tags: ["C#", ".NET", "Blazor", "Azure Functions", "Flutter", "Vue.js", "Phaser 3", "WordPress"],
     cta: { label: "See projects", href: "/projects" },
@@ -310,7 +310,7 @@ export const missions: Mission[] = [
     prompt:
       "The team needs a full-stack web or cross-platform travel app shipped cleanly from UI to database!",
     highlight:
-      "At MARSworx she built full-stack features with C#, .NET, and Blazor. She co-founded Wanderquest in Flutter and Firebase, and contributes to We The Pixies with TypeScript, Vue.js, and Phaser 3.",
+      "At MARSworx she built full-stack features with C#, .NET, and Blazor. She co-founded Wanderquest and coded it with her co-founder. On We The Pixies she is a game developer helping with the coding in TypeScript, Vue.js, and Phaser 3.",
     hints: {
       tester: "I can test it once it exists. This one wants the laptop-and-coffee builder.",
       trainer: "The workshop can wait. Send the full-stack sweater.",
