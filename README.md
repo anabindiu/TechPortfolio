@@ -1,1 +1,55 @@
-# TechPortfolio
+# Ana Bindiu — Tech Portfolio
+
+A single-page portfolio for recruiters and hiring managers. It focuses on software development, QA and test automation, and AI / tech leadership, in the same warm editorial style as Ana's personal site: serif headings, soft blush and ice backgrounds, and rounded white cards. Body text uses deeper rose, plum, and slate tones so pastel sections stay easy to read.
+
+## Run locally
+
+Requires **Node.js 20+**.
+
+```bash
+npm install
+npm run dev
+```
+
+Vite prints a local URL, usually [http://localhost:5173](http://localhost:5173).
+
+Production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Add your photos
+
+Photographic stand-ins ship with the site — an alpine valley, an autumn yard, and a library nook — so the layout looks finished before personal photos are added. They are not photos of Ana. Replace these files and **keep the same names**:
+
+| File | Where it appears |
+| --- | --- |
+| `public/images/hero.jpg` | Full-width banner behind the homepage headline |
+| `public/images/portrait-main.jpg` | Larger rounded frame in the About section |
+| `public/images/portrait-secondary.jpg` | Smaller frame overlapping the main portrait |
+
+A wide landscape (around 1920×1080) works best for the hero. Vertical photos (around 4×5) work best for the portraits. Replacing the file is enough — no code change is required for a JPG with the same name.
+
+If you would rather use a PNG or a different filename, update the path in `src/data/site.ts` (`hero.image`, `portraits.main.src`, or `portraits.secondary.src`).
+
+When a portrait file is missing or fails to load, the frame falls back to a built-in illustration instead of a broken image.
+
+After you add real portraits, update the alt text in `src/data/site.ts` (`portraits.main.alt` and `portraits.secondary.alt`) so it describes the actual photos.
+
+## Add your LinkedIn URL
+
+Email (`anabindiu11@gmail.com`) and GitHub (`https://github.com/anabindiu`) are already linked.
+
+LinkedIn is intentionally unset. The site does not guess a profile address.
+
+1. Open `src/data/site.ts`.
+2. Set `LINKEDIN_URL` to the full profile URL, for example `https://www.linkedin.com/in/your-slug`.
+3. Save and refresh. The LinkedIn button becomes a real link.
+
+Until that value is an `https://www.linkedin.com/...` or `https://linkedin.com/...` profile URL, the button stays visible and does not navigate anywhere.
+
+## Edit the copy
+
+Roles, projects, skills, and the short bio live in `src/data/site.ts`.
