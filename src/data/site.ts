@@ -26,6 +26,7 @@ export const nav = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "articles", label: "Articles" },
+  { id: "hobbies", label: "Hobbies" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -89,10 +90,23 @@ export type ExperienceItem = {
   organization: string;
   role: string;
   dates?: string;
-  summary: string;
+  summary?: string;
+  /** Short grounded points. Use these when a role reads better as a list. */
+  points?: string[];
 };
 
 export const experience: ExperienceItem[] = [
+  {
+    id: "dataannotation",
+    organization: "DataAnnotation · Freelance · Remote",
+    role: "AI Trainer & Software Developer",
+    dates: "Through Dec 2026",
+    points: [
+      "Evaluating AI-generated code and technical reasoning.",
+      "Debugging that code across software engineering tasks.",
+      "Improving the code and the reasoning behind it.",
+    ],
+  },
   {
     id: "pixies",
     organization: "We The Pixies",
@@ -132,13 +146,6 @@ export const experience: ExperienceItem[] = [
     dates: "2023 – 2025",
     summary:
       "Co-founded and built a cross-platform travel challenge mobile app using Flutter and Firebase.",
-  },
-  {
-    id: "dataannotation",
-    organization: "DataAnnotation",
-    role: "Software Developer & AI Trainer · Freelance",
-    summary:
-      "Evaluated, debugged, and improved AI-generated code and technical reasoning across software engineering tasks.",
   },
 ];
 

@@ -5,9 +5,10 @@ function currentPath(): string {
   return window.location.pathname.replace(/\/+$/, "") || "/";
 }
 
+const pages = new Set(["projects", "articles", "hobbies"]);
+
 function hrefFor(id: string): string {
-  if (id === "projects") return "/projects";
-  if (id === "articles") return "/articles";
+  if (pages.has(id)) return `/${id}`;
   return `/#${id}`;
 }
 
@@ -15,7 +16,7 @@ export function Header() {
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [path, setPath] = useState(currentPath);
-  const subpage = path === "/projects" || path === "/articles";
+  const subpage = pages.has(path.slice(1));
 
   useEffect(() => {
     const syncPath = () => setPath(currentPath());
@@ -26,12 +27,9 @@ export function Header() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
-      if (path === "/articles") {
-        setActive("articles");
-        return;
-      }
-      if (path === "/projects") {
-        setActive("projects");
+      const pageId = path.slice(1);
+      if (pages.has(pageId)) {
+        setActive(pageId);
         return;
       }
       const atBottom =
@@ -43,7 +41,7 @@ export function Header() {
       const marker = window.scrollY + 150;
       let current = "";
       for (const item of nav) {
-        if (item.id === "projects" || item.id === "articles") continue;
+        if (pages.has(item.id)) continue;
         const section = document.getElementById(item.id);
         if (!section) continue;
         const top = section.getBoundingClientRect().top + window.scrollY;

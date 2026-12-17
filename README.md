@@ -111,6 +111,30 @@ Each project modal has three image slots. Drop a JPG, PNG, or WebP into `public/
 
 PNG and WebP work with the same base name, for example `wanderquest-1.png`.
 
+## Hobbies page
+
+`/hobbies` is for photography, painting, music with Maria, time outdoors, and the Mellow Detour channel. The copy and the photo slots live in `src/data/hobbies.ts`.
+
+Drop a JPG, PNG, or WebP into `public/images/hobbies/` using these paths. Until the file exists, the frame keeps its caption.
+
+| File | Slot |
+| --- | --- |
+| `public/images/hobbies/photography/photo-1.jpg` | Morning light |
+| `public/images/hobbies/photography/photo-2.jpg` | A quiet street |
+| `public/images/hobbies/photography/photo-3.jpg` | Close to home |
+| `public/images/hobbies/photography/photo-4.jpg` | On the way |
+| `public/images/hobbies/photography/photo-5.jpg` | Soft color |
+| `public/images/hobbies/photography/photo-6.jpg` | Looking up |
+| `public/images/hobbies/painting/painting-1.jpg` | A study in color |
+| `public/images/hobbies/painting/painting-2.jpg` | A small canvas |
+| `public/images/hobbies/painting/painting-3.jpg` | Brushwork |
+| `public/images/hobbies/painting/painting-4.jpg` | Something unfinished |
+| `public/images/hobbies/outdoors/outdoors-1.jpg` | A trail |
+| `public/images/hobbies/outdoors/outdoors-2.jpg` | Camp |
+| `public/images/hobbies/outdoors/outdoors-3.jpg` | Open sky |
+
+The Spotify button for “subside” is already set. For Mellow Detour, set `channelUrl` in `src/data/hobbies.ts` to the real `https://` YouTube channel address. Until then the page shows “YouTube link coming soon” and does not link anywhere.
+
 ## Edit the copy
 
-Roles, skills, the short bio, and the Meet Ana persona stories live in `src/data/site.ts`. Articles live in `src/data/articles.ts`. Projects live in `src/data/projects.ts`.
+Roles, skills, the short bio, and the Meet Ana persona stories live in `src/data/site.ts`. Articles live in `src/data/articles.ts`. Projects live in `src/data/projects.ts`. Hobbies live in `src/data/hobbies.ts`.

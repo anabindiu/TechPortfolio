@@ -7,7 +7,7 @@ export function Experience() {
       <Reveal className="mx-auto max-w-3xl text-center">
         <h2 className="font-serif text-4xl font-medium text-ink sm:text-5xl">Experience</h2>
         <p className="mt-4 text-lg leading-relaxed text-[#3f3848]">
-          Product engineering, test automation, freelance builds, and community leadership.
+          Product engineering, test automation, AI training, freelance builds, and community leadership.
         </p>
       </Reveal>
 
@@ -29,7 +29,16 @@ export function Experience() {
                 ) : null}
               </div>
               <p className="mt-1 text-sm font-semibold text-[#5c3150]">{item.role}</p>
-              <p className="mt-3 text-[0.98rem] leading-7 text-[#3f3848]">{item.summary}</p>
+              {item.summary ? (
+                <p className="mt-3 text-[0.98rem] leading-7 text-[#3f3848]">{item.summary}</p>
+              ) : null}
+              {item.points ? (
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[0.98rem] leading-7 text-[#3f3848]">
+                  {item.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              ) : null}
             </article>
           </li>
         ))}
