@@ -1,4 +1,5 @@
 import { skills } from "../data/site";
+import { Reveal } from "./Reveal";
 import { BugIcon, CloudIcon, CodeIcon, DatabaseIcon, SparkIcon } from "./icons";
 
 const icons = {
@@ -38,13 +39,14 @@ export function Skills() {
 
   return (
     <section id="skills" className="scroll-mt-28 bg-white px-6 py-16 sm:px-8 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-3xl text-center">
+      <Reveal className="mx-auto max-w-3xl text-center">
         <h2 className="font-serif text-5xl font-medium text-rose-deep sm:text-6xl">Skills</h2>
         <p className="mt-4 text-lg leading-relaxed text-[#3f3848]">
           The mix of tools and practices I use to build calm, reliable software.
         </p>
-      </div>
+      </Reveal>
 
+      <Reveal delay={80}>
       <ul className="mx-auto mt-14 grid max-w-6xl gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {leading.map((skill) => (
           <li key={skill.id}>
@@ -58,6 +60,7 @@ export function Skills() {
           <SkillItem title={closing.title} items={closing.items} icon={closing.icon} />
         </div>
       ) : null}
+      </Reveal>
     </section>
   );
 }

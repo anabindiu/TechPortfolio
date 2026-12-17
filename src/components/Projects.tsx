@@ -1,15 +1,17 @@
 import { projects } from "../data/site";
+import { Reveal } from "./Reveal";
 
 export function Projects() {
   return (
     <section id="projects" className="scroll-mt-28 bg-[#fbf7f9] px-6 py-16 sm:px-8 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-3xl text-center">
+      <Reveal className="mx-auto max-w-3xl text-center">
         <h2 className="font-serif text-4xl font-medium text-ink sm:text-5xl">Featured projects</h2>
         <p className="mt-4 text-lg leading-relaxed text-[#3f3848]">
           Selected builds across mobile, web, games, and the test suites behind them.
         </p>
-      </div>
+      </Reveal>
 
+      <Reveal delay={90}>
       <ul className="mx-auto mt-12 grid max-w-6xl gap-5 md:grid-cols-2">
         {projects.map((project) => (
           <li key={project.id}>
@@ -37,6 +39,7 @@ export function Projects() {
           </li>
         ))}
       </ul>
+      </Reveal>
     </section>
   );
 }

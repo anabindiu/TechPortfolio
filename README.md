@@ -36,6 +36,12 @@ If you would rather use a PNG or a different filename, update the path in `src/d
 
 When a portrait file is missing or fails to load, the frame falls back to a built-in illustration instead of a broken image.
 
+The Meet Ana switcher uses four illustrated character portraits in `public/images/personas/`. Those files are part of the story section (software engineer, QA, AI trainer, and a “leveling up” card). Replacing the hero or About photos does not change them.
+
+## Meet Ana
+
+Just under the hero, visitors can move through four personas with the arrow buttons, the role pills, or the left and right arrow keys while that section is focused. Each persona has its own short story, tags, and a link down to Projects, Experience, or Contact. The copy lives in `personas` inside `src/data/site.ts`.
+
 After you add real portraits, update the alt text in `src/data/site.ts` (`portraits.main.alt` and `portraits.secondary.alt`) so it describes the actual photos.
 
 ## Add your LinkedIn URL
@@ -52,4 +58,4 @@ Until that value is an `https://www.linkedin.com/...` or `https://linkedin.com/.
 
 ## Edit the copy
 
-Roles, projects, skills, and the short bio live in `src/data/site.ts`.
+Roles, projects, skills, the short bio, and the Meet Ana persona stories live in `src/data/site.ts`.

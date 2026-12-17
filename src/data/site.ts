@@ -233,6 +233,100 @@ export const skills = [
   },
 ];
 
+export type Persona = {
+  id: string;
+  shortLabel: string;
+  badge: string;
+  title: string;
+  paragraphs: string[];
+  tags: string[];
+  /** Playful quest chips. Only the "leveling up" persona uses these. */
+  quests?: string[];
+  tagCaption?: string;
+  cta: { label: string; href: string };
+  image: string;
+  alt: string;
+  /** Soft full-bleed wash behind the switcher. */
+  band: string;
+  /** Deeper tone for text and buttons. Must stay readable on white. */
+  accentDeep: string;
+  /** Pale chip background. */
+  accentSoft: string;
+};
+
+export const personas: Persona[] = [
+  {
+    id: "engineer",
+    shortLabel: "Engineer",
+    badge: "01 / 04 · Software Engineer",
+    title: "Software Engineer",
+    paragraphs: [
+      "I like building software that feels clear in the hands and sensible to change later. Clean interfaces, readable code, and the quiet systems underneath.",
+      "At MARSworx I built full-stack features and cloud workflows with C#, .NET, Blazor WebAssembly, and Azure Functions. I co-founded Wanderquest, a travel challenge app in Flutter and Firebase, contribute gameplay and UI to We The Pixies with TypeScript, Vue.js, and Phaser 3, and build WordPress experiences for Laviart Interiors.",
+    ],
+    tags: ["C#", ".NET", "Blazor", "Azure Functions", "Flutter", "Vue.js", "Phaser 3", "WordPress"],
+    cta: { label: "See projects", href: "#projects" },
+    image: "/images/personas/persona-software-engineer.jpg",
+    alt: "Illustrated Ana as a software engineer, in a plum sweater with a laptop and a mug of coffee",
+    band: "#f3eef8",
+    accentDeep: "#5c3d78",
+    accentSoft: "#f4eaf8",
+  },
+  {
+    id: "tester",
+    shortLabel: "QA",
+    badge: "02 / 04 · QA & Test Engineer",
+    title: "QA & Test Engineer",
+    paragraphs: [
+      "I like catching the odd path before anyone using the product has to. A good test is how careful work stays careful.",
+      "At MARSworx I wrote automated UI, component, and integration tests with Selenium WebDriver in C# and bUnit, and I use Postman when I'm checking APIs.",
+    ],
+    tags: ["Selenium WebDriver", "bUnit", "Postman", "UI testing", "Integration testing"],
+    cta: { label: "See experience", href: "#experience" },
+    image: "/images/personas/persona-tester.jpg",
+    alt: "Illustrated Ana as a QA engineer, with glasses, a magnifying glass, and a checklist",
+    band: "#fbf3ec",
+    accentDeep: "#8a4b2e",
+    accentSoft: "#f8efe6",
+  },
+  {
+    id: "trainer",
+    shortLabel: "AI Lead",
+    badge: "03 / 04 · AI Trainer & Community Lead",
+    title: "AI Trainer & Community Lead",
+    paragraphs: [
+      "I like reading what a model wrote and asking whether the reasoning actually holds. Teaching feels like the same instinct, just out loud.",
+      "With DataAnnotation I evaluate, debug, and improve AI-generated code and technical reasoning. As Vice President of Technology at HerAI: Women in AI/ML, I organize and lead hands-on AI/ML workshops.",
+    ],
+    tags: ["AI evaluation", "DataAnnotation", "HerAI", "Workshops"],
+    cta: { label: "See experience", href: "#experience" },
+    image: "/images/personas/persona-ai-trainer.jpg",
+    alt: "Illustrated Ana as an AI trainer, in a rose blazer with a tablet and a glowing network",
+    band: "#f8eef4",
+    accentDeep: "#7a3158",
+    accentSoft: "#f8e8f0",
+  },
+  {
+    id: "leveling",
+    shortLabel: "Next Level",
+    badge: "04 / 04 · Currently Leveling Up",
+    title: "Next Level",
+    paragraphs: [
+      "This card is the quest log. I'm not finished with these paths. I'm excited to grow into them.",
+      "Cybersecurity, so the systems I touch stay safe. DevOps, so cloud pipelines do the careful work on their own. AI engineering, so intelligent systems are built end to end, not only reviewed after the fact.",
+    ],
+    quests: ["Quest", "Leveling Up"],
+    tagCaption: "Unlocking next",
+    tags: ["Cybersecurity", "DevOps", "AI Engineering"],
+    cta: { label: "Get in touch", href: "#contact" },
+    image: "/images/personas/persona-leveling-up.jpg",
+    alt: "Illustrated Ana in a futuristic jacket, surrounded by lock, cloud, and AI icons",
+    band: "#eef3f8",
+    accentDeep: "#1f5f86",
+    accentSoft: "#e7f1f8",
+  },
+];
+
 export const contact = {
   title: "Let's Connect",
   body: "Open to junior software developer, QA/SDET, and AI trainer roles — Calgary, or remote in Canada and the US.",

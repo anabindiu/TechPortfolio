@@ -28,7 +28,7 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 hidden bg-[linear-gradient(180deg,rgba(8,6,14,0.2)_0%,transparent_32%,rgba(8,6,14,0.28)_100%)] sm:block" />
 
       <div className="mx-auto flex min-h-[640px] max-w-6xl items-center px-6 py-16 sm:min-h-[700px] sm:px-8 lg:min-h-[calc(100vh-8.25rem)] lg:py-20">
-        <div className="max-w-2xl">
+        <div className="hero-rise max-w-2xl">
           <p className="hero-copy inline-flex max-w-full items-center rounded-full bg-black/50 px-3 py-1.5 text-center text-[10px] font-semibold uppercase leading-5 tracking-[0.12em] text-white ring-1 ring-white/25 backdrop-blur-sm sm:px-3.5 sm:text-[11px] sm:tracking-[0.16em]">
             {hero.badge}
           </p>

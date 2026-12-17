@@ -1,15 +1,17 @@
 import { experience } from "../data/site";
+import { Reveal } from "./Reveal";
 
 export function Experience() {
   return (
     <section id="experience" className="scroll-mt-28 bg-ice px-6 py-16 sm:px-8 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-3xl text-center">
+      <Reveal className="mx-auto max-w-3xl text-center">
         <h2 className="font-serif text-4xl font-medium text-ink sm:text-5xl">Experience</h2>
         <p className="mt-4 text-lg leading-relaxed text-[#3f3848]">
           Product engineering, test automation, freelance builds, and community leadership.
         </p>
-      </div>
+      </Reveal>
 
+      <Reveal delay={90}>
       <ol className="mx-auto mt-12 max-w-3xl space-y-5 border-l border-[#e7c9d6] pl-0">
         {experience.map((item) => (
           <li key={item.id} className="relative pl-7 sm:pl-9">
@@ -32,6 +34,7 @@ export function Experience() {
           </li>
         ))}
       </ol>
+      </Reveal>
     </section>
   );
 }
