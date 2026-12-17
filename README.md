@@ -102,6 +102,12 @@ Each project modal has three image slots. Drop a JPG, PNG, or WebP into `public/
 | `public/images/projects/laviart-1.jpg` | Homepage screenshot |
 | `public/images/projects/laviart-2.jpg` | Interiors page |
 | `public/images/projects/laviart-3.jpg` | Mobile view |
+| `public/images/projects/knee-mri-1.jpg` | MRI preprocessing visual |
+| `public/images/projects/knee-mri-2.jpg` | Model experiment visual |
+| `public/images/projects/knee-mri-3.jpg` | Evaluation visual |
+| `public/images/projects/wedding-1.jpg` | Invitation hero |
+| `public/images/projects/wedding-2.jpg` | Event details screen |
+| `public/images/projects/wedding-3.jpg` | Interactive flow |
 
 PNG and WebP work with the same base name, for example `wanderquest-1.png`.
 

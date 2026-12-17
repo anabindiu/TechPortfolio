@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { projectImage, projects, techStack, type Project } from "../data/projects";
 
 function safeUrl(value: string): string | null {
@@ -15,11 +15,101 @@ function safeUrl(value: string): string | null {
 
 export function Projects() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [index, setIndex] = useState(0);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const drag = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
+  const [endSpace, setEndSpace] = useState(48);
   const open = projects.find((project) => project.id === openId) ?? null;
+
+  useEffect(() => {
+    const measure = () => {
+      const scroller = scrollerRef.current;
+      const card = scroller?.querySelector<HTMLElement>("[data-project-card]");
+      if (!scroller || !card) return;
+      setEndSpace(Math.max(24, scroller.clientWidth - card.clientWidth));
+    };
+    const frame = window.requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  function cardAt(next: number): HTMLElement | null {
+    const scroller = scrollerRef.current;
+    if (!scroller) return null;
+    return scroller.querySelectorAll<HTMLElement>("[data-project-card]")[next] ?? null;
+  }
+
+  function go(next: number) {
+    const clamped = Math.max(0, Math.min(projects.length - 1, next));
+    const scroller = scrollerRef.current;
+    const card = cardAt(clamped);
+    if (!scroller || !card) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const left = card.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
+    scroller.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+    setIndex(clamped);
+  }
+
+  function syncIndex() {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    const cards = [...scroller.querySelectorAll<HTMLElement>("[data-project-card]")];
+    const origin = scroller.getBoundingClientRect().left;
+    let closest = 0;
+    let best = Number.POSITIVE_INFINITY;
+    cards.forEach((card, cardIndex) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - origin);
+      if (distance < best) {
+        best = distance;
+        closest = cardIndex;
+      }
+    });
+    setIndex(closest);
+  }
+
+  function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    drag.current = {
+      active: true,
+      startX: event.clientX,
+      scrollLeft: scroller.scrollLeft,
+      moved: false,
+    };
+    scroller.setPointerCapture(event.pointerId);
+  }
+
+  function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    if (!drag.current.active) return;
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    const delta = event.clientX - drag.current.startX;
+    if (Math.abs(delta) > 6) drag.current.moved = true;
+    scroller.scrollLeft = drag.current.scrollLeft - delta;
+  }
+
+  function onPointerUp(event: ReactPointerEvent<HTMLDivElement>) {
+    drag.current.active = false;
+    if (scrollerRef.current?.hasPointerCapture(event.pointerId)) {
+      scrollerRef.current.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  function openProject(id: string) {
+    if (drag.current.moved) {
+      drag.current.moved = false;
+      return;
+    }
+    setOpenId(id);
+  }
 
   return (
     <div className="bg-[#FDF6F8] px-6 pb-20 pt-8 sm:px-8">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a85d7c]">
           <span aria-hidden="true">⌘ </span>
           Development projects
@@ -33,20 +123,45 @@ export function Projects() {
           reliability.
         </p>
 
-        <ul className="mt-10 space-y-5">
-          {projects.map((project) => (
-            <li key={project.id}>
+        <div className="relative mt-10">
+          <div
+            ref={scrollerRef}
+            tabIndex={0}
+            aria-label="Project carousel"
+            onScroll={syncIndex}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight") {
+                event.preventDefault();
+                go(index + 1);
+              }
+              if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                go(index - 1);
+              }
+            }}
+            className="project-track -mx-6 flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 active:cursor-grabbing sm:-mx-8 sm:px-8"
+          >
+            {projects.map((project) => (
               <button
+                key={project.id}
                 type="button"
-                onClick={() => setOpenId(project.id)}
-                className="w-full rounded-2xl border border-[#f3d7e4] bg-white px-6 py-6 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-card motion-reduce:transform-none"
+                data-project-card
+                onClick={() => openProject(project.id)}
+                className="project-card flex w-[86vw] shrink-0 snap-start flex-col rounded-[28px] border border-[#f3d7e4] bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-card sm:p-8 md:w-[540px] lg:w-[560px]"
               >
-                <span className="block font-serif text-2xl font-medium text-ink">{project.title}</span>
-                <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.14em] text-[#c45c7a]">
+                <CardPreview project={project} />
+                <span className="mt-6 block text-xs font-semibold uppercase tracking-[0.14em] text-[#c45c7a]">
                   {project.eyebrow}
                 </span>
-                <span className="mt-3 block text-[0.98rem] leading-7 text-[#4a3f55]">{project.summary}</span>
-                <span className="mt-4 flex flex-wrap gap-2">
+                <span className="mt-3 block font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">
+                  {project.title}
+                </span>
+                <span className="mt-4 block text-base leading-7 text-[#4a3f55]">{project.summary}</span>
+                <span className="mt-5 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
@@ -56,10 +171,53 @@ export function Projects() {
                     </span>
                   ))}
                 </span>
+                <span className="mt-6 text-sm font-semibold text-[#9a4d6c]">View project →</span>
               </button>
-            </li>
-          ))}
-        </ul>
+            ))}
+            <div aria-hidden="true" className="shrink-0" style={{ width: endSpace }} />
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center gap-4">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Previous project"
+              disabled={index === 0}
+              onClick={() => go(index - 1)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg font-semibold text-[#7a3158] shadow-sm ring-1 ring-[#f0d0de] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ←
+            </button>
+            <p className="min-w-14 text-center text-sm font-semibold text-[#4a3f55]" aria-live="polite">
+              {index + 1} / {projects.length}
+            </p>
+            <button
+              type="button"
+              aria-label="Next project"
+              disabled={index === projects.length - 1}
+              onClick={() => go(index + 1)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg font-semibold text-[#7a3158] shadow-sm ring-1 ring-[#f0d0de] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              →
+            </button>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Choose a project">
+            {projects.map((project, dotIndex) => (
+              <button
+                key={project.id}
+                type="button"
+                role="tab"
+                aria-selected={dotIndex === index}
+                aria-label={`Show ${project.title}`}
+                onClick={() => go(dotIndex)}
+                className={`h-2.5 rounded-full transition ${
+                  dotIndex === index ? "w-6 bg-[#9a4d6c]" : "w-2.5 bg-[#e7c3d2]"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
 
         <p className="mx-auto mt-10 flex w-fit items-center gap-2 rounded-full border border-[#eadfe6] bg-white/80 px-4 py-2 text-sm text-[#5c5466]">
           <span aria-hidden="true">↗</span>
@@ -180,6 +338,22 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         </div>
       </div>
     </div>
+  );
+}
+
+function CardPreview({ project }: { project: Project }) {
+  const first = project.mockups[0];
+  const src = first ? projectImage(first.file) : null;
+  return (
+    <span className="block h-44 overflow-hidden rounded-2xl bg-[#FDF0F5] sm:h-52">
+      {src ? (
+        <img src={src} alt="" className="h-full w-full object-cover" />
+      ) : (
+        <span className="flex h-full items-center justify-center px-6 text-center text-sm text-[#c48aa3]">
+          {first?.label ?? "Add a project visual"}
+        </span>
+      )}
+    </span>
   );
 }
 

@@ -263,6 +263,19 @@
   animation: question-flip 0.35s ease;
 }
 
+.project-track {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.project-track::-webkit-scrollbar {
+  display: none;
+}
+
+.project-card {
+  scroll-snap-align: start;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
   .persona-float,
@@ -271,6 +284,7 @@
   .persona-bubble,
   .article-enter,
   .question-flip,
+  .project-track,
   .persona-enter-right,
   .persona-enter-left,
   .persona-exit-left,

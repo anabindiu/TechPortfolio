@@ -140,6 +140,53 @@ export const projects: Project[] = [
     url: "",
     ctaLabel: "View website",
   },
+  {
+    id: "knee-mri",
+    title: "Knee MRI Abnormality Detection",
+    eyebrow: "Machine learning · Medical imaging",
+    summary:
+      "A machine learning project exploring automated detection of knee abnormalities from MRI scans, focused on image preprocessing, model experimentation, and evaluation.",
+    tags: ["Python", "Machine Learning", "Medical Imaging", "Computer Vision"],
+    subtitle: "Exploring how MRI scans of the knee can be prepared, modeled, and evaluated.",
+    story:
+      "This is a machine learning study of knee MRI scans. The work stays with the practical pieces: preparing images, trying models, and evaluating what those models actually do. It does not claim a clinical result.",
+    workedOn: [
+      "Preparing MRI images so a model can read them.",
+      "Experimenting with model approaches for abnormality detection.",
+      "Evaluating how those models behaved, without treating the result as a diagnosis.",
+    ],
+    mockups: [
+      { file: "knee-mri-1.jpg", label: "Add MRI preprocessing visual" },
+      { file: "knee-mri-2.jpg", label: "Add model experiment visual" },
+      { file: "knee-mri-3.jpg", label: "Add evaluation visual" },
+    ],
+    // Optional: set a real https URL when there is one. Leave empty otherwise.
+    url: "",
+    ctaLabel: "Project link",
+  },
+  {
+    id: "wedding",
+    title: "Interactive Wedding Invitation",
+    eyebrow: "Web design · Front-end development",
+    summary:
+      "A custom interactive wedding invitation website in TypeScript: a playful, responsive digital invite with event details and interactive flows.",
+    tags: ["TypeScript", "Interactive UI", "Front-End", "Responsive Design"],
+    subtitle: "A playful, responsive digital invitation with event details and interactive flows.",
+    story:
+      "I designed and built a custom wedding invitation as a small website. It is written in TypeScript, meant to feel playful on a phone, and it carries the event details through interactive flows.",
+    workedOn: [
+      "Designing the invitation as a responsive web page.",
+      "Building the interactive flows in TypeScript.",
+      "Laying out event details so they stay clear on small screens.",
+    ],
+    mockups: [
+      { file: "wedding-1.jpg", label: "Add invitation hero" },
+      { file: "wedding-2.jpg", label: "Add event details screen" },
+      { file: "wedding-3.jpg", label: "Add interactive flow" },
+    ],
+    url: "https://github.com/anabindiu/maria-flaviu-s-wedding-pages",
+    ctaLabel: "View on GitHub",
+  },
 ];
 
 export const techStack = [
