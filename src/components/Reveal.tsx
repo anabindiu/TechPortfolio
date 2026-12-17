@@ -20,17 +20,29 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        setVisible(true);
-        observer.disconnect();
-      },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
-    );
+    let frame = 0;
+    const revealIfSeen = () => {
+      const rect = node.getBoundingClientRect();
+      const height = window.innerHeight;
+      const seen = rect.top < height * 0.92 && rect.bottom > height * 0.12;
+      if (!seen) return;
+      setVisible(true);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(revealIfSeen);
+    };
 
-    observer.observe(node);
-    return () => observer.disconnect();
+    revealIfSeen();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (

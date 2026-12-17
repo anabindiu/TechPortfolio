@@ -171,9 +171,74 @@
   outline-color: #fff;
 }
 
+@keyframes persona-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-16px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-8px);
+  }
+  85% {
+    transform: translateY(0);
+  }
+}
+
+.persona-celebrate {
+  animation: persona-bounce 0.8s ease;
+}
+
+.persona-spark {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  animation: persona-spark 720ms ease-out forwards;
+}
+
+@keyframes persona-spark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1);
+  }
+}
+
+@keyframes persona-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.persona-bubble {
+  animation: persona-bubble-in 0.35s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
   .persona-float,
+  .persona-celebrate,
+  .persona-spark,
+  .persona-bubble,
   .persona-enter-right,
   .persona-enter-left,
   .persona-exit-left,

@@ -327,6 +327,70 @@ export const personas: Persona[] = [
   },
 ];
 
+export type Mission = {
+  id: string;
+  personaId: string;
+  prompt: string;
+  highlight: string;
+  hints: Record<string, string>;
+};
+
+/** Four rounds, in play order. The correct outfit is `personaId`. */
+export const missions: Mission[] = [
+  {
+    id: "qa-friday",
+    personaId: "tester",
+    prompt:
+      "A Blazor UI checkout flow is throwing flaky bugs right before a Friday release — who do you send in?",
+    highlight:
+      "At MARSworx, Ana built automated UI and component test suites with Selenium WebDriver and bUnit.",
+    hints: {
+      engineer: "I could stare at it over coffee, or try my QA detective coat!",
+      trainer: "I can sharpen a model later. This Friday flake wants the magnifying glass.",
+      leveling: "Love a bonus quest, but this flaky checkout wants the detective coat first.",
+    },
+  },
+  {
+    id: "ship-app",
+    personaId: "engineer",
+    prompt:
+      "The team needs a full-stack web or cross-platform travel app shipped cleanly from UI to database!",
+    highlight:
+      "At MARSworx she built full-stack features with C#, .NET, and Blazor. She co-founded Wanderquest in Flutter and Firebase, and contributes to We The Pixies with TypeScript, Vue.js, and Phaser 3.",
+    hints: {
+      tester: "I can test it once it exists. This one wants the laptop-and-coffee builder.",
+      trainer: "The workshop can wait. Send the full-stack sweater.",
+      leveling: "Future-me loves a pipeline. Today this wants the engineer with the laptop.",
+    },
+  },
+  {
+    id: "ai-workshop",
+    personaId: "trainer",
+    prompt:
+      "An LLM keeps generating buggy code and needs sharper reasoning — plus a community wants a hands-on AI workshop!",
+    highlight:
+      "With DataAnnotation, Ana evaluates, debugs, and improves AI-generated code and reasoning. As VP of Technology at HerAI: Women in AI/ML, she leads hands-on AI/ML workshops.",
+    hints: {
+      engineer: "I can build the app. The model and the workshop want the rose blazer.",
+      tester: "I'd file the bug. Teaching the model wants the AI lead.",
+      leveling: "End-to-end AI is the bonus path. This round wants the workshop lead.",
+    },
+  },
+  {
+    id: "bonus-quest",
+    personaId: "leveling",
+    prompt:
+      "Bonus Quest: Lock down cloud security, automate CI/CD pipelines, and build end-to-end AI systems!",
+    highlight:
+      "This is the leveling-up card: cybersecurity, DevOps, and AI engineering. Paths she is excited to grow into next, still in progress on purpose.",
+    hints: {
+      engineer: "I ship the app. The bonus quest wants the jacket with the lock and the cloud.",
+      tester: "I hunt flakes. This bonus quest wants the futuristic coat.",
+      trainer: "I lead the workshop. The bonus quest is the leveling-up jacket.",
+    },
+  },
+];
+
 export const contact = {
   title: "Let's Connect",
   body: "Open to junior software developer, QA/SDET, and AI trainer roles — Calgary, or remote in Canada and the US.",
