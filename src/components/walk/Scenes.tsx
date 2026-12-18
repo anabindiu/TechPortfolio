@@ -1282,7 +1282,59 @@ function MarsWorx({ id }: SceneProps) {
   );
 }
 
-/* 16. DataAnnotation: training AI from a cozy home desk. */
+/* 16. laviart Interiors/Inspired: family business with interior design and customer service. */
+function Laviart({ id }: SceneProps) {
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`${id}-wall`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#f5e6d3" />
+          <stop offset="1" stopColor="#e8d4b8" />
+        </linearGradient>
+      </defs>
+      <rect x={L} y="0" width={W} height={FLOOR} fill={`url(#${id}-wall)`} />
+      {/* Design mood boards on wall */}
+      <g>
+        <rect x="80" y="150" width="200" height="280" fill="#fff8f0" stroke="#d4a574" strokeWidth="4" rx="2" />
+        <rect x="100" y="170" width="40" height="60" fill="#e8c4a0" />
+        <rect x="150" y="170" width="40" height="60" fill="#b8956a" />
+        <rect x="100" y="240" width="40" height="60" fill="#f0e4d6" />
+        <rect x="150" y="240" width="40" height="60" fill="#d4a89c" />
+        <text x="180" y="440" textAnchor="middle" fontSize="14" fontWeight="700" fill="#8a6d4a">Mood Board</text>
+      </g>
+      {/* Color swatches */}
+      <g>
+        <circle cx="350" cy="200" r="30" fill="#c9b8a8" />
+        <circle cx="420" cy="200" r="30" fill="#d4a574" />
+        <circle cx="490" cy="200" r="30" fill="#8a7a6a" />
+        <circle cx="560" cy="200" r="30" fill="#f0d7be" />
+      </g>
+      {/* Design workstation with family members */}
+      <rect x="850" y="560" width="500" height="25" fill="#c9a580" rx="4" />
+      <rect x="880" y="585" width="15" height="135" fill="#a0845a" />
+      <rect x="1310" y="585" width="15" height="135" fill="#a0845a" />
+      {/* Family members working around table */}
+      {/* Mother */}
+      <Person x={900} y={FLOOR - 85} s={0.85} shirt="#d4a89c" hair="#8b6f47" seated back />
+      {/* Father */}
+      <Person x={980} y={FLOOR - 85} s={0.95} shirt="#8a9cb5" hair="#6a6a72" seated back />
+      {/* Sister */}
+      <Person x={1060} y={FLOOR - 85} s={0.88} shirt="#c9a8b8" hair="#7a6f5a" long seated back />
+      {/* Ana */}
+      <Person x={1140} y={FLOOR - 85} s={0.9} shirt="#b8956a" hair="#8b6f47" long seated back />
+      {/* Website/design work on wall */}
+      <rect x="1450" y="250" width="220" height="180" fill="#fff" stroke="#d4a574" strokeWidth="3" rx="4" />
+      <rect x="1465" y="265" width="190" height="80" fill="#f5e6d3" />
+      <text x="1560" y="310" textAnchor="middle" fontSize="12" fontWeight="700" fill="#8a6d4a">Website</text>
+      <rect x="1465" y="355" width="190" height="60" fill="#e8d4b8" />
+      <text x="1560" y="390" textAnchor="middle" fontSize="10" fill="#8a6d4a">Interior Design Ideas</text>
+      <Floor id={id} top="#d9c4a8" bottom="#c9a989" />
+      <rect x={L} y={FLOOR - 20} width={W} height="120" fill="#8a8a96" opacity="0.08" />
+    </g>
+  );
+}
+
+/* 17. DataAnnotation: training AI from a cozy home desk. */
 function DataAnnotation({ id }: SceneProps) {
   return (
     <g>
@@ -1401,6 +1453,7 @@ export const scenes: Record<string, (props: SceneProps) => ReactNode> = {
   atari: Atari,
   nobal: Nobal,
   marsworx: MarsWorx,
+  laviart: Laviart,
   dataannotation: DataAnnotation,
   today: Today,
 };

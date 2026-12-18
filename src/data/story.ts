@@ -301,6 +301,24 @@ export const storyChapters: StoryChapter[] = [
     photo: "15-marsworx.jpg",
   },
   {
+    id: "laviart",
+    title: "laviart Interiors/Inspired",
+    when: "Between marsworx and DataAnnotation",
+    place: "laviart Interiors/Inspired",
+    body: "Between marsworx and my next role, I started a family business with my parents and sister called laviart Interiors/Inspired. We help people transform their spaces with interior design ideas and services. I've been managing the website, handling customer service, and contributing creative ideas. We've attended events together to promote the business, and working alongside my family has been both challenging and rewarding.",
+    thought: "Building something with the people I love.",
+    age: "adult",
+    outfit: "denim",
+    activity: {
+      x: 1050,
+      y: 450,
+      zoom: 2.3,
+      label: "The design portfolio",
+      detail: "Mood boards, color swatches, and project ideas. Creating beautiful spaces with my family, learning the business side of creativity, and discovering what it means to build something together.",
+    },
+    photo: "16-laviart.jpg",
+  },
+  {
     id: "dataannotation",
     title: "AI Trainer at DataAnnotation",
     when: "Now",
@@ -316,7 +334,7 @@ export const storyChapters: StoryChapter[] = [
       label: "The AI chat",
       detail: "Reviewing, correcting, and teaching models. Being part of the tech change I promised my parents I would be part of, back in that museum in London.",
     },
-    photo: "16-dataannotation.jpg",
+    photo: "17-dataannotation.jpg",
   },
   {
     id: "today",
@@ -324,7 +342,7 @@ export const storyChapters: StoryChapter[] = [
     when: "Today",
     place: "What comes next",
     body: "I am looking for my next opportunity to grow, and for someone to believe in me.",
-    thought: "Ready for what's next.",
+    thought: "Ready for what’s next.",
     age: "adult",
     outfit: "sundress",
     activity: {
@@ -334,7 +352,7 @@ export const storyChapters: StoryChapter[] = [
       label: "The signpost",
       detail: "From the girl in front of the TV to an engineer looking for her next team. If you are building something you believe in, I would love to hear about it.",
     },
-    photo: "17-today.jpg",
+    photo: "18-today.jpg",
     cta: { label: "Let’s connect", href: "/#contact" },
   },
 ];
