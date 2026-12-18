@@ -59,7 +59,7 @@ export const hero = {
 };
 
 export const about = {
-  title: "Software developer & builder",
+  title: "Programmer & builder",
   paragraphs: [
     "I'm a Calgary-based software developer with a BSc in Computer Science from the University of Calgary. I work across full-stack web and mobile apps, automated testing and QA, and AI evaluation.",
     "I like work that feels calm and intentional: readable interfaces, reliable tests, and clear technical teaching. I also organize and lead hands-on AI/ML workshops as VP of Technology at HerAI.",
@@ -74,11 +74,11 @@ export const about = {
 export const portraits = {
   main: {
     src: "/images/portrait-main.jpg",
-    alt: "Autumn yard with a brick house and falling leaves — portrait placeholder",
+    alt: "Ana at the Hungarian Parliament building in Budapest, wearing a white dress",
   },
   secondary: {
-    src: "/images/portrait-secondary.jpg",
-    alt: "Lamplit library chair and bookshelves — portrait placeholder",
+    src: "/images/portrait-secondary.webp",
+    alt: "Ana at her coding desk, wearing a denim vest over a white lace top",
   },
 };
 
@@ -118,7 +118,7 @@ export const experience: ExperienceItem[] = [
     id: "dataannotation",
     organization: "DataAnnotation · Freelance · Remote",
     role: "AI Trainer & Software Developer",
-    dates: "Through Dec 2026",
+    dates: "Jul 2025 – Now",
     points: [
       "Evaluating AI-generated code and technical reasoning.",
       "Debugging that code across software engineering tasks.",

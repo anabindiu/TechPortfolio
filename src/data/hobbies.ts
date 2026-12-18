@@ -26,10 +26,6 @@ export const photography: HobbyGallery = {
   photos: [
     { file: "photography/photo-1.jpg", label: "Morning light", alt: "A photograph by Ana Bindiu" },
     { file: "photography/photo-2.jpg", label: "A quiet street", alt: "A photograph by Ana Bindiu" },
-    { file: "photography/photo-3.jpg", label: "Close to home", alt: "A photograph by Ana Bindiu" },
-    { file: "photography/photo-4.jpg", label: "On the way", alt: "A photograph by Ana Bindiu" },
-    { file: "photography/photo-5.jpg", label: "Soft color", alt: "A photograph by Ana Bindiu" },
-    { file: "photography/photo-6.jpg", label: "Looking up", alt: "A photograph by Ana Bindiu" },
   ],
 };
 
@@ -41,9 +37,6 @@ export const painting: HobbyGallery = {
     "I love painting. These frames are for the canvases I want to keep nearby — studies, small pieces, and work still in progress.",
   photos: [
     { file: "painting/painting-1.jpg", label: "A study in color", alt: "A painting by Ana Bindiu" },
-    { file: "painting/painting-2.jpg", label: "A small canvas", alt: "A painting by Ana Bindiu" },
-    { file: "painting/painting-3.jpg", label: "Brushwork", alt: "A painting by Ana Bindiu" },
-    { file: "painting/painting-4.jpg", label: "Something unfinished", alt: "A painting by Ana Bindiu" },
   ],
 };
 

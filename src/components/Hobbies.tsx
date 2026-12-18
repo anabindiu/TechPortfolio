@@ -1,12 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import {
   hobbyImage,
-  mellowDetour,
   music,
   outdoors,
   painting,
   photography,
-  youtubeHref,
   type HobbyPhoto,
 } from "../data/hobbies";
 
@@ -19,7 +17,7 @@ export function Hobbies() {
           The things I love when I close the editor.
         </h1>
         <p className="mt-5 max-w-3xl text-base leading-7 text-[#4a3f55] sm:text-lg">
-          Photography, painting, music with my sister, time outside, and a quiet ambience channel.
+          Photography, painting, music with my sister, and time outside.
         </p>
 
         <Gallery
@@ -38,7 +36,6 @@ export function Hobbies() {
         />
         <Music />
         <Outdoors />
-        <Mellow />
       </div>
     </div>
   );
@@ -185,35 +182,6 @@ function Outdoors() {
           onIndex={setOpen}
         />
       ) : null}
-    </section>
-  );
-}
-
-function Mellow() {
-  const href = youtubeHref(mellowDetour.channelUrl);
-  return (
-    <section className="mt-16" aria-labelledby="mellow-heading">
-      <article className="rounded-[28px] border border-[#eadfe6] bg-[#fffaf8] px-6 py-8 sm:px-10 sm:py-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#a85d7c]">{mellowDetour.eyebrow}</p>
-        <h2 id="mellow-heading" className="mt-3 font-serif text-3xl font-medium text-ink sm:text-4xl">
-          {mellowDetour.title}
-        </h2>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-[#4a3f55]">{mellowDetour.intro}</p>
-        {href ? (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7a3158] px-5 py-2.5 text-sm font-semibold text-white"
-          >
-            Watch on YouTube
-          </a>
-        ) : (
-          <p className="mt-6 inline-flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-medium text-[#7a3158] ring-1 ring-[#f0d0de]">
-            YouTube link coming soon
-          </p>
-        )}
-      </article>
     </section>
   );
 }
