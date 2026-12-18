@@ -302,10 +302,10 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     id: "laviart",
-    title: "laviart Interiors/Inspired",
+    title: "Laviart Interiors / Inspired",
     when: "Between marsworx and DataAnnotation",
-    place: "laviart Interiors/Inspired",
-    body: "Between marsworx and my next role, I started a family business with my parents and sister called laviart Interiors/Inspired. We help people transform their spaces with interior design ideas and services. I've been managing the website, handling customer service, and contributing creative ideas. We've attended events together to promote the business, and working alongside my family has been both challenging and rewarding.",
+    place: "Laviart Interiors / Inspired",
+    body: "After my time at MARSworx, I became more involved in my family's interior design business, working alongside my parents and sister. I've been responsible for developing and managing the website, handling customer inquiries and contributing creative ideas. We've also attended events together to showcase our work. It's been a wonderful opportunity to combine my technical background with my creative interests while working with the people I love.",
     thought: "Building something with the people I love.",
     age: "adult",
     outfit: "denim",
