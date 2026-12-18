@@ -1288,43 +1288,79 @@ function Laviart({ id }: SceneProps) {
     <g>
       <defs>
         <style>{`
+          @keyframes wallColor {
+            0% { fill: #f5e6d1; }
+            25% { fill: #f5e6d1; }
+            32.8% { fill: #bad9ab; }
+            100% { fill: #bad9ab; }
+          }
           @keyframes laviniaAnim {
-            0% { opacity: 1; } /* Talks and gestures */
+            0% { opacity: 1; }
             25% { opacity: 1; }
             26% { opacity: 0; }
-            50% { opacity: 0; } /* Turns towards Ovi */
+            50% { opacity: 0; }
             51% { opacity: 1; }
             54% { opacity: 1; }
-            55% { opacity: 0; } /* Turns towards Maria */
+            55% { opacity: 0; }
             81% { opacity: 0; }
-            82% { opacity: 1; } /* Responds and gestures */
+            82% { opacity: 1; }
             100% { opacity: 1; }
           }
           @keyframes oviAnim {
             0% { opacity: 0; }
-            25% { opacity: 1; } /* Talks while holding painting */
+            25% { opacity: 1; }
             40% { opacity: 1; }
-            41% { opacity: 0; } /* Pointing pose */
-            54% { opacity: 0; }
-            55% { opacity: 0; }
+            41% { opacity: 0; }
             100% { opacity: 0; }
           }
           @keyframes mariaAnim {
             0% { opacity: 0; }
             54% { opacity: 0; }
-            55% { opacity: 1; } /* Speaks while holding plant */
+            55% { opacity: 1; }
             69% { opacity: 1; }
-            70% { opacity: 0; } /* Clasped hands pose */
-            81% { opacity: 0; }
+            70% { opacity: 0; }
             100% { opacity: 0; }
           }
+          @keyframes dialogLavinia1 {
+            0% { opacity: 1; }
+            25% { opacity: 1; }
+            26% { opacity: 0; }
+            100% { opacity: 0; }
+          }
+          @keyframes dialogOvi {
+            0% { opacity: 0; }
+            25% { opacity: 0; }
+            26% { opacity: 1; }
+            41% { opacity: 1; }
+            42% { opacity: 0; }
+            100% { opacity: 0; }
+          }
+          @keyframes dialogMaria {
+            0% { opacity: 0; }
+            54% { opacity: 0; }
+            55% { opacity: 1; }
+            69% { opacity: 1; }
+            70% { opacity: 0; }
+            100% { opacity: 0; }
+          }
+          @keyframes dialogLavinia2 {
+            0% { opacity: 0; }
+            81% { opacity: 0; }
+            82% { opacity: 1; }
+            100% { opacity: 1; }
+          }
+          .wk-wall { animation: wallColor 8s infinite; }
           .wk-lavinia-speak { animation: laviniaAnim 8s infinite; }
           .wk-ovi-speak { animation: oviAnim 8s infinite; }
           .wk-maria-speak { animation: mariaAnim 8s infinite; }
+          .wk-dialog-lavinia-1 { animation: dialogLavinia1 8s infinite; }
+          .wk-dialog-ovi { animation: dialogOvi 8s infinite; }
+          .wk-dialog-maria { animation: dialogMaria 8s infinite; }
+          .wk-dialog-lavinia-2 { animation: dialogLavinia2 8s infinite; }
         `}</style>
       </defs>
-      {/* Background */}
-      <rect x={L} y="0" width={W} height={FLOOR} fill="#f5e6d1" />
+      {/* Background - transforms from beige to sage green */}
+      <rect className="wk-wall" x={L} y="0" width={W} height={FLOOR} />
 
       {/* Floor with circular gradient */}
       <ellipse cx={L + W / 2} cy={FLOOR - 60} rx={W / 2} ry="140" fill="#d9b8a0" opacity="0.4" />
@@ -1352,6 +1388,18 @@ function Laviart({ id }: SceneProps) {
 
       {/* Plant */}
       <image href="/family/Plant.png" x="1150" y="230" width="120" height="140" />
+
+      {/* Dialogue - Lavinia starts */}
+      <text className="wk-dialog-lavinia-1" x="800" y="150" textAnchor="middle" fontSize="18" fontWeight="600" fill="#553b43" fontFamily="sans-serif">How about sage green?</text>
+
+      {/* Dialogue - Ovi responds */}
+      <text className="wk-dialog-ovi" x="600" y="150" textAnchor="middle" fontSize="18" fontWeight="600" fill="#553b43" fontFamily="sans-serif">It matches the hills in this painting.</text>
+
+      {/* Dialogue - Maria speaks */}
+      <text className="wk-dialog-maria" x="1200" y="150" textAnchor="middle" fontSize="18" fontWeight="600" fill="#553b43" fontFamily="sans-serif">I'll put the plant right here.</text>
+
+      {/* Dialogue - Lavinia responds */}
+      <text className="wk-dialog-lavinia-2" x="800" y="150" textAnchor="middle" fontSize="18" fontWeight="600" fill="#553b43" fontFamily="sans-serif">Now it feels like home!</text>
 
       <Floor id={id} top="#c79d7b" bottom="#b8956a" />
     </g>
