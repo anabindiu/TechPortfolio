@@ -152,7 +152,7 @@ export function PersonaSwitcher() {
     >
       <Reveal>
         <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-20 lg:py-24">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col items-center justify-center gap-6 sm:gap-4">
             <p className="text-sm font-semibold uppercase tracking-[0.16em]" style={{ color: persona.accentDeep }}>
               Meet Ana
             </p>
@@ -532,29 +532,34 @@ function PortraitColumn({
           ) : null}
         </div>
 
-        <div className="mt-5 flex flex-wrap justify-center gap-2 px-2" role="tablist" aria-label="Ana's roles">
-          {personas.map((item, itemIndex) => {
-            const selected = itemIndex === index;
-            return (
-              <button
-                key={item.id}
-                id={`persona-tab-${item.id}`}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls="persona-panel"
-                tabIndex={selected ? 0 : -1}
-                disabled={outfitLocked}
-                className={`min-h-11 rounded-full px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
-                  selected ? "text-white shadow-sm" : "bg-white/80 text-[#4e4658] ring-1 ring-black/5 hover:bg-white"
-                }`}
-                style={selected ? { backgroundColor: item.accentDeep } : undefined}
-                onClick={() => onPick(itemIndex)}
-              >
-                {item.shortLabel}
-              </button>
-            );
-          })}
+        <div className="mt-6 flex flex-col items-center gap-4 px-2">
+          <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Ana's roles">
+            {personas.map((item, itemIndex) => {
+              const selected = itemIndex === index;
+              return (
+                <button
+                  key={item.id}
+                  id={`persona-tab-${item.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls="persona-panel"
+                  tabIndex={selected ? 0 : -1}
+                  disabled={outfitLocked}
+                  className={`min-h-11 rounded-full px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                    selected ? "text-white shadow-sm" : "bg-white/80 text-[#4e4658] ring-1 ring-black/5 hover:bg-white"
+                  }`}
+                  style={selected ? { backgroundColor: item.accentDeep } : undefined}
+                  onClick={() => onPick(itemIndex)}
+                >
+                  {item.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+          <div className="text-center text-sm text-[#7a7281]">
+            Development · QA · AI · Research · What's Next
+          </div>
         </div>
       </div>
     </div>
