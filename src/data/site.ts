@@ -59,10 +59,12 @@ export const hero = {
 };
 
 export const about = {
-  title: "Programmer & builder",
+  title: "Hi, I'm Ana!",
   paragraphs: [
-    "I'm a Calgary-based software developer with a BSc in Computer Science from the University of Calgary. I work across full-stack web and mobile apps, automated testing and QA, and AI evaluation.",
-    "I like work that feels calm and intentional: readable interfaces, reliable tests, and clear technical teaching. I also organize and lead hands-on AI/ML workshops as VP of Technology at HerAI.",
+    "Originally from Romania and now based in Calgary, Canada, I'm a computer science graduate with a love for technology, creativity and understanding how the world works.",
+    "I've always been fascinated by subjects that make me question what I know. Whether it's computer science, philosophy, psychology or artificial intelligence, I love exploring ideas that challenge the way I think.",
+    "One of my favourite things about technology is how much room there is for imagination. I can have an idea one evening and spend the next few days figuring out how to bring it to life.",
+    "When I'm away from my computer, you'll probably find me somewhere in the mountains, travelling, painting, taking photographs or working on another creative project.",
   ],
 };
 
@@ -449,7 +451,7 @@ export const missions: Mission[] = [
 
 export const contact = {
   title: "Let's Connect",
-  body: "Open to junior software developer, QA/SDET, and AI trainer roles — Calgary, or remote in Canada and the US.",
+  body: "I'm currently exploring opportunities in software development, quality assurance and artificial intelligence. Whether you have an opportunity in mind, would like to collaborate or simply want to have a conversation about technology, I'd love to hear from you.",
 };
 
 /** Returns a real Substack URL, or null when it has not been set. */

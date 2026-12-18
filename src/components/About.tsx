@@ -1,22 +1,9 @@
-import { about, pillars, portraits } from "../data/site";
-import { BugIcon, CodeIcon, SparkIcon } from "./icons";
+import { about, portraits } from "../data/site";
 import { PersonaSwitcher } from "./PersonaSwitcher";
 import { WalkInWorld } from "./WalkInWorld";
 import { PhotoFrame } from "./PhotoFrame";
 import { AutumnFallback, LibraryFallback } from "./PortraitFallbacks";
 import { Reveal } from "./Reveal";
-
-const pillarIcons = {
-  code: CodeIcon,
-  bug: BugIcon,
-  spark: SparkIcon,
-} as const;
-
-const pillarTones = {
-  code: "text-[#6f4df0]",
-  bug: "text-[#d63d78]",
-  spark: "text-[#2f98d4]",
-} as const;
 
 export function About() {
   return (
@@ -52,22 +39,6 @@ export function About() {
         </Reveal>
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-5 px-6 pb-16 pt-8 sm:px-8 md:grid-cols-3 lg:pb-20 lg:pt-10">
-        {pillars.map((pillar, pillarIndex) => {
-          const Icon = pillarIcons[pillar.icon];
-          return (
-            <Reveal key={pillar.id} className="h-full" delay={pillarIndex * 80}>
-              <article className="h-full rounded-2xl border border-[#f4e7ee] bg-white p-7 shadow-card">
-                <Icon className={`h-8 w-8 ${pillarTones[pillar.icon]}`} />
-                <h3 className="mt-4 font-serif text-[1.45rem] font-medium leading-snug text-ink">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-[0.98rem] leading-7 text-[#3f3848]">{pillar.body}</p>
-              </article>
-            </Reveal>
-          );
-        })}
-      </div>
     </section>
   );
 }
