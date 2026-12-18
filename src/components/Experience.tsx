@@ -3,7 +3,7 @@ import { experience } from "../data/site";
 import { Reveal } from "./Reveal";
 
 const professionalIds = ["dataannotation", "laviart", "marsworx", "nobal", "research"];
-const volunteerIds = ["pixies", "herai"];
+const volunteerIds = ["pixies", "herai", "samaritan", "wavemakers"];
 
 export function Experience() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -29,7 +29,18 @@ export function Experience() {
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1">
               <h3 className="font-serif text-[1.45rem] font-medium leading-snug text-ink">
-                {item.organization}
+                {item.link ? (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-rose-deep transition"
+                  >
+                    {item.organization}
+                  </a>
+                ) : (
+                  item.organization
+                )}
               </h3>
               <p className="mt-1 text-sm font-semibold text-[#5c3150]">{item.role}</p>
               {item.dates ? (

@@ -113,6 +113,7 @@ export type ExperienceItem = {
   summary?: string;
   /** Short grounded points. Use these when a role reads better as a list. */
   points?: string[];
+  link?: string;
 };
 
 export const experience: ExperienceItem[] = [
@@ -185,6 +186,29 @@ export const experience: ExperienceItem[] = [
     points: [
       "Lead technology initiatives and facilitate hands-on AI/ML workshops for 50+ community members.",
       "Develop technical learning resources, evaluate emerging technologies and support HerAI's digital platforms.",
+    ],
+  },
+  {
+    id: "samaritan",
+    organization: "Samaritan's Purse Canada",
+    role: "Volunteer · Calgary, AB",
+    dates: "Nov 2025 – Dec 2025",
+    points: [
+      "Organized, sorted, and prepared donated items for international relief distribution.",
+      "Collaborated with volunteers to pack supplies efficiently in a high-volume environment.",
+      "Performed logistics and quality checks to ensure donated items met shipping standards.",
+    ],
+  },
+  {
+    id: "wavemakers",
+    organization: "Wavemakers",
+    role: "Cohort 17 Student · Certificate of Completion",
+    dates: "Feb 2023 – Mar 2023",
+    link: "https://credentials.wavemakers.network/verifier?id=233f9d64-eccc-41ea-8f3a-f46d4c2a3b9c&dbl=to",
+    points: [
+      "Completed immersive training focused on social and environmental initiatives, project management, teamwork, and problem-solving.",
+      "Led a project exploring sustainable and affordable approaches to improving urban infrastructure in Canada.",
+      "Helped organize a community contest that encouraged participants to develop innovative infrastructure design ideas.",
     ],
   },
 ];
