@@ -1288,7 +1288,39 @@ function Laviart({ id }: SceneProps) {
     <g>
       <defs>
         <style>{`
-          /* Characters standing naturally in scene */
+          @keyframes laviniaAnim {
+            0% { opacity: 1; } /* Talks and gestures */
+            25% { opacity: 1; }
+            26% { opacity: 0; }
+            50% { opacity: 0; } /* Turns towards Ovi */
+            51% { opacity: 1; }
+            54% { opacity: 1; }
+            55% { opacity: 0; } /* Turns towards Maria */
+            81% { opacity: 0; }
+            82% { opacity: 1; } /* Responds and gestures */
+            100% { opacity: 1; }
+          }
+          @keyframes oviAnim {
+            0% { opacity: 0; }
+            25% { opacity: 1; } /* Talks while holding painting */
+            40% { opacity: 1; }
+            41% { opacity: 0; } /* Pointing pose */
+            54% { opacity: 0; }
+            55% { opacity: 0; }
+            100% { opacity: 0; }
+          }
+          @keyframes mariaAnim {
+            0% { opacity: 0; }
+            54% { opacity: 0; }
+            55% { opacity: 1; } /* Speaks while holding plant */
+            69% { opacity: 1; }
+            70% { opacity: 0; } /* Clasped hands pose */
+            81% { opacity: 0; }
+            100% { opacity: 0; }
+          }
+          .wk-lavinia-speak { animation: laviniaAnim 8s infinite; }
+          .wk-ovi-speak { animation: oviAnim 8s infinite; }
+          .wk-maria-speak { animation: mariaAnim 8s infinite; }
         `}</style>
       </defs>
       {/* Background */}
@@ -1302,14 +1334,18 @@ function Laviart({ id }: SceneProps) {
       <rect x="970" y="530" width="15" height="140" fill="#6a5a3a" rx="2" />
       <rect x="1070" y="530" width="15" height="140" fill="#6a5a3a" rx="2" />
 
-      {/* Ovi - left - standing pose with mouth animation */}
-      <image href="/family/Ovi00.png" x="230" y={FLOOR - 362} width="200" height="362" />
+      {/* Ovi - talking while holding painting (0-3.75s), then pointing (3.25-4.3s) */}
+      <image className="wk-ovi-speak" href="/family/Ovi02.png" x="230" y={FLOOR - 362} width="200" height="362" />
+      <image className="wk-ovi-speak" href="/family/Ovi12.png" x="230" y={FLOOR - 362} width="200" height="362" style={{ animationDelay: "-0.5s" }} />
 
-      {/* Lavinia - center - standing pose with mouth animation */}
-      <image href="/family/Lavinia00.png" x="750" y={FLOOR - 362} width="200" height="362" />
+      {/* Lavinia - talking (0-2s), turning (2-5.5s), responding (6.5-8s) */}
+      <image className="wk-lavinia-speak" href="/family/Lavinia02.png" x="750" y={FLOOR - 362} width="200" height="362" />
+      <image className="wk-lavinia-speak" href="/family/Lavinia11.png" x="750" y={FLOOR - 362} width="200" height="362" style={{ animationDelay: "-0.5s" }} />
+      <image className="wk-lavinia-speak" href="/family/Lavinia02.png" x="750" y={FLOOR - 362} width="200" height="362" style={{ animationDelay: "-1s" }} />
 
-      {/* Maria - right - standing pose with mouth animation */}
-      <image href="/family/Maria00.png" x="1270" y={FLOOR - 362} width="200" height="362" />
+      {/* Maria - speaking (4.3-5.5s), clasped hands (5.5-6.5s) */}
+      <image className="wk-maria-speak" href="/family/Maria02.png" x="1270" y={FLOOR - 362} width="200" height="362" />
+      <image className="wk-maria-speak" href="/family/Maria11.png" x="1270" y={FLOOR - 362} width="200" height="362" style={{ animationDelay: "-0.5s" }} />
 
       {/* Painting */}
       <image href="/family/Painting.png" x="400" y="200" width="150" height="120" />
