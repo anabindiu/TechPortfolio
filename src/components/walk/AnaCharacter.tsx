@@ -20,8 +20,10 @@ const CHARACTER_IMAGES: Record<AnaAge, string> = {
   adult: "/characters/23.png",
 };
 
+const UNIVERSITY_OUTFITS = ["school", "travel"];
+
 export const AnaCharacter = forwardRef<AnaCharacterHandle, Props>(
-  ({ age, outfit: _outfit, label }, ref) => {
+  ({ age, outfit, label }, ref) => {
     const containerRef = useRef<HTMLDivElement>(null);
 
     useImperativeHandle(
@@ -29,7 +31,7 @@ export const AnaCharacter = forwardRef<AnaCharacterHandle, Props>(
       () => ({
         pose: (phase: number, amount: number, _time: number) => {
           if (!containerRef.current) return;
-          
+
           // Walking animation - body bobs up and down
           const bobOffset = Math.abs(Math.sin(phase * Math.PI * 2)) * 2;
           containerRef.current.style.transform = `translateY(${-bobOffset * amount}px)`;
@@ -38,8 +40,9 @@ export const AnaCharacter = forwardRef<AnaCharacterHandle, Props>(
       []
     );
 
-    
-    const imageUrl = CHARACTER_IMAGES[age];
+    // Use university character image (24) for early adult school/travel outfits
+    const isUniversity = age === "adult" && outfit && UNIVERSITY_OUTFITS.includes(outfit);
+    const imageUrl = isUniversity ? "/characters/24.png" : CHARACTER_IMAGES[age];
 
     return (
       <div
