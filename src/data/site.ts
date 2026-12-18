@@ -173,7 +173,7 @@ export const experience: ExperienceItem[] = [
     organization: "We The Pixies",
     role: "Volunteer Game Developer · Remote",
     dates: "Jul 2026 – Present",
-    link: "#projects",
+    link: "/projects",
     points: [
       "Develop interactive minigames for a community-led recreation of Disney's Pixie Hollow.",
       "Debug gameplay mechanics and collaborate on feature development, testing and code reviews through GitLab.",
@@ -184,7 +184,7 @@ export const experience: ExperienceItem[] = [
     organization: "HerAI: Women in AI/ML",
     role: "Vice President of Technology",
     dates: "Sep 2023 – Present",
-    link: "#projects",
+    link: "/projects",
     points: [
       "Lead technology initiatives and facilitate hands-on AI/ML workshops for 50+ community members.",
       "Develop technical learning resources, evaluate emerging technologies and support HerAI's digital platforms.",

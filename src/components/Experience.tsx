@@ -15,6 +15,10 @@ export function Experience() {
     setExpandedId(expandedId === id ? null : id);
   };
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.stopPropagation();
+  };
+
   const ExperienceCard = ({ item }: { item: (typeof experience)[0] }) => {
     const isExpanded = expandedId === item.id;
 
@@ -32,8 +36,9 @@ export function Experience() {
                 {item.link ? (
                   <a
                     href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    onClick={handleLinkClick}
+                    target={item.link.startsWith("http") ? "_blank" : undefined}
+                    rel={item.link.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="hover:text-rose-deep transition"
                   >
                     {item.organization}
