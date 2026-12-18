@@ -1241,10 +1241,10 @@ function MarsWorx({ id }: SceneProps) {
       {/* COBS bread box on table */}
       <rect x="1030" y="490" width="100" height="70" fill="#f4d896" stroke="#d4a856" strokeWidth="2" />
       <text x="1080" y="525" textAnchor="middle" fontSize="20" fontWeight="700" fill="#8b6239">COBS</text>
-      {/* People sitting around table */}
-      <Person x={970} y={FLOOR} s={0.92} shirt="#6b7280" hair="#7a7a84" seated back />
-      <Person x={1070} y={FLOOR} s={0.9} shirt="#d36b4c" hair="#8b6f47" long seated back />
-      <Person x={1160} y={FLOOR} s={0.94} shirt="#8a9cb5" hair="#8a8a92" seated back />
+      {/* People sitting around table with visible legs */}
+      <Person x={970} y={FLOOR - 80} s={0.92} shirt="#6b7280" hair="#7a7a84" seated back />
+      <Person x={1070} y={FLOOR - 80} s={0.9} shirt="#d36b4c" hair="#8b6f47" long seated back />
+      <Person x={1160} y={FLOOR - 80} s={0.94} shirt="#8a9cb5" hair="#8a8a92" seated back />
       <Floor id={id} top="#b9b2a8" bottom="#9a9389" />
       <rect x={L} y={FLOOR - 20} width={W} height="120" fill="#8a8a96" opacity="0.15" />
     </g>
