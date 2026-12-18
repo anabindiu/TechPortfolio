@@ -1291,21 +1291,79 @@ function Laviart({ id }: SceneProps) {
           <stop offset="0" stopColor="#f5e6d3" />
           <stop offset="1" stopColor="#e8d4b8" />
         </linearGradient>
+        <style>{`
+          @keyframes oviWalk {
+            0% { opacity: 1; }
+            16% { opacity: 1; }
+            17% { opacity: 0; }
+            33% { opacity: 0; }
+            34% { opacity: 1; }
+            50% { opacity: 1; }
+            51% { opacity: 0; }
+            66% { opacity: 0; }
+            67% { opacity: 1; }
+            83% { opacity: 1; }
+            84% { opacity: 0; }
+            100% { opacity: 0; }
+          }
+          @keyframes mariaWalk {
+            0% { opacity: 0; }
+            16% { opacity: 0; }
+            17% { opacity: 1; }
+            33% { opacity: 1; }
+            34% { opacity: 0; }
+            50% { opacity: 0; }
+            51% { opacity: 1; }
+            66% { opacity: 1; }
+            67% { opacity: 0; }
+            83% { opacity: 0; }
+            84% { opacity: 1; }
+            100% { opacity: 1; }
+          }
+          @keyframes laviniaWalk {
+            0% { opacity: 0; }
+            25% { opacity: 0; }
+            26% { opacity: 1; }
+            50% { opacity: 1; }
+            51% { opacity: 0; }
+            75% { opacity: 0; }
+            76% { opacity: 1; }
+            100% { opacity: 1; }
+          }
+          .wk-ovi-pose { animation: oviWalk 4s infinite; }
+          .wk-maria-pose { animation: mariaWalk 4s infinite; }
+          .wk-lavinia-pose { animation: laviniaWalk 4s infinite; }
+        `}</style>
       </defs>
       <rect x={L} y="0" width={W} height={FLOOR} fill={`url(#${id}-wall)`} />
-      
+
       {/* Painting on wall */}
       <image href="/family/Painting.png" x="80" y="120" width="220" height="200" />
-      
-      {/* Ovi - boy pointing */}
-      <image href="/family/Ovi02.png" x="300" y="350" width="180" height="280" />
-      
-      {/* Maria - sister */}
-      <image href="/family/Maria01.png" x="750" y="340" width="180" height="300" />
-      
-      {/* Lavinia - mother */}
-      <image href="/family/Lavinia01.png" x="1180" y="340" width="180" height="300" />
-      
+
+      {/* Ovi - boy pointing - animated */}
+      <image className="wk-ovi-pose" href="/family/Ovi00.png" x="300" y="350" width="180" height="280" />
+      <image className="wk-ovi-pose" href="/family/Ovi01.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-0.67s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi02.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-1.33s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi10.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-2s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi11.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-2.67s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi12.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-3.33s" }} />
+
+      {/* Maria - sister - animated */}
+      <image className="wk-maria-pose" href="/family/Maria00.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-0.33s" }} />
+      <image className="wk-maria-pose" href="/family/Maria01.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-1s" }} />
+      <image className="wk-maria-pose" href="/family/Maria02.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-1.67s" }} />
+      <image className="wk-maria-pose" href="/family/Maria10.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-2.33s" }} />
+      <image className="wk-maria-pose" href="/family/Maria11.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-3s" }} />
+      <image className="wk-maria-pose" href="/family/Maria12.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-3.67s" }} />
+
+      {/* Lavinia - mother - animated */}
+      <image className="wk-lavinia-pose" href="/family/Lavinia00.png" x="1180" y="340" width="180" height="300" />
+      <image className="wk-lavinia-pose" href="/family/Lavinia01.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-0.67s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia02.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-1.33s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia10.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-2s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia11.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-2.67s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia12.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-3.33s" }} />
+
       {/* Plant */}
       <image href="/family/Plant.png" x="1340" y="380" width="100" height="140" />
       
