@@ -1293,13 +1293,21 @@ function Laviart({ id }: SceneProps) {
   // Animation sequence: 0-8 seconds
   const ANIMATION_DURATION = 8000; // ms
 
+  // Coordinate system: groundY is where characters' feet are
+  const groundY = FLOOR;
+  const charHeadY = groundY - 362; // Characters are 362px tall
+  const charCenterX = { ovi: 330, lavinia: 850, maria: 1370 }; // Character center positions
+
+  // Table positioning (centered between Lavinia and Maria)
+  const tableTopY = groundY - 30; // Table top is 30px above ground
+  const tableBottomY = groundY; // Legs go to ground level
+  const tableCenterX = (charCenterX.lavinia + charCenterX.maria) / 2;
+  const tableWidth = 240;
+  const tableLeftX = tableCenterX - tableWidth / 2;
+  const tableRightX = tableCenterX + tableWidth / 2;
+
   // Timeline events
   const getAnimationState = (time: number) => {
-    // 0-2s: Lavinia speaks (pose 0), Ovi/Maria watching
-    // 2-4.3s: Ovi speaks (pose 0 -> 1), Lavinia turns
-    // 4.3-6.5s: Maria speaks (pose 0 -> 1), Ovi keeps pose 1
-    // 6.5-8s: Lavinia responds (pose 0)
-
     return {
       laviniaPose: time < 2000 ? 0 : time < 4400 ? 1 : 0,
       oviPose: time < 2000 ? 0 : time < 3250 ? 0 : 1,
@@ -1309,8 +1317,8 @@ function Laviart({ id }: SceneProps) {
       paintingX: time < 3250 ? 400 : time < 3750 ? 400 + (650 - 400) * ((time - 3250) / 500) : 650,
       paintingY: time < 3250 ? 200 : time < 3750 ? 200 - 100 * ((time - 3250) / 500) : 100,
       plantOpacity: time < 5500 ? 0 : 1,
-      plantX: time < 5500 ? 1150 : time < 6000 ? 1150 - (100) * ((time - 5500) / 500) : 1050,
-      plantY: time < 5500 ? 230 : time < 6000 ? 230 + (120) * ((time - 5500) / 500) : 350,
+      plantX: time < 5500 ? 1150 : time < 6000 ? 1150 - 100 * ((time - 5500) / 500) : 1050,
+      plantY: time < 5500 ? 230 : time < 6000 ? 230 + 110 * ((time - 5500) / 500) : 340, // Lands on table at y=~710
       activeSpeaker: time < 2000 ? "lavinia" : time < 4300 ? "ovi" : time < 6500 ? "maria" : "lavinia",
     };
   };
@@ -1375,54 +1383,18 @@ function Laviart({ id }: SceneProps) {
 
   return (
     <g>
-      {/* Background - transitions from beige to sage green */}
-      <rect x={L} y="0" width={W} height={FLOOR} fill={state.wallColor} />
-
-      {/* Floor with circular gradient */}
-      <ellipse cx={L + W / 2} cy={FLOOR - 60} rx={W / 2} ry="140" fill="#d9b8a0" opacity="0.4" />
-
-      {/* Decorative vintage rug - behind all characters and furniture */}
       <defs>
         <pattern id={`${id}-rug-pattern`} patternUnits="userSpaceOnUse" width="40" height="40">
-          <circle cx="20" cy="20" r="8" fill="#c9a39c" opacity="0.6" />
-          <circle cx="20" cy="20" r="5" fill="#d4a89c" opacity="0.4" />
-          <circle cx="10" cy="30" r="3" fill="#b89a90" opacity="0.5" />
-          <circle cx="30" cy="10" r="3" fill="#b89a90" opacity="0.5" />
+          <circle cx="20" cy="20" r="8" fill="#c9a39c" opacity="0.5" />
+          <circle cx="20" cy="20" r="5" fill="#d4a89c" opacity="0.3" />
+          <circle cx="10" cy="30" r="2" fill="#b89a90" opacity="0.4" />
+          <circle cx="30" cy="10" r="2" fill="#b89a90" opacity="0.4" />
         </pattern>
-        <filter id={`${id}-rug-shadow`}>
+        <filter id={`${id}-shadow`}>
           <feGaussianBlur in="SourceGraphic" stdDeviation="3" />
           <feOffset dy="2" result="offsetblur" />
           <feComponentTransfer>
-            <feFuncA type="linear" slope="0.2" />
-          </feComponentTransfer>
-          <feMerge>
-            <feMergeNode />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      {/* Rug base - large area rug with border */}
-      <ellipse cx="800" cy={FLOOR - 20} rx="620" ry="140" fill="#c9a39c" opacity="0.3" filter={`url(#${id}-rug-shadow)`} />
-      <rect x="90" y={FLOOR - 180} width="1420" height="180" fill="#d9c4b8" rx="8" opacity="0.9" />
-      <rect x="100" y={FLOOR - 170} width="1400" height="160" fill="#e8d7cc" rx="6" opacity="0.85" />
-
-      {/* Rug pattern overlay */}
-      <rect x="110" y={FLOOR - 160} width="1380" height="140" fill={`url(#${id}-rug-pattern)`} opacity="0.6" />
-
-      {/* Rug border */}
-      <rect x="100" y={FLOOR - 170} width="1400" height="160" fill="none" stroke="#b89a90" strokeWidth="8" rx="6" opacity="0.4" />
-
-      {/* Rug fringe effect */}
-      <line x1="100" y1={FLOOR - 10} x2="1500" y2={FLOOR - 10} stroke="#c4a89c" strokeWidth="2" opacity="0.3" />
-
-      {/* Table in center - improved walnut wood with shadow */}
-      <defs>
-        <filter id={`${id}-table-shadow`}>
-          <feGaussianBlur in="SourceGraphic" stdDeviation="4" />
-          <feOffset dy="4" result="offsetblur" />
-          <feComponentTransfer>
-            <feFuncA type="linear" slope="0.25" />
+            <feFuncA type="linear" slope="0.15" />
           </feComponentTransfer>
           <feMerge>
             <feMergeNode />
@@ -1430,20 +1402,44 @@ function Laviart({ id }: SceneProps) {
           </feMerge>
         </filter>
         <pattern id={`${id}-wood-grain`} patternUnits="userSpaceOnUse" width="60" height="8">
-          <rect x="0" y="0" width="60" height="8" fill="#8b6f4a" />
-          <line x1="10" y1="0" x2="10" y2="8" stroke="#7a5f39" strokeWidth="0.5" opacity="0.4" />
-          <line x1="25" y1="0" x2="25" y2="8" stroke="#7a5f39" strokeWidth="0.3" opacity="0.3" />
-          <line x1="45" y1="0" x2="45" y2="8" stroke="#7a5f39" strokeWidth="0.5" opacity="0.4" />
+          <rect x="0" y="0" width="60" height="8" fill="#9d7f52" />
+          <line x1="10" y1="0" x2="10" y2="8" stroke="#8b6f39" strokeWidth="0.5" opacity="0.3" />
+          <line x1="25" y1="0" x2="25" y2="8" stroke="#8b6f39" strokeWidth="0.3" opacity="0.2" />
+          <line x1="45" y1="0" x2="45" y2="8" stroke="#8b6f39" strokeWidth="0.5" opacity="0.3" />
         </pattern>
       </defs>
 
-      {/* Table surface - walnut wood */}
-      <rect x="880" y="560" width="280" height="35" fill="#8b6f4a" rx="6" ry="6" filter={`url(#${id}-table-shadow)`} />
-      <rect x="880" y="560" width="280" height="35" fill={`url(#${id}-wood-grain)`} rx="6" ry="6" opacity="0.7" />
+      {/* LAYER 1: Wall - transitions from beige to sage green */}
+      <rect x={L} y="0" width={W} height={FLOOR} fill={state.wallColor} />
 
-      {/* Table legs */}
-      <rect x="910" y="595" width="18" height="150" fill="#6b5a3a" rx="3" ry="3" />
-      <rect x="1055" y="595" width="18" height="150" fill="#6b5a3a" rx="3" ry="3" />
+      {/* LAYER 2: Baseboard - cream colored line at floor */}
+      <rect x={L} y={FLOOR - 12} width={W} height="12" fill="#f5e6d1" />
+
+      {/* LAYER 3: Floor */}
+      <rect x={L} y={FLOOR} width={W} height="120" fill="#c79d7b" />
+
+      {/* LAYER 4: Carpet - wide ellipse on the floor */}
+      <ellipse cx="800" cy={FLOOR + 55} rx="680" ry="85" fill="#d9c4b8" />
+      <ellipse cx="800" cy={FLOOR + 55} rx="665" ry="75" fill="#e8d7cc" />
+      <ellipse cx="800" cy={FLOOR + 55} rx="665" ry="75" fill={`url(#${id}-rug-pattern)`} opacity="0.5" />
+      <ellipse cx="800" cy={FLOOR + 55} rx="665" ry="75" fill="none" stroke="#b89a90" strokeWidth="6" opacity="0.3" />
+      <ellipse cx="800" cy={FLOOR + 90} rx="680" ry="20" fill="#000" opacity="0.08" filter={`url(#${id}-shadow)`} />
+
+      {/* LAYER 5: Character shadows */}
+      <ellipse cx={charCenterX.ovi} cy={groundY + 8} rx="60" ry="12" fill="#000" opacity="0.1" />
+      <ellipse cx={charCenterX.lavinia} cy={groundY + 8} rx="60" ry="12" fill="#000" opacity="0.1" />
+      <ellipse cx={charCenterX.maria} cy={groundY + 8} rx="60" ry="12" fill="#000" opacity="0.1" />
+
+      {/* LAYER 6: Table - walnut wood, properly grounded */}
+      {/* Table surface */}
+      <rect x={tableLeftX} y={tableTopY} width={tableWidth} height="22" fill="#9d7f52" rx="3" ry="2" filter={`url(#${id}-shadow)`} />
+      <rect x={tableLeftX} y={tableTopY} width={tableWidth} height="22" fill={`url(#${id}-wood-grain)`} rx="3" ry="2" opacity="0.6" />
+      {/* Left leg */}
+      <rect x={tableLeftX + 20} y={tableTopY + 22} width="14" height={tableBottomY - (tableTopY + 22)} fill="#6b5a3a" rx="2" />
+      {/* Right leg */}
+      <rect x={tableRightX - 34} y={tableTopY + 22} width="14" height={tableBottomY - (tableTopY + 22)} fill="#6b5a3a" rx="2" />
+      {/* Table shadow */}
+      <ellipse cx={tableCenterX} cy={groundY + 5} rx={tableWidth / 2 + 10} ry="8" fill="#000" opacity="0.08" />
 
       {/* Characters with sprite animation */}
       {/* Ovi - left */}
@@ -1491,51 +1487,51 @@ function Laviart({ id }: SceneProps) {
           href="/family/Plant.png"
           x={state.plantX}
           y={state.plantY}
-          width="120"
-          height="140"
+          width="110"
+          height="130"
           opacity={state.plantOpacity}
         />
       )}
 
-      {/* Dialogue bubbles - positioned above each character's head */}
-      {state.activeSpeaker === "lavinia" && animationTime < 2000 && (
+      {/* LAYER 7: Speech bubbles - only during animation */}
+      {isAnimating && state.activeSpeaker === "lavinia" && animationTime < 2000 && (
         <g>
-          <rect x="650" y="180" width="300" height="50" rx="8" fill="white" stroke="#c9a39c" strokeWidth="2" />
-          <polygon points="800,230 790,250 810,250" fill="white" stroke="#c9a39c" strokeWidth="2" />
-          <text x="800" y="212" textAnchor="middle" fontSize="15" fontWeight="600" fill="#553b43">
+          <rect x={charCenterX.lavinia - 150} y={charHeadY - 60} width="300" height="50" rx="8" fill="white" stroke="#c9a39c" strokeWidth="2" />
+          <polygon points={`${charCenterX.lavinia},${charHeadY - 10} ${charCenterX.lavinia - 10},${charHeadY + 5} ${charCenterX.lavinia + 10},${charHeadY + 5}`} fill="white" stroke="#c9a39c" strokeWidth="2" />
+          <text x={charCenterX.lavinia} y={charHeadY - 32} textAnchor="middle" fontSize="14" fontWeight="600" fill="#553b43">
             How about sage green?
           </text>
         </g>
       )}
 
-      {state.activeSpeaker === "ovi" && animationTime >= 2000 && animationTime < 4300 && (
+      {isAnimating && state.activeSpeaker === "ovi" && animationTime >= 2000 && animationTime < 4300 && (
         <g>
-          <rect x="230" y="140" width="380" height="60" rx="8" fill="white" stroke="#c9a39c" strokeWidth="2" />
-          <polygon points="330,200 320,220 340,220" fill="white" stroke="#c9a39c" strokeWidth="2" />
-          <text x="420" y="165" textAnchor="middle" fontSize="14" fontWeight="600" fill="#553b43">
+          <rect x={charCenterX.ovi - 190} y={charHeadY - 70} width="380" height="60" rx="8" fill="white" stroke="#c9a39c" strokeWidth="2" />
+          <polygon points={`${charCenterX.ovi},${charHeadY - 10} ${charCenterX.ovi - 10},${charHeadY + 8} ${charCenterX.ovi + 10},${charHeadY + 8}`} fill="white" stroke="#c9a39c" strokeWidth="2" />
+          <text x={charCenterX.ovi} y={charHeadY - 42} textAnchor="middle" fontSize="13" fontWeight="600" fill="#553b43">
             It matches the hills
           </text>
-          <text x="420" y="185" textAnchor="middle" fontSize="14" fontWeight="600" fill="#553b43">
+          <text x={charCenterX.ovi} y={charHeadY - 24} textAnchor="middle" fontSize="13" fontWeight="600" fill="#553b43">
             in this painting.
           </text>
         </g>
       )}
 
-      {state.activeSpeaker === "maria" && animationTime >= 4300 && animationTime < 6500 && (
+      {isAnimating && state.activeSpeaker === "maria" && animationTime >= 4300 && animationTime < 6500 && (
         <g>
-          <rect x="1120" y="180" width="300" height="50" rx="8" fill="white" stroke="#c9a39c" strokeWidth="2" />
-          <polygon points="1270,230 1260,250 1280,250" fill="white" stroke="#c9a39c" strokeWidth="2" />
-          <text x="1270" y="212" textAnchor="middle" fontSize="15" fontWeight="600" fill="#553b43">
+          <rect x={charCenterX.maria - 160} y={charHeadY - 60} width="320" height="50" rx="8" fill="white" stroke="#c9a39c" strokeWidth="2" />
+          <polygon points={`${charCenterX.maria},${charHeadY - 10} ${charCenterX.maria - 10},${charHeadY + 5} ${charCenterX.maria + 10},${charHeadY + 5}`} fill="white" stroke="#c9a39c" strokeWidth="2" />
+          <text x={charCenterX.maria} y={charHeadY - 32} textAnchor="middle" fontSize="14" fontWeight="600" fill="#553b43">
             I'll put the plant here.
           </text>
         </g>
       )}
 
-      {state.activeSpeaker === "lavinia" && animationTime >= 6500 && (
+      {isAnimating && state.activeSpeaker === "lavinia" && animationTime >= 6500 && (
         <g>
-          <rect x="650" y="180" width="300" height="50" rx="8" fill="white" stroke="#c9a39c" strokeWidth="2" />
-          <polygon points="800,230 790,250 810,250" fill="white" stroke="#c9a39c" strokeWidth="2" />
-          <text x="800" y="212" textAnchor="middle" fontSize="15" fontWeight="600" fill="#553b43">
+          <rect x={charCenterX.lavinia - 150} y={charHeadY - 60} width="300" height="50" rx="8" fill="white" stroke="#c9a39c" strokeWidth="2" />
+          <polygon points={`${charCenterX.lavinia},${charHeadY - 10} ${charCenterX.lavinia - 10},${charHeadY + 5} ${charCenterX.lavinia + 10},${charHeadY + 5}`} fill="white" stroke="#c9a39c" strokeWidth="2" />
+          <text x={charCenterX.lavinia} y={charHeadY - 32} textAnchor="middle" fontSize="14" fontWeight="600" fill="#553b43">
             Now it feels like home!
           </text>
         </g>
