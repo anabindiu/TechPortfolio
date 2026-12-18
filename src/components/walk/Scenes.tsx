@@ -1287,10 +1287,6 @@ function Laviart({ id }: SceneProps) {
   return (
     <g>
       <defs>
-        <linearGradient id={`${id}-wall`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#f5e6d3" />
-          <stop offset="1" stopColor="#e8d4b8" />
-        </linearGradient>
         <style>{`
           @keyframes oviWalk {
             0% { opacity: 1; }
@@ -1335,56 +1331,50 @@ function Laviart({ id }: SceneProps) {
           .wk-lavinia-pose { animation: laviniaWalk 4s infinite; }
         `}</style>
       </defs>
-      <rect x={L} y="0" width={W} height={FLOOR} fill={`url(#${id}-wall)`} />
+      {/* Background */}
+      <rect x={L} y="0" width={W} height={FLOOR} fill="#f4e3d1" />
+      {/* Sage green rounded panel */}
+      <rect x="80" y="80" width="1480" height="780" fill="#bad9ab" opacity="0.8" rx="20" />
 
-      {/* Painting on wall */}
-      <image href="/family/Painting.png" x="80" y="120" width="220" height="200" />
+      {/* Floor line */}
+      <line x1={L} y1={FLOOR - 20} x2={L + W} y2={FLOOR - 20} stroke="#fff5e7" strokeWidth="20" />
 
-      {/* Ovi - boy with painting on left - animated */}
-      <image className="wk-ovi-pose" href="/family/Ovi00.png" x="300" y="380" width="160" height="260" />
-      <image className="wk-ovi-pose" href="/family/Ovi01.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-0.67s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi02.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-1.33s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi10.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-2s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi11.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-2.67s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi12.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-3.33s" }} />
+      {/* Table in center */}
+      <rect x="950" y="560" width="150" height="40" fill="#a57452" rx="8" />
+      <rect x="985" y="600" width="15" height="140" fill="#89604b" rx="4" />
+      <rect x="1070" y="600" width="15" height="140" fill="#89604b" rx="4" />
 
-      {/* Ana - center with color swatches - animated */}
-      <image className="wk-maria-pose" href="/family/Maria00.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-0.33s" }} />
-      <image className="wk-maria-pose" href="/family/Maria01.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-1s" }} />
-      <image className="wk-maria-pose" href="/family/Maria02.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-1.67s" }} />
-      <image className="wk-maria-pose" href="/family/Maria10.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-2.33s" }} />
-      <image className="wk-maria-pose" href="/family/Maria11.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-3s" }} />
-      <image className="wk-maria-pose" href="/family/Maria12.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-3.67s" }} />
+      {/* Ovi - left - animated */}
+      <image className="wk-ovi-pose" href="/family/Ovi00.png" x="230" y="310" width="200" height="362" />
+      <image className="wk-ovi-pose" href="/family/Ovi01.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-0.67s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi02.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-1.33s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi10.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-2s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi11.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-2.67s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi12.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-3.33s" }} />
 
-      {/* Lavinia - right with plant - animated */}
-      <image className="wk-lavinia-pose" href="/family/Lavinia00.png" x="1240" y="360" width="160" height="280" />
-      <image className="wk-lavinia-pose" href="/family/Lavinia01.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-0.67s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia02.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-1.33s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia10.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-2s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia11.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-2.67s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia12.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-3.33s" }} />
+      {/* Lavinia - center - animated */}
+      <image className="wk-lavinia-pose" href="/family/Lavinia00.png" x="750" y="310" width="200" height="362" />
+      <image className="wk-lavinia-pose" href="/family/Lavinia01.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-0.67s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia02.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-1.33s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia10.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-2s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia11.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-2.67s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia12.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-3.33s" }} />
 
-      {/* Design table in center */}
-      <rect x="950" y="560" width="140" height="50" fill="#8b7a5a" rx="2" />
-      <rect x="985" y="610" width="12" height="70" fill="#6b5a3a" />
-      <rect x="1070" y="610" width="12" height="70" fill="#6b5a3a" />
-      
-      {/* Design materials/workspace in background */}
-      <rect x="1450" y="150" width="220" height="300" fill="#f5e6d3" stroke="#d4a574" strokeWidth="3" rx="4" />
-      <text x="1550" y="185" textAnchor="middle" fontSize="14" fontWeight="700" fill="#8a6d4a">Design Studio</text>
-      {/* Mood board sketches */}
-      <rect x="1468" y="210" width="30" height="40" fill="#fff" stroke="#d4a89c" strokeWidth="2" />
-      <rect x="1510" y="210" width="30" height="40" fill="#fff" stroke="#d4a89c" strokeWidth="2" />
-      <rect x="1552" y="210" width="30" height="40" fill="#fff" stroke="#d4a89c" strokeWidth="2" />
-      {/* Color palette section */}
-      <text x="1550" y="280" textAnchor="middle" fontSize="11" fill="#8a6d4a">Colors:</text>
-      <circle cx="1480" cy="300" r="8" fill="#c9b8a8" />
-      <circle cx="1520" cy="300" r="8" fill="#d4a574" />
-      <circle cx="1560" cy="300" r="8" fill="#8a7a6a" />
-      <text x="1550" y="345" textAnchor="middle" fontSize="10" fill="#8a6d4a">Interior Ideas</text>
-      
-      <Floor id={id} top="#d9c4a8" bottom="#c9a989" />
-      <rect x={L} y={FLOOR - 20} width={W} height="120" fill="#8a8a96" opacity="0.08" />
+      {/* Maria - right - animated */}
+      <image className="wk-maria-pose" href="/family/Maria00.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-0.33s" }} />
+      <image className="wk-maria-pose" href="/family/Maria01.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-1s" }} />
+      <image className="wk-maria-pose" href="/family/Maria02.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-1.67s" }} />
+      <image className="wk-maria-pose" href="/family/Maria10.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-2.33s" }} />
+      <image className="wk-maria-pose" href="/family/Maria11.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-3s" }} />
+      <image className="wk-maria-pose" href="/family/Maria12.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-3.67s" }} />
+
+      {/* Painting */}
+      <image href="/family/Painting.png" x="400" y="200" width="150" height="120" />
+
+      {/* Plant */}
+      <image href="/family/Plant.png" x="1150" y="230" width="120" height="140" />
+
+      <Floor id={id} top="#c79d7b" bottom="#b8956a" />
     </g>
   );
 }
