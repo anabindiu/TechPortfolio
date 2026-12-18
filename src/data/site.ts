@@ -9,7 +9,7 @@
  * publication address changes.
  */
 
-export const LINKEDIN_URL = "https://www.linkedin.com/in/anabindiu"; // Update with your LinkedIn URL
+export const LINKEDIN_URL = "https://www.linkedin.com/in/ana-bindiu-073659212/";
 
 /** Ana's Substack publication. */
 export const SUBSTACK_URL = "https://anabindiu.substack.com";
