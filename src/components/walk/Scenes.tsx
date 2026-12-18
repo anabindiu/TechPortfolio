@@ -1220,7 +1220,7 @@ function MarsWorx({ id }: SceneProps) {
       <circle cx="1000" cy="150" r="34" fill="#d9573a" />
       <circle cx="990" cy="140" r="7" fill="#b8432a" />
       <circle cx="1012" cy="162" r="5" fill="#b8432a" />
-      <text x="1050" y="166" fontSize="44" fontWeight="700" fill="#2c2c34">MarsWorx</text>
+      <text x="1050" y="166" fontSize="44" fontWeight="700" fill="#2c2c34">marsworx</text>
       {/* Team board */}
       <rect x="940" y="250" width="320" height="300" rx="8" fill="#fff" stroke="#d8d4ce" strokeWidth="4" />
       {["TO DO", "DOING", "DONE"].map((t, i) => (
@@ -1239,9 +1239,9 @@ function MarsWorx({ id }: SceneProps) {
       <rect x="1320" y="618" width="14" height="162" fill="#c7ab86" />
       <rect x="1610" y="618" width="14" height="162" fill="#c7ab86" />
       <path d="M1380 600 L1386 530 L1470 530 L1464 600 Z" fill="#3a3f4b" />
-      <Person x={1530} y={FLOOR} s={0.9} shirt="#3f6e8c" hair="#2a1d18" seated />
-      <Person x={1380} y={FLOOR} s={0.88} shirt="#d36b4c" hair="#c9a26a" long seated />
-      <Person x={820} y={FLOOR} s={0.95} shirt="#4f8a5a" hair="#1d1d22" />
+      <Person x={1530} y={FLOOR} s={0.9} shirt="#6b7280" hair="#7a7a84" seated />
+      <Person x={1380} y={FLOOR} s={0.88} shirt="#d36b4c" hair="#8b6f47" long seated />
+      <Person x={820} y={FLOOR} s={0.95} shirt="#8a9cb5" hair="#8a8a92" />
       <Floor id={id} top="#b9b2a8" bottom="#9a9389" />
       <rect x={L} y={FLOOR - 20} width={W} height="120" fill="#8a8a96" opacity="0.15" />
     </g>

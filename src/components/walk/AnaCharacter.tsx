@@ -267,9 +267,9 @@ export const AnaCharacter = forwardRef<AnaHandle, Props>(function AnaCharacter({
     return (
       <g transform={`translate(${HIP.x} ${HIP.y})`}>
         <g ref={r.hip}>
-          <path d="M-11 -8 Q0 -12 11 -6 L8.5 52 L-7.5 52 Z" fill={p.thigh} filter={dim ? "url(#ana-dim)" : undefined} />
+          <path d="M-13 -8 Q0 -14 13 -6 L10 52 L-10 52 Z" fill={p.thigh} filter={dim ? "url(#ana-dim)" : undefined} />
           <g ref={r.knee} transform={`translate(0 ${LEG.thigh})`}>
-            <path d="M-7.5 -1 L8.5 -1 Q8 20 5.5 50 L-5 50 Q-7 22 -7.5 -1 Z" fill={p.shin} filter={dim ? "url(#ana-dim)" : undefined} />
+            <path d="M-9 -1 L10 -1 Q9 20 6 50 L-6 50 Q-8 22 -9 -1 Z" fill={p.shin} filter={dim ? "url(#ana-dim)" : undefined} />
             {outfit === "school" ? <path d="M-6.5 -1 L7.5 -1 L7 8 L-6.3 8 Z" fill={SKIN} /> : null}
             <g ref={r.ankle} transform={`translate(0 ${LEG.shin})`}>
               {outfit === "sundress" ? (
@@ -302,13 +302,13 @@ export const AnaCharacter = forwardRef<AnaHandle, Props>(function AnaCharacter({
     return (
       <g ref={r.shoulder} transform={`translate(${SHOULDER.x} ${SHOULDER.y})`}>
         <path
-          d={sleeveFlare ? "M-7 -5 Q0 -9 7 -5 L9 36 L-8 36 Z" : "M-6.5 -5 Q0 -9 6.5 -5 L5.2 35 L-5.2 35 Z"}
+          d={sleeveFlare ? "M-8 -6 Q0 -11 8 -6 L10 37 L-9 37 Z" : "M-7.5 -6 Q0 -10 7.5 -6 L6.2 36 L-6.2 36 Z"}
           fill={p.upperArm}
           filter={dim ? "url(#ana-dim)" : undefined}
         />
         <g ref={r.elbow} transform="translate(0 34)">
           <path
-            d={sleeveFlare ? "M-8 0 L9 0 L10 26 L-9 26 Z" : "M-5.2 -1 L5.2 -1 L4 29 L-4 29 Z"}
+            d={sleeveFlare ? "M-9 0 L10 0 L11 26 L-10 26 Z" : "M-6 -1 L6 -1 L5 29 L-5 29 Z"}
             fill={p.foreArm}
             filter={dim ? "url(#ana-dim)" : undefined}
           />
@@ -392,8 +392,8 @@ export const AnaCharacter = forwardRef<AnaHandle, Props>(function AnaCharacter({
           {/* Neck */}
           <path d="M57 54 L67 54 L68 70 L56 70 Z" fill={SKIN_SHADE} />
           {/* Torso */}
-          <path d="M45 70 Q61 62 77 68 Q82 84 79 98 Q76 110 77 120 L46 120 Q43 106 44 94 Q43 80 45 70 Z" fill={p.top} />
-          <path d="M47 70 Q52 67 56 66 Q52 90 54 120 L48 120 Q46 106 46.5 94 Q45 80 47 70 Z" fill={p.topShade} />
+          <path d="M42 70 Q59 59 78 66 Q86 82 84 98 Q81 112 80 120 L44 120 Q42 108 42 94 Q41 78 42 70 Z" fill={p.top} />
+          <path d="M45 70 Q51 65 55 64 Q51 90 53 120 L47 120 Q45 108 45 94 Q44 78 45 70 Z" fill={p.topShade} />
           {outfit === "sundress" || outfit === "denim" ? (
             <path d="M56 70 Q62 74 71 70" stroke={SKIN} strokeWidth="5" fill="none" />
           ) : null}
