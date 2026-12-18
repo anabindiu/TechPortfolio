@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { storyChapters, storyImage } from "../data/story";
-import { PixelAnaCharacter, PIXEL_ANA_VIEWBOX, type PixelAnaHandle } from "./walk/PixelAnaCharacter";
+import { DetailedPixelAnaCharacter, DETAILED_PIXEL_ANA_VIEWBOX, type DetailedPixelAnaHandle } from "./walk/DetailedPixelAnaCharacter";
 import { FLOOR, scenes } from "./walk/Scenes";
 
 const N = storyChapters.length;
@@ -21,7 +21,7 @@ export function WalkInWorld() {
   const worldRef = useRef<HTMLDivElement>(null);
   const anaWrapRef = useRef<HTMLDivElement>(null);
   const anaFlipRef = useRef<HTMLDivElement>(null);
-  const anaRef = useRef<PixelAnaHandle>(null);
+  const anaRef = useRef<DetailedPixelAnaHandle>(null);
   const posRef = useRef(0);
   const velRef = useRef(0);
   const dirRef = useRef(0);
@@ -79,8 +79,8 @@ export function WalkInWorld() {
 
       const index = Math.round(pos);
       const age = storyChapters[index].age;
-      const unitPx = (ANA_HEIGHT[age] * h) / PIXEL_ANA_VIEWBOX.h;
-      const stride = 60 * unitPx;
+      const unitPx = (ANA_HEIGHT[age] * h) / DETAILED_PIXEL_ANA_VIEWBOX.h;
+      const stride = 50 * unitPx;
       phaseRef.current = (phaseRef.current + moved / stride) % 1;
       const amount = Math.abs(velRef.current) / MAX_SPEED;
       if (velRef.current > 0.01) facingRef.current = 1;
@@ -280,12 +280,12 @@ export function WalkInWorld() {
             left: `${ANA_X * 100}%`,
             bottom: `${FEET * 100}%`,
             height: `${ANA_HEIGHT[age] * 100}%`,
-            transform: `translateX(-${((32 - PIXEL_ANA_VIEWBOX.x) / PIXEL_ANA_VIEWBOX.w) * 100}%)`,
+            transform: `translateX(-${((64 - DETAILED_PIXEL_ANA_VIEWBOX.x) / DETAILED_PIXEL_ANA_VIEWBOX.w) * 100}%)`,
           }}
         >
-          <div ref={anaFlipRef} className="h-full" style={{ transformOrigin: `${((32 - PIXEL_ANA_VIEWBOX.x) / PIXEL_ANA_VIEWBOX.w) * 100}% 100%`, imageRendering: "pixelated" }}>
+          <div ref={anaFlipRef} className="h-full" style={{ transformOrigin: `${((64 - DETAILED_PIXEL_ANA_VIEWBOX.x) / DETAILED_PIXEL_ANA_VIEWBOX.w) * 100}% 100%`, imageRendering: "pixelated" }}>
             <div key={`${age}-${outfit}`} className="walk-ana-change h-full">
-              <PixelAnaCharacter ref={anaRef} age={age} outfit={outfit} label={anaLabel} />
+              <DetailedPixelAnaCharacter ref={anaRef} age={age} outfit={outfit} label={anaLabel} />
             </div>
           </div>
         </div>
