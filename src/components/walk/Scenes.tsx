@@ -1287,6 +1287,14 @@ function MarsWorx({ id }: SceneProps) {
 function Laviart({ id }: SceneProps) {
   const [animationTime, setAnimationTime] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [hasAutoPlayed, setHasAutoPlayed] = useState(() => {
+    // Track if scene has auto-played in this session (persists across chapter navigation)
+    return sessionStorage.getItem(`laviart-${id}-autoplay-done`) === 'true';
+  });
+  const [showFinishedState, setShowFinishedState] = useState(() => {
+    // Show finished state if animation has completed
+    return sessionStorage.getItem(`laviart-${id}-autoplay-done`) === 'true';
+  });
   const animationFrameRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
 
@@ -1343,6 +1351,16 @@ function Laviart({ id }: SceneProps) {
     } : { r: 245, g: 230, b: 209 };
   };
 
+  // Auto-play animation on first entry
+  useEffect(() => {
+    if (!hasAutoPlayed) {
+      setIsAnimating(true);
+      setHasAutoPlayed(true);
+      sessionStorage.setItem(`laviart-${id}-autoplay-done`, 'true');
+    }
+  }, []);
+
+  // Animation loop
   useEffect(() => {
     if (!isAnimating) return;
 
@@ -1356,7 +1374,9 @@ function Laviart({ id }: SceneProps) {
       if (elapsed < ANIMATION_DURATION) {
         animationFrameRef.current = requestAnimationFrame(tick);
       } else {
+        // Animation finished: keep finished state visible
         setIsAnimating(false);
+        setShowFinishedState(true);
         startTimeRef.current = null;
       }
     };
@@ -1368,10 +1388,12 @@ function Laviart({ id }: SceneProps) {
     };
   }, [isAnimating]);
 
-  const state = getAnimationState(animationTime);
-  const mouthFrame = Math.floor((animationTime / 83) % 12); // 12 FPS = 83ms per frame
+  // Use finished state after animation completes, otherwise use current animation time
+  const displayTime = showFinishedState && !isAnimating ? ANIMATION_DURATION - 1 : animationTime;
+  const state = getAnimationState(displayTime);
 
-  // Get mouth variation (0, 1, or 2)
+  // Only animate mouth during animation; keep mouth closed in finished state
+  const mouthFrame = isAnimating ? Math.floor((animationTime / 83) % 12) : 0; // 12 FPS = 83ms per frame
   const mouthSequence = [0, 1, 2, 1, 0, 2, 1, 0, 1, 2, 0, 0];
   const currentMouth = mouthSequence[mouthFrame] || 0;
 
@@ -1539,9 +1561,18 @@ function Laviart({ id }: SceneProps) {
         </g>
       )}
 
-      {/* Interaction trigger button */}
-      {!isAnimating && (
-        <g onClick={() => setIsAnimating(true)} style={{ cursor: "pointer" }}>
+      {/* Replay button - shown when animation is complete */}
+      {!isAnimating && showFinishedState && (
+        <g
+          onClick={() => {
+            setAnimationTime(0);
+            setShowFinishedState(false);
+            setIsAnimating(true);
+            startTimeRef.current = null;
+          }}
+          style={{ cursor: "pointer" }}
+        >
+          <title>Replay scene</title>
           <circle cx="800" cy="450" r="30" fill="#e4a8c0" opacity="0.3" />
         </g>
       )}
