@@ -19,6 +19,14 @@ export function Contact() {
         <ul className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
           <li>
             <a
+              href="/contact"
+              className="inline-flex min-h-11 min-w-[9.25rem] items-center justify-center gap-2 rounded-xl bg-[#be185d] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:bg-[#a01446]"
+            >
+              Get in Touch
+            </a>
+          </li>
+          <li>
+            <a
               href={`mailto:${profile.email}`}
               className={`${buttonClass} border-[#d9ccfb] text-[#5336c7]`}
             >
