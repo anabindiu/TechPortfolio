@@ -1234,14 +1234,17 @@ function MarsWorx({ id }: SceneProps) {
         <rect key={i} x={x as number} y={y as number} width="72" height="48" rx="3" fill={c as string} transform={`rotate(${(i % 3) - 1} ${x} ${y})`} />
       ))}
       <text x="1200" y="510" textAnchor="middle" fontSize="28">⭐</text>
-      {/* Team at desks */}
-      <rect x="1300" y="600" width="340" height="18" fill="#e2c9a6" />
-      <rect x="1320" y="618" width="14" height="162" fill="#c7ab86" />
-      <rect x="1610" y="618" width="14" height="162" fill="#c7ab86" />
-      <path d="M1380 600 L1386 530 L1470 530 L1464 600 Z" fill="#3a3f4b" />
-      <Person x={1530} y={FLOOR} s={0.9} shirt="#6b7280" hair="#7a7a84" seated back />
-      <Person x={1380} y={FLOOR} s={0.88} shirt="#d36b4c" hair="#8b6f47" long seated back />
-      <Person x={820} y={FLOOR} s={0.95} shirt="#8a9cb5" hair="#8a8a92" seated back />
+      {/* Break table with team */}
+      <rect x="900" y="560" width="380" height="20" fill="#8a6239" />
+      <rect x="920" y="580" width="12" height="120" fill="#6b4927" />
+      <rect x="1240" y="580" width="12" height="120" fill="#6b4927" />
+      {/* COBS bread box on table */}
+      <rect x="1030" y="490" width="100" height="70" fill="#f4d896" stroke="#d4a856" strokeWidth="2" />
+      <text x="1080" y="525" textAnchor="middle" fontSize="20" fontWeight="700" fill="#8b6239">COBS</text>
+      {/* People sitting around table */}
+      <Person x={970} y={FLOOR} s={0.92} shirt="#6b7280" hair="#7a7a84" seated back />
+      <Person x={1070} y={FLOOR} s={0.9} shirt="#d36b4c" hair="#8b6f47" long seated back />
+      <Person x={1160} y={FLOOR} s={0.94} shirt="#8a9cb5" hair="#8a8a92" seated back />
       <Floor id={id} top="#b9b2a8" bottom="#9a9389" />
       <rect x={L} y={FLOOR - 20} width={W} height="120" fill="#8a8a96" opacity="0.15" />
     </g>
