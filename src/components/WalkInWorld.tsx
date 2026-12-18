@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { storyChapters, storyImage } from "../data/story";
-import { DigitalPaintingAnaCharacter, DIGITAL_PAINTING_VIEWBOX, type DigitalPaintingAnaHandle } from "./walk/DigitalPaintingAnaCharacter";
+import { StoryAnaCharacter, STORY_ANA_VIEWBOX, type StoryAnaHandle } from "./walk/StoryAnaCharacter";
 import { FLOOR, scenes } from "./walk/Scenes";
 
 const N = storyChapters.length;
@@ -21,7 +21,7 @@ export function WalkInWorld() {
   const worldRef = useRef<HTMLDivElement>(null);
   const anaWrapRef = useRef<HTMLDivElement>(null);
   const anaFlipRef = useRef<HTMLDivElement>(null);
-  const anaRef = useRef<DigitalPaintingAnaHandle>(null);
+  const anaRef = useRef<StoryAnaHandle>(null);
   const posRef = useRef(0);
   const velRef = useRef(0);
   const dirRef = useRef(0);
@@ -79,7 +79,7 @@ export function WalkInWorld() {
 
       const index = Math.round(pos);
       const age = storyChapters[index].age;
-      const unitPx = (ANA_HEIGHT[age] * h) / DIGITAL_PAINTING_VIEWBOX.h;
+      const unitPx = (ANA_HEIGHT[age] * h) / STORY_ANA_VIEWBOX.h;
       const stride = 60 * unitPx;
       phaseRef.current = (phaseRef.current + moved / stride) % 1;
       const amount = Math.abs(velRef.current) / MAX_SPEED;
@@ -280,12 +280,12 @@ export function WalkInWorld() {
             left: `${ANA_X * 100}%`,
             bottom: `${FEET * 100}%`,
             height: `${ANA_HEIGHT[age] * 100}%`,
-            transform: `translateX(-${((50 - DIGITAL_PAINTING_VIEWBOX.x) / DIGITAL_PAINTING_VIEWBOX.w) * 100}%)`,
+            transform: `translateX(-${((50 - STORY_ANA_VIEWBOX.x) / STORY_ANA_VIEWBOX.w) * 100}%)`,
           }}
         >
-          <div ref={anaFlipRef} className="h-full" style={{ transformOrigin: `${((50 - DIGITAL_PAINTING_VIEWBOX.x) / DIGITAL_PAINTING_VIEWBOX.w) * 100}% 100%` }}>
+          <div ref={anaFlipRef} className="h-full" style={{ transformOrigin: `${((50 - STORY_ANA_VIEWBOX.x) / STORY_ANA_VIEWBOX.w) * 100}% 100%` }}>
             <div key={`${age}-${outfit}`} className="walk-ana-change h-full">
-              <DigitalPaintingAnaCharacter ref={anaRef} age={age} outfit={outfit} label={anaLabel} />
+              <StoryAnaCharacter ref={anaRef} age={age} outfit={outfit} label={anaLabel} />
             </div>
           </div>
         </div>

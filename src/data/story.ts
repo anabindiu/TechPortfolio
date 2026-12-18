@@ -6,6 +6,7 @@ export type AnaOutfit =
   | "travel"
   | "teen"
   | "labcoat"
+  | "gown"
   | "denim"
   | "cozy"
   | "gown"
