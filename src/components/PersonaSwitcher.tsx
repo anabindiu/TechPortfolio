@@ -210,7 +210,6 @@ export function PersonaSwitcher() {
             </div>
 
             <PortraitColumn
-              mode={mode}
               persona={persona}
               entering={entering}
               direction={direction}
@@ -380,10 +379,10 @@ function PlayPanel({
 
       {victory ? (
         <div className="mt-6">
-          <h3 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-[2.15rem]">
+          <h3 className="font-serif text-2xl font-medium leading-tight text-ink sm:text-[1.875rem]">
             Looks like we'd make a great team!
           </h3>
-          <p className="mt-4 text-[1.02rem] leading-7 text-[#3f3848]">
+          <p className="mt-4 text-sm leading-6 text-[#3f3848] sm:text-base">
             You've completed all five challenges and gotten to know a little more about me along the way. Perhaps our next challenge could be something we work on together.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -404,11 +403,11 @@ function PlayPanel({
         </div>
       ) : mission ? (
         <div className="mt-6">
-          <h3 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-[2.1rem]">
+          <h3 className="font-serif text-2xl font-medium leading-snug text-ink sm:text-[1.875rem]">
             {mission.prompt}
           </h3>
           {hint ? (
-            <p role="status" className="persona-bubble mt-5 rounded-2xl bg-[#fbf6f8] px-4 py-3 text-[1.02rem] leading-7 text-[#3f3848]">
+            <p role="status" className="persona-bubble mt-5 rounded-2xl bg-[#fbf6f8] px-4 py-3 text-sm leading-6 text-[#3f3848]">
               <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-rose-deep">
                 Ana
               </span>
@@ -418,7 +417,7 @@ function PlayPanel({
           {solved ? (
             <div className="mt-5 rounded-2xl bg-[#fbf6f8] px-4 py-4">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-rose-deep">Unlocked</p>
-              <p className="mt-2 text-[1.02rem] leading-7 text-[#3f3848]">{mission.highlight}</p>
+              <p className="mt-2 text-sm leading-6 text-[#3f3848] sm:text-base">{mission.highlight}</p>
               <button
                 type="button"
                 onClick={onNext}
@@ -443,7 +442,6 @@ function PlayPanel({
 }
 
 function PortraitColumn({
-  mode,
   persona,
   entering,
   direction,
@@ -455,7 +453,6 @@ function PortraitColumn({
   onNext,
   onPick,
 }: {
-  mode: Mode;
   persona: Persona;
   entering: string;
   direction: 1 | -1;
@@ -535,36 +532,30 @@ function PortraitColumn({
           ) : null}
         </div>
 
-        {mode === "play" ? (
-          <div className="mt-6 text-center text-sm text-[#7a7281]">
-            Development · QA · AI · Research · What's Next
-          </div>
-        ) : (
-          <div className="mt-5 flex flex-wrap justify-center gap-2 px-2" role="tablist" aria-label="Ana's roles">
-            {personas.map((item, itemIndex) => {
-              const selected = itemIndex === index;
-              return (
-                <button
-                  key={item.id}
-                  id={`persona-tab-${item.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls="persona-panel"
-                  tabIndex={selected ? 0 : -1}
-                  disabled={outfitLocked}
-                  className={`min-h-11 rounded-full px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
-                    selected ? "text-white shadow-sm" : "bg-white/80 text-[#4e4658] ring-1 ring-black/5 hover:bg-white"
-                  }`}
-                  style={selected ? { backgroundColor: item.accentDeep } : undefined}
-                  onClick={() => onPick(itemIndex)}
-                >
-                  {item.shortLabel}
-                </button>
-              );
-            })}
-          </div>
-        )}
+        <div className="mt-5 flex flex-wrap justify-center gap-2 px-2" role="tablist" aria-label="Ana's roles">
+          {personas.map((item, itemIndex) => {
+            const selected = itemIndex === index;
+            return (
+              <button
+                key={item.id}
+                id={`persona-tab-${item.id}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls="persona-panel"
+                tabIndex={selected ? 0 : -1}
+                disabled={outfitLocked}
+                className={`min-h-11 rounded-full px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                  selected ? "text-white shadow-sm" : "bg-white/80 text-[#4e4658] ring-1 ring-black/5 hover:bg-white"
+                }`}
+                style={selected ? { backgroundColor: item.accentDeep } : undefined}
+                onClick={() => onPick(itemIndex)}
+              >
+                {item.shortLabel}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
