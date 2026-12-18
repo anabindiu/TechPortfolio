@@ -1293,41 +1293,121 @@ function Laviart({ id }: SceneProps) {
         </linearGradient>
       </defs>
       <rect x={L} y="0" width={W} height={FLOOR} fill={`url(#${id}-wall)`} />
-      {/* Design mood boards on wall */}
-      <g>
-        <rect x="80" y="150" width="200" height="280" fill="#fff8f0" stroke="#d4a574" strokeWidth="4" rx="2" />
-        <rect x="100" y="170" width="40" height="60" fill="#e8c4a0" />
-        <rect x="150" y="170" width="40" height="60" fill="#b8956a" />
-        <rect x="100" y="240" width="40" height="60" fill="#f0e4d6" />
-        <rect x="150" y="240" width="40" height="60" fill="#d4a89c" />
-        <text x="180" y="440" textAnchor="middle" fontSize="14" fontWeight="700" fill="#8a6d4a">Mood Board</text>
+
+      {/* Design mood board on wall left */}
+      <rect x="80" y="150" width="200" height="280" fill="#fff8f0" stroke="#d4a574" strokeWidth="4" rx="2" />
+      <rect x="100" y="170" width="40" height="60" fill="#e8c4a0" />
+      <rect x="150" y="170" width="40" height="60" fill="#b8956a" />
+      <rect x="100" y="240" width="40" height="60" fill="#f0e4d6" />
+      <rect x="150" y="240" width="40" height="60" fill="#d4a89c" />
+
+      {/* Boy - left side, pointing at designs */}
+      <g transform="translate(380, 480)">
+        {/* Head */}
+        <circle cx="0" cy="0" r="22" fill="#daa566" />
+        {/* Hair */}
+        <path d="M -20 -5 Q -24 -20 0 -28 Q 24 -20 20 -5" fill="#3a3a3a" />
+        {/* Eyes & mouth */}
+        <circle cx="-7" cy="-2" r="2" fill="#2a2a2a" />
+        <circle cx="7" cy="-2" r="2" fill="#2a2a2a" />
+        <path d="M -5 5 Q 0 8 5 5" stroke="#2a2a2a" strokeWidth="1.5" fill="none" />
+        {/* Body - red shirt */}
+        <rect x="-16" y="22" width="32" height="32" fill="#d94444" rx="4" />
+        {/* Arms */}
+        <line x1="-16" y1="30" x2="-38" y2="20" stroke="#daa566" strokeWidth="8" strokeLinecap="round" />
+        <line x1="16" y1="30" x2="38" y2="10" stroke="#daa566" strokeWidth="8" strokeLinecap="round" />
+        {/* Pointing hand */}
+        <circle cx="42" cy="6" r="6" fill="#daa566" />
+        {/* Legs - dark pants */}
+        <rect x="-10" y="54" width="8" height="28" fill="#2a3a4a" rx="2" />
+        <rect x="2" y="54" width="8" height="28" fill="#2a3a4a" rx="2" />
+        {/* Shoes */}
+        <ellipse cx="-6" cy="84" rx="7" ry="5" fill="#8a7a6a" />
+        <ellipse cx="6" cy="84" rx="7" ry="5" fill="#8a7a6a" />
       </g>
-      {/* Color swatches */}
-      <g>
-        <circle cx="350" cy="200" r="30" fill="#c9b8a8" />
-        <circle cx="420" cy="200" r="30" fill="#d4a574" />
-        <circle cx="490" cy="200" r="30" fill="#8a7a6a" />
-        <circle cx="560" cy="200" r="30" fill="#f0d7be" />
+
+      {/* Ana - center with color swatches */}
+      <g transform="translate(850, 480)">
+        {/* Head */}
+        <circle cx="0" cy="0" r="22" fill="#daa566" />
+        {/* Hair - bob cut */}
+        <path d="M -20 2 Q -26 -8 -22 -26 Q -10 -32 0 -32 Q 10 -32 22 -26 Q 26 -8 20 2" fill="#4a3a2a" />
+        {/* Eyes & mouth */}
+        <circle cx="-7" cy="-1" r="2" fill="#2a2a2a" />
+        <circle cx="7" cy="-1" r="2" fill="#2a2a2a" />
+        <path d="M -5 6 Q 0 9 5 6" stroke="#2a2a2a" strokeWidth="1.5" fill="none" />
+        {/* Body - blazer over red shirt */}
+        <rect x="-16" y="22" width="32" height="34" fill="#d4a89c" rx="4" />
+        <rect x="-14" y="24" width="28" height="8" fill="#d94444" />
+        {/* Arms */}
+        <line x1="-16" y1="32" x2="-36" y2="18" stroke="#daa566" strokeWidth="8" strokeLinecap="round" />
+        <line x1="16" y1="32" x2="36" y2="18" stroke="#daa566" strokeWidth="8" strokeLinecap="round" />
+        {/* Hands with color swatches */}
+        <g transform="translate(-40, 20)">
+          <circle cx="0" cy="0" r="6" fill="#daa566" />
+          <rect x="-14" y="-10" width="12" height="5" fill="#c9b8a8" />
+          <rect x="-14" y="-4" width="12" height="5" fill="#d4a574" />
+          <rect x="-14" y="2" width="12" height="5" fill="#8a7a6a" />
+        </g>
+        <circle cx="40" cy="20" r="6" fill="#daa566" />
+        {/* Pants */}
+        <rect x="-10" y="56" width="8" height="26" fill="#8a9a9a" rx="2" />
+        <rect x="2" y="56" width="8" height="26" fill="#8a9a9a" rx="2" />
+        {/* Shoes */}
+        <ellipse cx="-6" cy="84" rx="7" ry="5" fill="#8a7a6a" />
+        <ellipse cx="6" cy="84" rx="7" ry="5" fill="#8a7a6a" />
       </g>
-      {/* Design workstation with family members */}
-      <rect x="850" y="560" width="500" height="25" fill="#c9a580" rx="4" />
-      <rect x="880" y="585" width="15" height="135" fill="#a0845a" />
-      <rect x="1310" y="585" width="15" height="135" fill="#a0845a" />
-      {/* Family members working around table */}
-      {/* Mother */}
-      <Person x={900} y={FLOOR - 85} s={0.85} shirt="#d4a89c" hair="#8b6f47" seated back />
-      {/* Father */}
-      <Person x={980} y={FLOOR - 85} s={0.95} shirt="#8a9cb5" hair="#6a6a72" seated back />
-      {/* Sister */}
-      <Person x={1060} y={FLOOR - 85} s={0.88} shirt="#c9a8b8" hair="#7a6f5a" long seated back />
-      {/* Ana */}
-      <Person x={1140} y={FLOOR - 85} s={0.9} shirt="#b8956a" hair="#8b6f47" long seated back />
-      {/* Website/design work on wall */}
-      <rect x="1450" y="250" width="220" height="180" fill="#fff" stroke="#d4a574" strokeWidth="3" rx="4" />
-      <rect x="1465" y="265" width="190" height="80" fill="#f5e6d3" />
-      <text x="1560" y="310" textAnchor="middle" fontSize="12" fontWeight="700" fill="#8a6d4a">Website</text>
-      <rect x="1465" y="355" width="190" height="60" fill="#e8d4b8" />
-      <text x="1560" y="390" textAnchor="middle" fontSize="10" fill="#8a6d4a">Interior Design Ideas</text>
+
+      {/* Sister - right with plant */}
+      <g transform="translate(1320, 480)">
+        {/* Head */}
+        <circle cx="0" cy="0" r="22" fill="#daa566" />
+        {/* Hair - long */}
+        <path d="M -20 2 Q -26 -8 -24 -28 Q -12 -34 0 -32 Q 12 -34 24 -28 Q 26 -8 20 2" fill="#6a4a3a" />
+        {/* Eyes & mouth */}
+        <circle cx="-7" cy="-1" r="2" fill="#2a2a2a" />
+        <circle cx="7" cy="-1" r="2" fill="#2a2a2a" />
+        <path d="M -5 6 Q 0 9 5 6" stroke="#2a2a2a" strokeWidth="1.5" fill="none" />
+        {/* Body - sweater */}
+        <rect x="-16" y="22" width="32" height="32" fill="#f0e4d6" rx="4" />
+        {/* Pink sweater shoulders */}
+        <ellipse cx="-20" cy="28" rx="10" ry="14" fill="#d9a8b8" />
+        <ellipse cx="20" cy="28" rx="10" ry="14" fill="#d9a8b8" />
+        {/* Arms */}
+        <line x1="-16" y1="30" x2="-34" y2="48" stroke="#daa566" strokeWidth="8" strokeLinecap="round" />
+        <line x1="16" y1="30" x2="34" y2="48" stroke="#daa566" strokeWidth="8" strokeLinecap="round" />
+        {/* Hands holding plant */}
+        <circle cx="-38" cy="52" r="6" fill="#daa566" />
+        <circle cx="38" cy="52" r="6" fill="#daa566" />
+        {/* Plant pot */}
+        <ellipse cx="0" cy="45" rx="12" ry="10" fill="#b8956a" />
+        {/* Plant leaves */}
+        <ellipse cx="-5" cy="30" rx="4" ry="6" fill="#6a9a4a" />
+        <ellipse cx="-2" cy="27" rx="4" ry="6" fill="#6a9a4a" />
+        <ellipse cx="2" cy="28" rx="4" ry="6" fill="#6a9a4a" />
+        <ellipse cx="5" cy="31" rx="4" ry="6" fill="#6a9a4a" />
+        {/* Pants */}
+        <rect x="-10" y="54" width="8" height="28" fill="#8a9a9a" rx="2" />
+        <rect x="2" y="54" width="8" height="28" fill="#8a9a9a" rx="2" />
+        {/* Shoes */}
+        <ellipse cx="-6" cy="84" rx="7" ry="5" fill="#c9a97a" />
+        <ellipse cx="6" cy="84" rx="7" ry="5" fill="#c9a97a" />
+      </g>
+
+      {/* Design materials/workspace in background */}
+      <rect x="1450" y="150" width="220" height="300" fill="#f5e6d3" stroke="#d4a574" strokeWidth="3" rx="4" />
+      <text x="1550" y="185" textAnchor="middle" fontSize="14" fontWeight="700" fill="#8a6d4a">Design Studio</text>
+      {/* Mood board sketches */}
+      <rect x="1468" y="210" width="30" height="40" fill="#fff" stroke="#d4a89c" strokeWidth="2" />
+      <rect x="1510" y="210" width="30" height="40" fill="#fff" stroke="#d4a89c" strokeWidth="2" />
+      <rect x="1552" y="210" width="30" height="40" fill="#fff" stroke="#d4a89c" strokeWidth="2" />
+      {/* Color palette section */}
+      <text x="1550" y="280" textAnchor="middle" fontSize="11" fill="#8a6d4a">Colors:</text>
+      <circle cx="1480" cy="300" r="8" fill="#c9b8a8" />
+      <circle cx="1520" cy="300" r="8" fill="#d4a574" />
+      <circle cx="1560" cy="300" r="8" fill="#8a7a6a" />
+      <text x="1550" y="345" textAnchor="middle" fontSize="10" fill="#8a6d4a">Interior Ideas</text>
+
       <Floor id={id} top="#d9c4a8" bottom="#c9a989" />
       <rect x={L} y={FLOOR - 20} width={W} height="120" fill="#8a8a96" opacity="0.08" />
     </g>
