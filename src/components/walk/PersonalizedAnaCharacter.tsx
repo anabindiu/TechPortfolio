@@ -34,7 +34,7 @@ export const PersonalizedAnaCharacter = forwardRef<PersonalizedAnaHandle, Props>
 
           if (leftLeg) (leftLeg as SVGElement).style.transform = `translateY(${legSwing}px) scaleY(${1 - legBend * 0.1})`;
           if (rightLeg) (rightLeg as SVGElement).style.transform = `translateY(${-legSwing}px) scaleY(${1 - legBend * 0.1})`;
-          if (body) (body as SVGElement).style.transform = `translateY(${-bobOffset * amount}px) scaleX(-1)`;
+          if (body) (body as SVGElement).style.transform = `translateY(${-bobOffset * amount}px)`;
         },
       }),
       []
