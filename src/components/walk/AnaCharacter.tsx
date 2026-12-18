@@ -17,7 +17,7 @@ const CHARACTER_IMAGES: Record<AnaAge, string> = {
   baby: "/characters/18.png",
   child: "/characters/19.png",
   teen: "/characters/20.png",
-  adult: "/characters/21.png",
+  adult: "/characters/23.png",
 };
 
 export const AnaCharacter = forwardRef<AnaCharacterHandle, Props>(
