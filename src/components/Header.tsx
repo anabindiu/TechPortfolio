@@ -5,7 +5,7 @@ function currentPath(): string {
   return window.location.pathname.replace(/\/+$/, "") || "/";
 }
 
-const pages = new Set(["projects", "articles", "hobbies"]);
+const pages = new Set(["projects", "articles", "hobbies", "contact"]);
 
 function hrefFor(id: string): string {
   if (pages.has(id)) return `/${id}`;
