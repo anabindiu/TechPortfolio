@@ -461,33 +461,33 @@ export const AnaCharacter = forwardRef<AnaHandle, Props>(function AnaCharacter({
         <g ref={head}>
           {/* Face, three-quarter view facing right */}
           <path
-            d="M50 30 Q50 13 65 12 Q80 12 81 28 Q82 36 81 41 Q79 51 71 55.5 Q64 58 58 54 Q50 48 50 38 Z"
+            d="M48 32 Q46 15 64 10 Q82 10 85 26 Q86 38 84 44 Q81 54 71 58 Q62 60 55 56 Q48 52 48 42 Z"
             fill={SKIN}
           />
-          <path d="M50 30 Q50 20 56 16 Q52 30 54 44 Q55 50 58 54 Q50 48 50 38 Z" fill={SKIN_SHADE} opacity="0.55" />
-          {/* Rosy cheeks */}
-          <ellipse cx="63" cy="44" rx="6" ry="4" fill="url(#ana-cheek)" />
-          <ellipse cx="78.5" cy="42.5" rx="3" ry="3" fill="url(#ana-cheek)" />
+          <path d="M48 32 Q47 22 54 16 Q51 32 53 46 Q54 52 55 56 Q48 52 48 42 Z" fill={SKIN_SHADE} opacity="0.5" />
+          {/* Rosy cheeks - fuller and more prominent */}
+          <ellipse cx="61" cy="45" rx="8.5" ry="6" fill="url(#ana-cheek)" />
+          <ellipse cx="79" cy="43" rx="5" ry="4" fill="url(#ana-cheek)" />
           {/* Brows */}
           <path d="M60 27.5 Q65 25.5 69.5 27.5" stroke={HAIR_DARK} strokeWidth="1.4" fill="none" strokeLinecap="round" />
           <path d="M74 27 Q77 26 79.5 27.4" stroke={HAIR_DARK} strokeWidth="1.2" fill="none" strokeLinecap="round" />
-          {/* Eyes, smiling and warm brown */}
+          {/* Eyes, bigger and warmer */}
           <g ref={eyes}>
-            <path d="M60.5 34.5 Q65 30.5 69.5 34.5 Q65 37.5 60.5 34.5 Z" fill="#fff" />
-            <circle cx="65.4" cy="34" r="2.5" fill="#5a3520" />
-            <circle cx="65.4" cy="34" r="1.2" fill="#22130b" />
-            <circle cx="66.3" cy="33" r="0.7" fill="#fff" />
-            <path d="M60 34.6 Q65 29.6 70 34" stroke="#2a1810" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-            <path d="M74.5 34.2 Q77.5 31.4 80 33.8 Q77.5 36 74.5 34.2 Z" fill="#fff" />
-            <circle cx="77.6" cy="33.8" r="1.9" fill="#5a3520" />
-            <circle cx="78.1" cy="33.1" r="0.5" fill="#fff" />
-            <path d="M74.2 34.2 Q77.5 30.6 80.4 33.4" stroke="#2a1810" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+            <path d="M59 34 Q64 29.5 70 34 Q64 38 59 34 Z" fill="#fff" />
+            <circle cx="65.5" cy="33.5" r="3" fill="#5a3520" />
+            <circle cx="65.5" cy="33.5" r="1.4" fill="#22130b" />
+            <circle cx="66.6" cy="32.5" r="0.8" fill="#fff" />
+            <path d="M59 34 Q64 29 70 34" stroke="#2a1810" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            <path d="M73 33.5 Q77 30.5 81 34 Q77 37.5 73 33.5 Z" fill="#fff" />
+            <circle cx="78.5" cy="33.8" r="2.2" fill="#5a3520" />
+            <circle cx="79" cy="33" r="0.6" fill="#fff" />
+            <path d="M73 33.5 Q77 29.8 81.2 33.8" stroke="#2a1810" strokeWidth="1.4" fill="none" strokeLinecap="round" />
           </g>
           {/* Nose */}
           <path d="M79.5 35 Q83 41 80 43.5 Q78.6 44 77.6 43.4" stroke={SKIN_SHADE} strokeWidth="1.3" fill="none" strokeLinecap="round" />
-          {/* Big smile */}
-          <path d="M67.5 47 Q73.5 53.5 79.5 46.5 Q73.5 49 67.5 47 Z" fill="#b5495b" />
-          <path d="M68.5 47.3 Q73.5 49.6 78.5 46.9 L78 48.2 Q73.5 50.6 69 48.3 Z" fill="#fff" />
+          {/* Warm, genuine smile */}
+          <path d="M66 48 Q73 54 80 47 Q73 50 66 48 Z" fill="#c86577" />
+          <path d="M67 48.5 Q73 51 79 47.5 L78.5 49 Q73 51.5 67.5 49.5 Z" fill="#fff" />
 
           {/* Hair on top: middle part, face-framing strands */}
           {baby ? (
