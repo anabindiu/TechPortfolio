@@ -1332,17 +1332,15 @@ function Laviart({ id }: SceneProps) {
         `}</style>
       </defs>
       {/* Background */}
-      <rect x={L} y="0" width={W} height={FLOOR} fill="#f4e3d1" />
-      {/* Sage green rounded panel */}
-      <rect x="80" y="80" width="1480" height="780" fill="#bad9ab" opacity="0.8" rx="20" />
+      <rect x={L} y="0" width={W} height={FLOOR} fill="#f5e6d1" />
 
-      {/* Floor line */}
-      <line x1={L} y1={FLOOR - 20} x2={L + W} y2={FLOOR - 20} stroke="#fff5e7" strokeWidth="20" />
+      {/* Floor with circular gradient */}
+      <ellipse cx={L + W / 2} cy={FLOOR - 60} rx={W / 2} ry="140" fill="#d9b8a0" opacity="0.4" />
 
       {/* Table in center */}
-      <rect x="950" y="560" width="150" height="40" fill="#a57452" rx="8" />
-      <rect x="985" y="600" width="15" height="140" fill="#89604b" rx="4" />
-      <rect x="1070" y="600" width="15" height="140" fill="#89604b" rx="4" />
+      <rect x="930" y="500" width="180" height="30" fill="#8b7a5a" rx="3" />
+      <rect x="970" y="530" width="15" height="140" fill="#6a5a3a" rx="2" />
+      <rect x="1070" y="530" width="15" height="140" fill="#6a5a3a" rx="2" />
 
       {/* Ovi - left - animated */}
       <image className="wk-ovi-pose" href="/family/Ovi00.png" x="230" y="310" width="200" height="362" />
