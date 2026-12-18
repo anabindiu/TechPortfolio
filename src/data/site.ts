@@ -50,10 +50,10 @@ export const nav = [
 ] as const;
 
 export const hero = {
-  badge: "Software developer · QA & automation · AI",
-  title: "Thoughtful engineering, from clean interfaces to reliable systems.",
+  badge: "SOFTWARE ENGINEER · QA AUTOMATION · AI",
+  title: "A creative mind with a love for technology.",
   subtitle:
-    "Calgary-based developer crafting clear interfaces, reliable automated tests, and thoughtful AI work.",
+    "A Calgary-based software engineer with experience in full-stack development, automated testing and AI training, and a growing interest in cybersecurity and emerging technologies.",
   image: "/images/hero.jpg",
   imageAlt: "Calm alpine valley with meadows, forest, and distant peaks",
 };
