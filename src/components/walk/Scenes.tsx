@@ -1234,17 +1234,51 @@ function MarsWorx({ id }: SceneProps) {
         <rect key={i} x={x as number} y={y as number} width="72" height="48" rx="3" fill={c as string} transform={`rotate(${(i % 3) - 1} ${x} ${y})`} />
       ))}
       <text x="1200" y="510" textAnchor="middle" fontSize="28">⭐</text>
-      {/* Break table with team */}
-      <rect x="900" y="560" width="380" height="20" fill="#8a6239" />
-      <rect x="920" y="580" width="12" height="120" fill="#6b4927" />
-      <rect x="1240" y="580" width="12" height="120" fill="#6b4927" />
+      {/* Large break table on ground */}
+      <rect x="850" y="560" width="500" height="25" fill="#8a6239" rx="4" />
+      {/* Table legs */}
+      <rect x="880" y="585" width="15" height="135" fill="#6b4927" />
+      <rect x="1310" y="585" width="15" height="135" fill="#6b4927" />
       {/* COBS bread box on table */}
-      <rect x="1030" y="490" width="100" height="70" fill="#f4d896" stroke="#d4a856" strokeWidth="2" />
-      <text x="1080" y="525" textAnchor="middle" fontSize="20" fontWeight="700" fill="#8b6239">COBS</text>
-      {/* People sitting around table with visible legs */}
-      <Person x={970} y={FLOOR - 80} s={0.92} shirt="#6b7280" hair="#7a7a84" seated back />
-      <Person x={1070} y={FLOOR - 80} s={0.9} shirt="#d36b4c" hair="#8b6f47" long seated back />
-      <Person x={1160} y={FLOOR - 80} s={0.94} shirt="#8a9cb5" hair="#8a8a92" seated back />
+      <rect x="1070" y="490" width="90" height="65" fill="#f4d896" stroke="#d4a856" strokeWidth="2" rx="2" />
+      <text x="1115" y="528" textAnchor="middle" fontSize="18" fontWeight="700" fill="#8b6239">COBS</text>
+      {/* 7 chairs around table - positioned for sitting */}
+      {/* Chair 1 - left side */}
+      <rect x="820" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="823" y="555" width="34" height="12" fill="#4a3a2a" />
+      {/* Chair 2 */}
+      <rect x="890" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="893" y="555" width="34" height="12" fill="#4a3a2a" />
+      {/* Chair 3 */}
+      <rect x="960" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="963" y="555" width="34" height="12" fill="#4a3a2a" />
+      {/* Chair 4 - center */}
+      <rect x="1030" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="1033" y="555" width="34" height="12" fill="#4a3a2a" />
+      {/* Chair 5 */}
+      <rect x="1100" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="1103" y="555" width="34" height="12" fill="#4a3a2a" />
+      {/* Chair 6 */}
+      <rect x="1170" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="1173" y="555" width="34" height="12" fill="#4a3a2a" />
+      {/* Chair 7 - right side */}
+      <rect x="1240" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="1243" y="555" width="34" height="12" fill="#4a3a2a" />
+      {/* 7 people sitting around table: 1 girl + 6 boys */}
+      {/* Girl (Ana) with long hair - position 1 */}
+      <Person x={840} y={FLOOR - 85} s={0.88} shirt="#d36b4c" hair="#8b6f47" long seated back />
+      {/* Boy 1 - position 2 */}
+      <Person x={910} y={FLOOR - 85} s={0.9} shirt="#6b7280" hair="#7a7a84" seated back />
+      {/* Boy 2 - position 3 */}
+      <Person x={980} y={FLOOR - 85} s={0.92} shirt="#8a9cb5" hair="#8a8a92" seated back />
+      {/* Boy 3 - position 4 (center) */}
+      <Person x={1050} y={FLOOR - 85} s={0.89} shirt="#4a7c5c" hair="#5a5a62" seated back />
+      {/* Boy 4 - position 5 */}
+      <Person x={1120} y={FLOOR - 85} s={0.91} shirt="#b5844a" hair="#8b7a52" seated back />
+      {/* Boy 5 - position 6 */}
+      <Person x={1190} y={FLOOR - 85} s={0.87} shirt="#6b5a8a" hair="#6a6a72" seated back />
+      {/* Boy 6 - position 7 */}
+      <Person x={1260} y={FLOOR - 85} s={0.93} shirt="#8a5a4a" hair="#7a6a5a" seated back />
       <Floor id={id} top="#b9b2a8" bottom="#9a9389" />
       <rect x={L} y={FLOOR - 20} width={W} height="120" fill="#8a8a96" opacity="0.15" />
     </g>
