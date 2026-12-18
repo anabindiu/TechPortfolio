@@ -78,7 +78,7 @@ Published essays live in `src/data/articles.ts`. The first one is already there:
 
 To add another real post, copy that object and fill in the title, excerpt, date, read time, topics, pull quote, and the full Substack URL. Set `cover` only when you have a real image. The card links to that URL in a new tab.
 
-The grid also keeps a dashed card, “More articles to come as I expand my research.” At the bottom, visitors can suggest a next topic. `ARTICLE_NOTE_ENDPOINT` in `src/data/site.ts` stays unset, so the note is emailed or copied instead of being sent to a form.
+The grid also keeps a dashed card, “More articles to come as I expand my research.” At the bottom, visitors can suggest a next topic. **Send note** posts to `ARTICLE_NOTE_ENDPOINT` in `src/data/site.ts`, which delivers the note to Ana’s email.
 
 ## Projects page
 

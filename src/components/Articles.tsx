@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { articleTopics, articles, writingIntro, type Article, type ArticleTopic } from "../data/articles";
-import { ARTICLE_NOTE_ENDPOINT, articleNoteEndpoint, profile } from "../data/site";
+import { ARTICLE_NOTE_ENDPOINT, articleNoteEndpoint } from "../data/site";
 import { Reveal } from "./Reveal";
 import { SubstackLink } from "./SubstackLink";
 
@@ -258,10 +258,10 @@ function MoreArticlesCard() {
 function SuggestNote() {
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
+  const [honey, setHoney] = useState("");
   const [error, setError] = useState("");
-  const [ready, setReady] = useState(false);
-  const [remote, setRemote] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
   const chips = articleTopics.filter((topic) => topic !== "All");
   const endpoint = articleNoteEndpoint(ARTICLE_NOTE_ENDPOINT);
 
@@ -273,56 +273,57 @@ function SuggestNote() {
       return `${current.trim()} ${line}`;
     });
     setError("");
-    setReady(false);
+    setSent(false);
+  }
+
+  function reset() {
+    setName("");
+    setNote("");
+    setHoney("");
+    setError("");
+    setSent(false);
   }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (sending) return;
     const body = note.trim();
     if (!body) {
       setError("Add a topic or note before sending.");
-      setReady(false);
       return;
     }
     if (body.length > NOTE_LIMIT) {
       setError(`Keep the note under ${NOTE_LIMIT} characters.`);
-      setReady(false);
+      return;
+    }
+    if (!endpoint) {
+      setError("The note could not be sent. Try again in a moment.");
       return;
     }
     setError("");
-    if (!endpoint) {
-      setRemote(false);
-      setReady(true);
-      return;
-    }
+    setSending(true);
     try {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name: name.trim(), note: body, source: "tech-portfolio-articles" }),
+        body: JSON.stringify({
+          name: name.trim() || "Anonymous reader",
+          message: body,
+          _subject: "New article idea from your portfolio",
+          _captcha: "false",
+          _template: "table",
+          _honey: honey,
+        }),
       });
       if (!response.ok) throw new Error(String(response.status));
-      setRemote(true);
-      setReady(true);
+      setName("");
+      setNote("");
+      setHoney("");
+      setSent(true);
     } catch {
-      setRemote(false);
-      setReady(true);
-      setError("The form address did not accept the note. Email it or copy it instead.");
-    }
-  }
-
-  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent("A topic for your next essay")}&body=${encodeURIComponent(
-    `${name.trim() ? `From: ${name.trim()}\n\n` : ""}${note.trim()}`,
-  )}`;
-
-  async function copyNote() {
-    const text = `${name.trim() ? `From: ${name.trim()}\n\n` : ""}${note.trim()}`;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-      setError("Copy did not work in this browser. Use the email button instead.");
+      setError("The note didn’t send. Check your connection and try again.");
+    } finally {
+      setSending(false);
     }
   }
 
@@ -331,13 +332,12 @@ function SuggestNote() {
       <Reveal>
         <form
           onSubmit={submit}
-          className="rounded-[28px] border border-white/80 bg-white px-6 py-7 shadow-card sm:px-8 sm:py-8"
+          className="relative rounded-[28px] border border-white/80 bg-white px-6 py-7 shadow-card sm:px-8 sm:py-8"
         >
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#7a3158]">A note for Ana</p>
           <h3 className="mt-3 font-serif text-3xl font-medium text-ink">Suggest what I should write next</h3>
           <p className="mt-3 max-w-2xl text-base leading-7 text-[#3f3848]">
-            Share a topic, a question, or an idea you would like me to write about. Your note stays on this page
-            until you email it to me or copy it.
+            Share a topic, a question, or an idea you would like me to write about. Send note delivers it to me.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {chips.map((topic) => (
@@ -358,9 +358,20 @@ function SuggestNote() {
             id="note-name"
             name="name"
             value={name}
+            disabled={sending}
             onChange={(event) => setName(event.target.value)}
             autoComplete="name"
-            className="mt-2 w-full rounded-xl border border-[#f0d0de] bg-[#fffafb] px-3 py-3 text-base text-ink outline-none ring-[#7a3158] focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-[#f0d0de] bg-[#fffafb] px-3 py-3 text-base text-ink outline-none ring-[#7a3158] focus:ring-2 disabled:opacity-60"
+          />
+          <input
+            type="text"
+            name="_honey"
+            value={honey}
+            onChange={(event) => setHoney(event.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute -left-[9999px] h-px w-px opacity-0"
           />
           <label className="mt-4 block text-sm font-semibold text-[#5c3150]" htmlFor="note-body">
             Topic / note
@@ -369,9 +380,10 @@ function SuggestNote() {
             id="note-body"
             name="note"
             value={note}
+            disabled={sending}
             onChange={(event) => {
               setNote(event.target.value);
-              setReady(false);
+              setSent(false);
               setError("");
             }}
             rows={5}
@@ -387,28 +399,19 @@ function SuggestNote() {
               {error}
             </p>
           ) : null}
-          <button type="submit" className={`${buttonClass} mt-4`}>
-            Send note
+          <button type="submit" disabled={sending} className={`${buttonClass} mt-4 disabled:cursor-wait disabled:opacity-70`}>
+            {sending ? "Sending..." : "Send note"}
           </button>
-          {ready ? (
+          {sent ? (
             <div role="status" className="mt-5 rounded-2xl bg-[#FDF0F5] px-4 py-4">
-              <p className="text-sm leading-6 text-[#3a3344]">
-                {remote
-                  ? "Sent. Thank you — the form address accepted your note."
-                  : "Your note is ready here. It has not been delivered yet. Email it to Ana, or copy it."}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <a href={mailto} className={buttonClass}>
-                  Open in email
-                </a>
-                <button
-                  type="button"
-                  onClick={copyNote}
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e7b3c8] bg-white px-5 py-2.5 text-sm font-semibold text-[#7a3158]"
-                >
-                  {copied ? "Copied" : "Copy note"}
-                </button>
-              </div>
+              <p className="text-sm leading-6 text-[#3a3344]">Thanks — your note has been sent!</p>
+              <button
+                type="button"
+                onClick={reset}
+                className="mt-3 text-sm font-semibold text-[#7a3158] underline-offset-4 hover:underline"
+              >
+                Send another note
+              </button>
             </div>
           ) : null}
         </form>

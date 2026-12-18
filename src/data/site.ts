@@ -15,12 +15,10 @@ export const LINKEDIN_URL = "";
 export const SUBSTACK_URL = "https://anabindiu.substack.com";
 
 /**
- * Optional endpoint for “suggest what I should write next.”
- * Leave unset until a real Formspree or Web3Forms URL is ready.
- * It must be https. An empty or missing value keeps the note on the page
- * and offers email and copy instead of pretending it was sent.
+ * FormSubmit endpoint for “suggest what I should write next.”
+ * Posts go to Ana’s email. It must stay an https URL.
  */
-export const ARTICLE_NOTE_ENDPOINT: string | undefined = undefined;
+export const ARTICLE_NOTE_ENDPOINT = "https://formsubmit.co/ajax/anabindiu11@gmail.com";
 
 export function articleNoteEndpoint(value: string | undefined): string | null {
   const trimmed = value?.trim();
