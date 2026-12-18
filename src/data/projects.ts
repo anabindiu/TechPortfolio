@@ -203,46 +203,10 @@ export const projects: Project[] = [
   },
 ];
 
-export const techStack = [
-  "C#",
-  "Python",
-  "JavaScript",
-  "TypeScript",
-  "Java",
-  "C++",
-  "Dart",
-  "SQL",
-  ".NET",
-  "Blazor WebAssembly",
-  "React",
-  "Flutter",
-  "HTML5",
-  "REST APIs",
-  "Selenium WebDriver",
-  "xUnit",
-  "bUnit",
-  "Moq",
-  "Postman",
-  "UI Testing",
-  "Integration Testing",
-  "API Testing",
-  "LLM Evaluation",
-  "AI Training",
-  "Data Annotation",
-  "Prompt Evaluation",
-  "Code Review",
-  "Data Augmentation",
-  "Azure Functions",
-  "Azure Blob Storage",
-  "Azure Event Grid",
-  "AWS Amplify",
-  "Git",
-  "GitLab",
-  "MySQL",
-  "Firebase Firestore",
-  "Linux",
-  "NoSQL",
-];
+// Extract unique skills/tags from all projects
+export const techStack = Array.from(
+  new Set(projects.flatMap((project) => project.tags))
+).sort();
 
 const projectImages = import.meta.glob("../../public/images/projects/*.{jpg,jpeg,png,webp}", {
   eager: true,
