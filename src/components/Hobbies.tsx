@@ -36,9 +36,6 @@ export function Hobbies() {
         />
         <Music />
         <Outdoors />
-        <footer className="mt-20 border-t border-[#e8d5df] pt-8 text-center text-sm text-[#8a7a8a]">
-          Designed and developed by Ana, with a little imagination. ♡
-        </footer>
       </div>
     </div>
   );

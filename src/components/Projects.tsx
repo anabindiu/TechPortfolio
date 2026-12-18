@@ -227,11 +227,6 @@ export function Projects() {
           </div>
         </div>
 
-        <p className="mx-auto mt-10 flex w-fit items-center gap-2 rounded-full border border-[#eadfe6] bg-white/80 px-4 py-2 text-sm text-[#5c5466]">
-          <span aria-hidden="true">↗</span>
-          Detailed case studies coming soon
-        </p>
-
         <section className="mt-8 rounded-2xl bg-[#f3f7fb] px-6 py-6 sm:px-8" aria-labelledby="tech-stack-heading">
           <h2 id="tech-stack-heading" className="font-serif text-2xl text-ink">
             Tech Stack

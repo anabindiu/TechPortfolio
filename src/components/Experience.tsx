@@ -79,20 +79,11 @@ export function Experience() {
   return (
     <section id="experience" className="scroll-mt-28 bg-ice px-6 py-16 sm:px-8 sm:py-20 lg:py-24">
       <Reveal className="mx-auto max-w-3xl">
-        <div className="mb-8 flex items-center justify-between gap-4 sm:flex-row">
-          <div>
-            <h2 className="font-serif text-4xl font-medium text-ink sm:text-5xl">Experience</h2>
-            <p className="mt-3 text-[1.05rem] leading-7 text-[#3f3848]">
-              Product engineering, test automation, AI training, and community leadership.
-            </p>
-          </div>
-          <a
-            href="/resume.pdf"
-            download
-            className="whitespace-nowrap rounded-full bg-rose-deep px-4 py-2 text-sm font-semibold text-white shadow-md transition hover:shadow-lg sm:px-5 sm:py-2.5"
-          >
-            Download résumé
-          </a>
+        <div className="mb-8">
+          <h2 className="font-serif text-4xl font-medium text-ink sm:text-5xl">Experience</h2>
+          <p className="mt-3 text-[1.05rem] leading-7 text-[#3f3848]">
+            Product engineering, test automation, AI training, and community leadership.
+          </p>
         </div>
       </Reveal>
 
