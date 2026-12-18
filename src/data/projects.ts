@@ -204,7 +204,6 @@ export const projects: Project[] = [
 ];
 
 export const techStack = [
-  // Programming Languages
   "C#",
   "Python",
   "JavaScript",
@@ -213,14 +212,12 @@ export const techStack = [
   "C++",
   "Dart",
   "SQL",
-  // Frameworks & Web Development
   ".NET",
   "Blazor WebAssembly",
   "React",
   "Flutter",
   "HTML5",
   "REST APIs",
-  // Testing & Automation
   "Selenium WebDriver",
   "xUnit",
   "bUnit",
@@ -229,21 +226,18 @@ export const techStack = [
   "UI Testing",
   "Integration Testing",
   "API Testing",
-  // AI & Machine Learning
   "LLM Evaluation",
   "AI Training",
   "Data Annotation",
   "Prompt Evaluation",
   "Code Review",
   "Data Augmentation",
-  // Cloud & Developer Tools
   "Azure Functions",
   "Azure Blob Storage",
   "Azure Event Grid",
   "AWS Amplify",
   "Git",
   "GitLab",
-  // Databases & Systems
   "MySQL",
   "Firebase Firestore",
   "Linux",
