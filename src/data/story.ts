@@ -284,10 +284,10 @@ export const storyChapters: StoryChapter[] = [
   },
   {
     id: "marsworx",
-    title: "MarsWorx",
+    title: "marsworx",
     when: "After NOBAL",
-    place: "MarsWorx",
-    body: "At MarsWorx I finally felt seen for my potential, and I loved the team. Everything ends eventually: they no longer needed juniors, and they felt I should keep growing in my field instead of being held back.",
+    place: "marsworx",
+    body: "At marsworx I finally felt seen for my potential, and I loved the team. I was on a contract, and when it ended, it was the right time to explore new opportunities.",
     thought: "They saw my potential.",
     age: "adult",
     outfit: "denim",
