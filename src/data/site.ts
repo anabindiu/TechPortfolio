@@ -119,13 +119,11 @@ export const experience: ExperienceItem[] = [
   {
     id: "dataannotation",
     organization: "DataAnnotation",
-    role: "AI Trainer — Coding & Technical Evaluation · Remote",
-    dates: "Jul 2026 – 12/2026",
+    role: "AI Trainer – Coding & Technical Evaluation · Remote",
+    dates: "Jul 2026 – Dec 2026",
     points: [
-      "Assess technical accuracy and reliability of AI-generated code and troubleshooting guidance.",
-      "Develop and validate technical tasks involving Python, debugging, command-line tools, and testing.",
-      "Analyze complex model outputs to uncover logical flaws and document recommendations for improvement.",
-      "Maintain rigorous quality standards across AI training projects with detailed evaluation frameworks.",
+      "Evaluated AI-generated code and technical responses for accuracy, reasoning and instruction-following.",
+      "Developed and validated Python programming tasks, identified logical errors and provided structured feedback to improve model performance.",
     ],
   },
   {
@@ -134,10 +132,8 @@ export const experience: ExperienceItem[] = [
     role: "Web Developer & Customer Experience Lead · Calgary, AB",
     dates: "Oct 2025 – Present",
     points: [
-      "Design and develop company website using WordPress with improved navigation and UX.",
-      "Customize themes and layouts for responsive desktop and mobile experiences.",
-      "Collaborate with clients to gather requirements and translate them into functional features.",
-      "Manage website updates, content integration, and digital presence for client engagement.",
+      "Design and maintain a responsive WordPress website, improving navigation and user experience.",
+      "Collaborate with clients to translate business requirements into functional website features.",
     ],
   },
   {
@@ -147,21 +143,18 @@ export const experience: ExperienceItem[] = [
     dates: "Apr 2024 – Sep 2025",
     points: [
       "Increased automated test coverage by 40% and reduced manual testing by 60% using Selenium WebDriver and bUnit.",
-      "Designed and deployed automated PDF reporting system using QuestPDF, Azure Functions, and Azure Blob Storage.",
-      "Implemented event-driven workflows using Azure Event Grid and Queue Trigger integrations.",
-      "Collaborated within seven-member Agile development team to deliver reliable product features.",
+      "Designed and deployed an automated PDF reporting system using QuestPDF, Azure Functions and Azure Blob Storage.",
+      "Implemented event-driven cloud workflows using Azure Event Grid and queue triggers.",
     ],
   },
   {
     id: "nobal",
     organization: "NOBAL Technologies Inc.",
     role: "Software Developer · Calgary, AB",
-    dates: "Sep 2022 – 12/2022",
+    dates: "Sep 2022 – Dec 2022",
     points: [
-      "Developed smart mirror applications for retail and hospitality clients using Qt and C++.",
-      "Improved software reliability through testing, diagnostics, and resolution of critical bugs.",
-      "Collaborated with front-end, back-end, and IT teams to deliver features on schedule.",
-      "Addressed client feedback and implemented improvements to overall user experience.",
+      "Developed interactive smart mirror applications for retail and hospitality clients using C++ and Qt.",
+      "Diagnosed and resolved critical software bugs while implementing improvements based on client feedback.",
     ],
   },
   {
@@ -170,21 +163,18 @@ export const experience: ExperienceItem[] = [
     role: "Research Assistant · Calgary, AB",
     dates: "May 2022 – Aug 2022",
     points: [
-      "Analyzed Atari 2600 game instruction sets for AI system development.",
-      "Applied reverse-engineering techniques to over 1,000 binary code sequences.",
-      "Collected, documented, and analyzed experimental data for academic research.",
+      "Reverse-engineered over 1,000 binary code sequences from Atari 2600 games to support AI research.",
+      "Analyzed game instruction sets and documented experimental findings for academic research.",
     ],
   },
   {
     id: "pixies",
     organization: "We The Pixies",
-    role: "Game Developer · Remote",
+    role: "Volunteer Game Developer · Remote",
     dates: "Jul 2026 – Present",
     points: [
-      "Contribute to community-led recreation of Disney's Pixie Hollow online game.",
-      "Develop water-themed minigames using TypeScript, HTML5, Vue.js, Phaser 3, and Java.",
-      "Review codebase, debug gameplay issues, and collaborate through GitLab.",
-      "Participate in feature planning, code reviews, testing, and documentation.",
+      "Develop interactive minigames for a community-led recreation of Disney's Pixie Hollow.",
+      "Debug gameplay mechanics and collaborate on feature development, testing and code reviews through GitLab.",
     ],
   },
   {
@@ -193,10 +183,8 @@ export const experience: ExperienceItem[] = [
     role: "Vice President of Technology",
     dates: "Sep 2023 – Present",
     points: [
-      "Lead technology initiatives and facilitate AI/ML workshops for 50+ community members.",
-      "Evaluate technologies for AI projects and research emerging industry tools and trends.",
-      "Develop technical learning materials and documentation for workshops.",
-      "Support development and maintenance of HerAI's digital platforms.",
+      "Lead technology initiatives and facilitate hands-on AI/ML workshops for 50+ community members.",
+      "Develop technical learning resources, evaluate emerging technologies and support HerAI's digital platforms.",
     ],
   },
 ];
