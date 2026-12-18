@@ -379,70 +379,70 @@ export const missions: Mission[] = [
     id: "qa-friday",
     personaId: "tester",
     prompt:
-      "A Blazor UI checkout flow is throwing flaky bugs right before a Friday release — who do you send in?",
+      "It's Friday afternoon, and a new feature keeps failing before release. Who should investigate and test it?",
     highlight:
-      "At MARSworx, Ana built automated UI and component test suites with Selenium WebDriver and bUnit.",
+      "Correct answer! ✨ +100 XP\nYou picked the right Ana! During my time at MARSworx, I wrote automated tests using Selenium, C# and bUnit to help catch issues before release.",
     hints: {
-      engineer: "I could stare at it over coffee, or try my QA detective coat!",
-      trainer: "I can sharpen a model later. This Friday flake wants the magnifying glass.",
-      researcher: "The Atari cartridge can wait. This Friday flake wants the magnifying glass.",
-      leveling: "Love a bonus quest, but this flaky checkout wants the detective coat first.",
+      engineer: "I could build it, but this needs the testing detective.",
+      trainer: "I can evaluate models later. This one needs the QA engineer.",
+      researcher: "The research can wait. This one needs the testing coat.",
+      leveling: "Future quests can wait. This one needs the QA detective.",
     },
   },
   {
     id: "ship-app",
     personaId: "engineer",
     prompt:
-      "The team needs a full-stack web or cross-platform travel app shipped cleanly from UI to database!",
+      "You have an idea for a travel app, but someone needs to bring it to life.",
     highlight:
-      "At MARSworx she built full-stack features with C#, .NET, and Blazor. She co-founded Wanderquest and coded it with her co-founder. On We The Pixies she is a game developer helping with the coding in TypeScript, Vue.js, and Phaser 3.",
+      "Correct answer! ✨ +100 XP\nYou picked the right Ana! I co-founded WanderQuest, a gamified travel application, where I helped lead development using Flutter and Firebase. I've also built full-stack solutions with C#, .NET, and Blazor at MARSworx.",
     hints: {
-      tester: "I can test it once it exists. This one wants the laptop-and-coffee builder.",
-      trainer: "The workshop can wait. Send the full-stack sweater.",
-      researcher: "I'd read the notebook. This one wants the laptop-and-coffee builder.",
-      leveling: "Future-me loves a pipeline. Today this wants the engineer with the laptop.",
+      tester: "I can test it, but this needs the builder.",
+      trainer: "The workshop can wait. This needs the engineer.",
+      researcher: "The research can wait. This needs the developer.",
+      leveling: "Future tech is cool, but this needs the builder now.",
     },
   },
   {
     id: "ai-workshop",
     personaId: "trainer",
     prompt:
-      "An LLM keeps generating buggy code and needs sharper reasoning — plus a community wants a hands-on AI workshop!",
+      "An AI model is confidently giving incorrect answers. Someone needs to evaluate its reasoning and provide feedback.",
     highlight:
-      "With DataAnnotation, Ana evaluates, debugs, and improves AI-generated code and reasoning. As VP of Technology at HerAI: Women in AI/ML, she leads hands-on AI/ML workshops.",
+      "Correct answer! ✨ +100 XP\nYou picked the right Ana! Through DataAnnotation, I evaluated and improved large language model (LLM) responses, assessed their accuracy and reasoning, debugged AI-generated code and provided structured feedback to improve model performance.",
     hints: {
-      engineer: "I can build the app. The model and the workshop want the rose blazer.",
-      tester: "I'd file the bug. Teaching the model wants the AI lead.",
-      researcher: "The MRI labels can wait. The model and the workshop want the rose blazer.",
-      leveling: "End-to-end AI is the bonus path. This round wants the workshop lead.",
+      engineer: "I can build it. This needs the AI trainer.",
+      tester: "I can test it. This needs the AI evaluator.",
+      researcher: "The research can wait. This needs the AI lead.",
+      leveling: "Future-me loves AI engineering. Today this needs the trainer.",
     },
   },
   {
     id: "atari-lab",
     personaId: "researcher",
     prompt:
-      "A classic Atari 2600 cartridge needs reverse-engineering, and a set of knee MRI labels needs a careful review — who do you send in?",
+      "You've discovered a video game from the 1980s and want to understand how it was programmed.",
     highlight:
-      "As a summer Research Assistant at the University of Calgary, Ana reverse-engineered Atari 2600 games with a professor. In the Knee MRI Abnormality Detection hackathon she worked on data augmentation and label review, and she writes about AI, ethics, and being human on Substack.",
+      "Correct answer! ✨ +100 XP\nYou picked the right Ana! As a Research Assistant at the University of Calgary, I worked alongside a professor to reverse-engineer Atari 2600 games, exploring how early video games were programmed and how their underlying systems worked.",
     hints: {
-      engineer: "I can ship the feature. This cartridge and these labels want the researcher with the notebook.",
-      tester: "I'd test the build. Reading the game and the scans wants the research notes.",
-      trainer: "I can workshop the model later. This round wants the Atari researcher.",
-      leveling: "Future quests can wait. Send the lavender notebook.",
+      engineer: "I can code it. This needs the researcher.",
+      tester: "I can test it. This needs the researcher.",
+      trainer: "I can teach it. This needs the reverse-engineer.",
+      leveling: "Future work awaits. This needs the researcher.",
     },
   },
   {
     id: "bonus-quest",
     personaId: "leveling",
     prompt:
-      "Bonus Quest: Lock down cloud security, automate CI/CD pipelines, and build end-to-end AI systems!",
+      "With AI becoming part of everyday life, you're looking for someone eager to explore how to make these systems more secure.",
     highlight:
-      "This is the leveling-up card: cybersecurity, DevOps, and AI engineering. Paths she is excited to grow into next, still in progress on purpose.",
+      "Correct answer! ✨ +100 XP\nYou picked the right Ana! I'm particularly interested in cybersecurity and how we can protect increasingly intelligent systems, especially as artificial intelligence becomes more integrated into our everyday lives. I'm also looking to deepen my understanding of DevOps, cloud architecture and AI engineering.",
     hints: {
-      engineer: "I ship the app. The bonus quest wants the jacket with the lock and the cloud.",
-      tester: "I hunt flakes. This bonus quest wants the futuristic coat.",
-      trainer: "I lead the workshop. The bonus quest is the leveling-up jacket.",
-      researcher: "I reverse-engineer the cartridge. The bonus quest wants the leveling-up jacket.",
+      engineer: "I ship the app. This future work needs the emerging specialist.",
+      tester: "I catch bugs today. This growth needs future-Ana.",
+      trainer: "I teach today. This growth needs the leveling-up coat.",
+      researcher: "I study the past. This growth needs the future specialist.",
     },
   },
 ];

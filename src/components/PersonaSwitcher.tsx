@@ -180,12 +180,12 @@ export function PersonaSwitcher() {
 
           <div className="mb-5 mt-4 h-[3px] w-12 rounded-full" style={{ backgroundColor: persona.accentDeep }} aria-hidden="true" />
           <h2 className="max-w-xl font-serif text-4xl font-medium leading-[1.12] text-ink sm:text-5xl">
-            {mode === "explore" ? "Same person, five ways of working." : "Send Ana in."}
+            {mode === "explore" ? "Same person, five ways of working." : "INTERACTIVE MINI-GAME"}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#3f3848] sm:text-lg">
             {mode === "explore"
               ? "Slide through the hats I wear, and the one I'm still growing into."
-              : "Dress Ana for the mission, then send her in. Five rounds, five hats."}
+              : "Which Ana do you need? I've worn a few different hats throughout my career. Let's see if you can match the right version of me to each challenge!\n\nChoose an outfit using the arrows, then send me in. Five challenges, five roles."}
           </p>
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
@@ -210,6 +210,7 @@ export function PersonaSwitcher() {
             </div>
 
             <PortraitColumn
+              mode={mode}
               persona={persona}
               entering={entering}
               direction={direction}
@@ -380,25 +381,25 @@ function PlayPanel({
       {victory ? (
         <div className="mt-6">
           <h3 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-[2.15rem]">
-            All {missions.length} Hats Mastered! · {missions.length * XP_PER_ROUND} XP
+            Looks like we'd make a great team!
           </h3>
           <p className="mt-4 text-[1.02rem] leading-7 text-[#3f3848]">
-            Every outfit found its mission. The builder, the detective, the teacher, the researcher, and the one still leveling up.
+            You've completed all five challenges and gotten to know a little more about me along the way. Perhaps our next challenge could be something we work on together.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/contact"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#be185d] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5"
+            >
+              Let's work together
+            </a>
             <button
               type="button"
               onClick={onReplay}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-ink bg-transparent px-5 py-2.5 text-sm font-semibold text-ink shadow-sm transition hover:bg-ink hover:text-white"
             >
               Play again
             </button>
-            <a
-              href="#contact"
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#be185d] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5"
-            >
-              Let's Connect
-            </a>
           </div>
         </div>
       ) : mission ? (
@@ -442,6 +443,7 @@ function PlayPanel({
 }
 
 function PortraitColumn({
+  mode,
   persona,
   entering,
   direction,
@@ -453,6 +455,7 @@ function PortraitColumn({
   onNext,
   onPick,
 }: {
+  mode: Mode;
   persona: Persona;
   entering: string;
   direction: 1 | -1;
@@ -532,30 +535,36 @@ function PortraitColumn({
           ) : null}
         </div>
 
-        <div className="mt-5 flex flex-wrap justify-center gap-2 px-2" role="tablist" aria-label="Ana's roles">
-          {personas.map((item, itemIndex) => {
-            const selected = itemIndex === index;
-            return (
-              <button
-                key={item.id}
-                id={`persona-tab-${item.id}`}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls="persona-panel"
-                tabIndex={selected ? 0 : -1}
-                disabled={outfitLocked}
-                className={`min-h-11 rounded-full px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
-                  selected ? "text-white shadow-sm" : "bg-white/80 text-[#4e4658] ring-1 ring-black/5 hover:bg-white"
-                }`}
-                style={selected ? { backgroundColor: item.accentDeep } : undefined}
-                onClick={() => onPick(itemIndex)}
-              >
-                {item.shortLabel}
-              </button>
-            );
-          })}
-        </div>
+        {mode === "play" ? (
+          <div className="mt-6 text-center text-sm text-[#7a7281]">
+            Development · QA · AI · Research · What's Next
+          </div>
+        ) : (
+          <div className="mt-5 flex flex-wrap justify-center gap-2 px-2" role="tablist" aria-label="Ana's roles">
+            {personas.map((item, itemIndex) => {
+              const selected = itemIndex === index;
+              return (
+                <button
+                  key={item.id}
+                  id={`persona-tab-${item.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls="persona-panel"
+                  tabIndex={selected ? 0 : -1}
+                  disabled={outfitLocked}
+                  className={`min-h-11 rounded-full px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                    selected ? "text-white shadow-sm" : "bg-white/80 text-[#4e4658] ring-1 ring-black/5 hover:bg-white"
+                  }`}
+                  style={selected ? { backgroundColor: item.accentDeep } : undefined}
+                  onClick={() => onPick(itemIndex)}
+                >
+                  {item.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
