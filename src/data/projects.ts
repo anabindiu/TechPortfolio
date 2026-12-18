@@ -34,15 +34,15 @@ export const projects: Project[] = [
     eyebrow: "Co-founder · Coding lead · UI/UX",
     summary:
       "A travel challenge app I co-founded. I was a coding lead alongside my co-founder — we coded it together — and I led the UI/UX and owned the social feed and challenges.",
-    tags: ["Flutter", "Firebase", "UI/UX", "Product design"],
+    tags: ["Flutter", "Firebase", "Figma", "Jira", "UI/UX", "Product design"],
     subtitle: "Co-founder and coding lead. We built the app together.",
     story:
-      "I co-founded WanderQuest with a collaborator, and we made the product decisions together. I was a coding lead alongside my co-founder, and we both coded the app. I led the UI/UX design. I owned the social feed and the challenges.",
+      "I co-founded WanderQuest with a collaborator, and we made the product decisions together. Design started in Figma, and we used Jira to keep the project organized. I was a coding lead alongside my co-founder, and we both coded the app. I led the UI/UX, and I owned the social feed and the challenges.",
     workedOn: [
       "Co-founded the app and made product decisions collaboratively.",
+      "Starting the design in Figma and tracking the work in Jira.",
       "Coded the app together as a coding lead alongside my co-founder.",
-      "Led UI/UX design for the app.",
-      "Owned the social feed and challenges features.",
+      "Led UI/UX design and owned the social feed and challenges.",
     ],
     mockups: [
       {
@@ -62,6 +62,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
+      { label: "Visit Wanderquest Website", url: "https://wanderquest.my.canva.site/home" },
       {
         label: "View on App Store",
         url: "https://apps.apple.com/ca/app/wanderquest/id6473301591",

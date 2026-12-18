@@ -80,6 +80,10 @@ To add another real post, copy that object and fill in the title, excerpt, date,
 
 The grid also keeps a dashed card, “More articles to come as I expand my research.” At the bottom, visitors can suggest a next topic. **Send note** posts to `ARTICLE_NOTE_ENDPOINT` in `src/data/site.ts`, which delivers the note to Ana’s email.
 
+## Walk-in story
+
+Just under Meet Ana, a side-scrolling world walks through ten chapters. It only moves while a visitor holds the right or left arrow, or the on-screen buttons. Real photos can replace a chapter drawing. Drop a file into `public/images/story/` using the name in `src/data/story.ts`, for example `public/images/story/01-animation.jpg`.
+
 ## Projects page
 
 `/projects` lists Wanderquest, We The Pixies, HerAI, Knee MRI Abnormality Detection, and the Interactive Wedding Invitation. MARSworx and Laviart Interiors stay on the homepage Experience timeline. The copy and links live in `src/data/projects.ts` as a `links` array of `{ label, url }`. Leave `links` empty until you have a real address. The modal then says the link is coming soon and does not invent one.

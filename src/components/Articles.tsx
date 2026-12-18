@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { articleTopics, articles, writingIntro, type Article, type ArticleTopic } from "../data/articles";
 import { ARTICLE_NOTE_ENDPOINT, articleNoteEndpoint } from "../data/site";
 import { Reveal } from "./Reveal";
@@ -260,8 +260,8 @@ function SuggestNote() {
   const [note, setNote] = useState("");
   const [honey, setHoney] = useState("");
   const [error, setError] = useState("");
-  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const attempt = useRef(0);
   const chips = articleTopics.filter((topic) => topic !== "All");
   const endpoint = articleNoteEndpoint(ARTICLE_NOTE_ENDPOINT);
 
@@ -277,6 +277,7 @@ function SuggestNote() {
   }
 
   function reset() {
+    attempt.current += 1;
     setName("");
     setNote("");
     setHoney("");
@@ -284,9 +285,8 @@ function SuggestNote() {
     setSent(false);
   }
 
-  async function submit(event: FormEvent) {
+  function submit(event: FormEvent) {
     event.preventDefault();
-    if (sending) return;
     const body = note.trim();
     if (!body) {
       setError("Add a topic or note before sending.");
@@ -300,31 +300,37 @@ function SuggestNote() {
       setError("The note could not be sent. Try again in a moment.");
       return;
     }
+    const saved = { name, note: body, honey };
+    const id = ++attempt.current;
     setError("");
-    setSending(true);
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: name.trim() || "Anonymous reader",
-          message: body,
-          _subject: "New article idea from your portfolio",
-          _captcha: "false",
-          _template: "table",
-          _honey: honey,
-        }),
+    setName("");
+    setNote("");
+    setHoney("");
+    setSent(true);
+    void fetch(endpoint, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: saved.name.trim() || "Anonymous reader",
+        message: saved.note,
+        _subject: "New article idea from your portfolio",
+        _captcha: "false",
+        _template: "table",
+        _honey: saved.honey,
+      }),
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+      })
+      .catch(() => {
+        if (attempt.current !== id) return;
+        setName(saved.name);
+        setNote(saved.note);
+        setHoney(saved.honey);
+        setSent(false);
+        setError("The note didn’t send. It’s back in the box so you can try again.");
       });
-      if (!response.ok) throw new Error(String(response.status));
-      setName("");
-      setNote("");
-      setHoney("");
-      setSent(true);
-    } catch {
-      setError("The note didn’t send. Check your connection and try again.");
-    } finally {
-      setSending(false);
-    }
   }
 
   return (
@@ -358,10 +364,9 @@ function SuggestNote() {
             id="note-name"
             name="name"
             value={name}
-            disabled={sending}
             onChange={(event) => setName(event.target.value)}
             autoComplete="name"
-            className="mt-2 w-full rounded-xl border border-[#f0d0de] bg-[#fffafb] px-3 py-3 text-base text-ink outline-none ring-[#7a3158] focus:ring-2 disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-[#f0d0de] bg-[#fffafb] px-3 py-3 text-base text-ink outline-none ring-[#7a3158] focus:ring-2"
           />
           <input
             type="text"
@@ -380,7 +385,6 @@ function SuggestNote() {
             id="note-body"
             name="note"
             value={note}
-            disabled={sending}
             onChange={(event) => {
               setNote(event.target.value);
               setSent(false);
@@ -399,8 +403,8 @@ function SuggestNote() {
               {error}
             </p>
           ) : null}
-          <button type="submit" disabled={sending} className={`${buttonClass} mt-4 disabled:cursor-wait disabled:opacity-70`}>
-            {sending ? "Sending..." : "Send note"}
+          <button type="submit" className={`${buttonClass} mt-4`}>
+            Send note
           </button>
           {sent ? (
             <div role="status" className="mt-5 rounded-2xl bg-[#FDF0F5] px-4 py-4">

@@ -1,6 +1,7 @@
 import { about, pillars, portraits } from "../data/site";
 import { BugIcon, CodeIcon, SparkIcon } from "./icons";
 import { PersonaSwitcher } from "./PersonaSwitcher";
+import { WalkInWorld } from "./WalkInWorld";
 import { PhotoFrame } from "./PhotoFrame";
 import { AutumnFallback, LibraryFallback } from "./PortraitFallbacks";
 import { Reveal } from "./Reveal";
@@ -21,6 +22,7 @@ export function About() {
   return (
     <section id="about" className="scroll-mt-28 bg-blush">
       <PersonaSwitcher />
+      <WalkInWorld />
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-6 pt-16 sm:px-8 sm:pt-20 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16 lg:pb-4 lg:pt-20">
         <Reveal className="max-w-xl">
           <div className="mb-5 h-[3px] w-12 rounded-full bg-[#e4a8c0]" aria-hidden="true" />

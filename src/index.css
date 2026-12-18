@@ -261,6 +261,30 @@
   scroll-snap-align: start;
 }
 
+@keyframes ana-stride {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+.ana-sprite[data-moving="true"] .leg-a {
+  transform-origin: 52px 132px;
+  animation: ana-stride 0.32s linear infinite;
+}
+
+.ana-sprite[data-moving="true"] .leg-b {
+  transform-origin: 68px 132px;
+  animation: ana-stride 0.32s linear infinite reverse;
+}
+
+.ana-sprite[data-face="left"] {
+  transform: scaleX(-1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
   .persona-float,
@@ -269,6 +293,8 @@
   .persona-bubble,
   .article-enter,
   .project-track,
+  .ana-sprite .leg-a,
+  .ana-sprite .leg-b,
   .persona-enter-right,
   .persona-enter-left,
   .persona-exit-left,
