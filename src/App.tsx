@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { About } from "./components/About";
 import { Articles } from "./components/Articles";
 import { Contact } from "./components/Contact";
+import { ContactPage } from "./components/ContactPage";
 import { Experience } from "./components/Experience";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -40,8 +41,8 @@ export default function App() {
   const pageClass =
     path === "/articles"
       ? "min-h-screen bg-[#FDF0F5]"
-      : path === "/projects" || path === "/hobbies"
-        ? "min-h-screen bg-[#FDF6F8]"
+      : path === "/projects" || path === "/hobbies" || path === "/contact"
+        ? "min-h-screen bg-white"
         : "min-h-screen bg-white";
 
   return (
@@ -54,6 +55,8 @@ export default function App() {
           <Articles />
         ) : path === "/hobbies" ? (
           <Hobbies />
+        ) : path === "/contact" ? (
+          <ContactPage />
         ) : (
           <>
             <Hero />

@@ -9,7 +9,7 @@
  * publication address changes.
  */
 
-export const LINKEDIN_URL = "";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/anabindiu"; // Update with your LinkedIn URL
 
 /** Ana's Substack publication. */
 export const SUBSTACK_URL = "https://anabindiu.substack.com";
@@ -116,54 +116,86 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     id: "dataannotation",
-    organization: "DataAnnotation · Freelance · Remote",
-    role: "AI Trainer & Software Developer",
-    dates: "Jul 2025 – Now",
+    organization: "DataAnnotation",
+    role: "AI Trainer — Coding & Technical Evaluation · Remote",
+    dates: "Jul 2026 – 12/2026",
     points: [
-      "Evaluating AI-generated code and technical reasoning.",
-      "Debugging that code across software engineering tasks.",
-      "Improving the code and the reasoning behind it.",
+      "Assess technical accuracy and reliability of AI-generated code and troubleshooting guidance.",
+      "Develop and validate technical tasks involving Python, debugging, command-line tools, and testing.",
+      "Analyze complex model outputs to uncover logical flaws and document recommendations for improvement.",
+      "Maintain rigorous quality standards across AI training projects with detailed evaluation frameworks.",
     ],
-  },
-  {
-    id: "pixies",
-    organization: "We The Pixies",
-    role: "Volunteer Game Developer",
-    dates: "Jul 2026 – Present",
-    summary:
-      "Game developer on the team, helping with the coding in TypeScript, Vue.js, and Phaser 3.",
   },
   {
     id: "laviart",
     organization: "Laviart Interiors",
-    role: "Freelance Web Developer · Calgary, AB",
+    role: "Web Developer & Customer Experience Lead · Calgary, AB",
     dates: "Oct 2025 – Present",
-    summary:
-      "WordPress web development and digital customer experience.",
-  },
-  {
-    id: "herai",
-    organization: "HerAI: Women in AI/ML",
-    role: "Vice President of Technology",
-    dates: "Sep 2023 – Present",
-    summary:
-      "Organizing and leading technical AI/ML workshops for the community.",
+    points: [
+      "Design and develop company website using WordPress with improved navigation and UX.",
+      "Customize themes and layouts for responsive desktop and mobile experiences.",
+      "Collaborate with clients to gather requirements and translate them into functional features.",
+      "Manage website updates, content integration, and digital presence for client engagement.",
+    ],
   },
   {
     id: "marsworx",
     organization: "MARSworx",
     role: "Junior Software Developer · Calgary, AB",
     dates: "Apr 2024 – Sep 2025",
-    summary:
-      "Built full-stack features and cloud workflows with C#, .NET, Blazor WebAssembly, and Azure Functions. Built automated UI and component test suites using Selenium WebDriver and bUnit.",
+    points: [
+      "Increased automated test coverage by 40% and reduced manual testing by 60% using Selenium WebDriver and bUnit.",
+      "Designed and deployed automated PDF reporting system using QuestPDF, Azure Functions, and Azure Blob Storage.",
+      "Implemented event-driven workflows using Azure Event Grid and Queue Trigger integrations.",
+      "Collaborated within seven-member Agile development team to deliver reliable product features.",
+    ],
   },
   {
-    id: "wanderquest",
-    organization: "Wanderquest",
-    role: "Co-founder & Developer",
-    dates: "2023 – 2025",
-    summary:
-      "Co-founded the app and coded it with my co-founder as a coding lead, using Flutter and Firebase. Led the UI/UX and owned the social feed and challenges.",
+    id: "nobal",
+    organization: "NOBAL Technologies Inc.",
+    role: "Software Developer · Calgary, AB",
+    dates: "Sep 2022 – 12/2022",
+    points: [
+      "Developed smart mirror applications for retail and hospitality clients using Qt and C++.",
+      "Improved software reliability through testing, diagnostics, and resolution of critical bugs.",
+      "Collaborated with front-end, back-end, and IT teams to deliver features on schedule.",
+      "Addressed client feedback and implemented improvements to overall user experience.",
+    ],
+  },
+  {
+    id: "research",
+    organization: "University of Calgary",
+    role: "Research Assistant · Calgary, AB",
+    dates: "May 2022 – Aug 2022",
+    points: [
+      "Analyzed Atari 2600 game instruction sets for AI system development.",
+      "Applied reverse-engineering techniques to over 1,000 binary code sequences.",
+      "Collected, documented, and analyzed experimental data for academic research.",
+    ],
+  },
+  {
+    id: "pixies",
+    organization: "We The Pixies",
+    role: "Game Developer · Remote",
+    dates: "Jul 2026 – Present",
+    points: [
+      "Contribute to community-led recreation of Disney's Pixie Hollow online game.",
+      "Develop water-themed minigames using TypeScript, HTML5, Vue.js, Phaser 3, and Java.",
+      "Review codebase, debug gameplay issues, and collaborate through GitLab.",
+      "Participate in feature planning, code reviews, testing, and documentation.",
+    ],
+  },
+  {
+    id: "herai",
+    organization: "HerAI: Women in AI/ML",
+    role: "Vice President of Technology",
+    dates: "Sep 2023 – Present",
+    points: [
+      "Lead technology initiatives and facilitate AI/ML workshops for 50+ community members.",
+      "Evaluate technologies for AI projects and research emerging industry tools and trends.",
+      "Develop technical learning materials and documentation for workshops.",
+      "Support development and maintenance of HerAI's digital platforms.",
+    ],
   },
 ];
 
@@ -173,35 +205,49 @@ export const skills = [
     title: "Languages & Frameworks",
     icon: "code" as const,
     items:
-      "C#, .NET Core, Blazor WebAssembly, TypeScript, JavaScript, React, Vue.js, Flutter, Python, Java, C/C++, HTML/CSS, Phaser 3",
+      "Python, Java, C, C++, C#, JavaScript, TypeScript, HTML, CSS, .NET, React, Blazor WebAssembly, Flutter, Vue.js, Phaser 3, Firebase",
   },
   {
     id: "testing",
     title: "Testing & Automation",
     icon: "bug" as const,
     items:
-      "Selenium WebDriver & IDE (C#), bUnit, Automated UI Testing, Integration Testing, QA Engineering",
+      "Selenium IDE, Selenium WebDriver, xUnit, bUnit, Moq, Postman, Automated UI Testing, Integration Testing",
+  },
+  {
+    id: "web",
+    title: "Web & API Development",
+    icon: "code" as const,
+    items:
+      "REST APIs, HTTP, TCP/IP, UDP, Responsive Web Development, WordPress",
   },
   {
     id: "cloud",
-    title: "Cloud & Tools",
+    title: "Cloud & Developer Tools",
     icon: "cloud" as const,
     items:
-      "Azure Functions, Azure Blob Storage, Event Grid, Firebase, REST APIs, Postman, Git & GitLab, WordPress",
+      "Azure Functions, Azure Blob Storage, Azure Event Grid, Git, GitLab, QuestPDF, Firebase, DynamoDB",
   },
   {
     id: "databases",
     title: "Databases & Systems",
     icon: "database" as const,
     items:
-      "MySQL, Firebase Firestore, Linux, Windows 10/11, Networking (HTTP/TCP/IP/UDP)",
+      "MySQL, DynamoDB, Firebase, Linux, Windows 10/11",
   },
   {
-    id: "leadership",
-    title: "AI & Leadership",
+    id: "software",
+    title: "Software Engineering",
     icon: "spark" as const,
     items:
-      "AI Model Evaluation & Training, Technical Workshops (HerAI), Agile Collaboration, UI/UX Design",
+      "Data Structures and Algorithms, Object-Oriented Programming, Agile Development, Software Testing, AI Model Evaluation & Training",
+  },
+  {
+    id: "languages-spoken",
+    title: "Languages",
+    icon: "code" as const,
+    items:
+      "Fluent in English and Romanian",
   },
 ];
 
