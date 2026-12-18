@@ -285,7 +285,7 @@ export function WalkInWorld() {
         >
           <div ref={anaFlipRef} className="h-full" style={{ transformOrigin: `${((50 - ANIMATED_ANA_VIEWBOX.x) / ANIMATED_ANA_VIEWBOX.w) * 100}% 100%` }}>
             <div key={`${age}-${outfit}`} className="walk-ana-change h-full">
-              <AnimatedAnaCharacter ref={anaRef} age={age} outfit={outfit} label={anaLabel} />
+              <AnimatedAnaCharacter ref={anaRef} age={age} outfit={outfit} label={anaLabel} chapterIndex={Math.round(posRef.current)} />
             </div>
           </div>
         </div>
