@@ -1288,47 +1288,7 @@ function Laviart({ id }: SceneProps) {
     <g>
       <defs>
         <style>{`
-          @keyframes oviWalk {
-            0% { opacity: 1; }
-            16% { opacity: 1; }
-            17% { opacity: 0; }
-            33% { opacity: 0; }
-            34% { opacity: 1; }
-            50% { opacity: 1; }
-            51% { opacity: 0; }
-            66% { opacity: 0; }
-            67% { opacity: 1; }
-            83% { opacity: 1; }
-            84% { opacity: 0; }
-            100% { opacity: 0; }
-          }
-          @keyframes mariaWalk {
-            0% { opacity: 0; }
-            16% { opacity: 0; }
-            17% { opacity: 1; }
-            33% { opacity: 1; }
-            34% { opacity: 0; }
-            50% { opacity: 0; }
-            51% { opacity: 1; }
-            66% { opacity: 1; }
-            67% { opacity: 0; }
-            83% { opacity: 0; }
-            84% { opacity: 1; }
-            100% { opacity: 1; }
-          }
-          @keyframes laviniaWalk {
-            0% { opacity: 0; }
-            25% { opacity: 0; }
-            26% { opacity: 1; }
-            50% { opacity: 1; }
-            51% { opacity: 0; }
-            75% { opacity: 0; }
-            76% { opacity: 1; }
-            100% { opacity: 1; }
-          }
-          .wk-ovi-pose { animation: oviWalk 4s infinite; }
-          .wk-maria-pose { animation: mariaWalk 4s infinite; }
-          .wk-lavinia-pose { animation: laviniaWalk 4s infinite; }
+          /* Characters standing naturally in scene */
         `}</style>
       </defs>
       {/* Background */}
@@ -1342,29 +1302,14 @@ function Laviart({ id }: SceneProps) {
       <rect x="970" y="530" width="15" height="140" fill="#6a5a3a" rx="2" />
       <rect x="1070" y="530" width="15" height="140" fill="#6a5a3a" rx="2" />
 
-      {/* Ovi - left - animated */}
-      <image className="wk-ovi-pose" href="/family/Ovi00.png" x="230" y="310" width="200" height="362" />
-      <image className="wk-ovi-pose" href="/family/Ovi01.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-0.67s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi02.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-1.33s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi10.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-2s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi11.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-2.67s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi12.png" x="230" y="310" width="200" height="362" style={{ animationDelay: "-3.33s" }} />
+      {/* Ovi - left - standing pose with mouth animation */}
+      <image href="/family/Ovi00.png" x="230" y={FLOOR - 362} width="200" height="362" />
 
-      {/* Lavinia - center - animated */}
-      <image className="wk-lavinia-pose" href="/family/Lavinia00.png" x="750" y="310" width="200" height="362" />
-      <image className="wk-lavinia-pose" href="/family/Lavinia01.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-0.67s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia02.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-1.33s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia10.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-2s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia11.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-2.67s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia12.png" x="750" y="310" width="200" height="362" style={{ animationDelay: "-3.33s" }} />
+      {/* Lavinia - center - standing pose with mouth animation */}
+      <image href="/family/Lavinia00.png" x="750" y={FLOOR - 362} width="200" height="362" />
 
-      {/* Maria - right - animated */}
-      <image className="wk-maria-pose" href="/family/Maria00.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-0.33s" }} />
-      <image className="wk-maria-pose" href="/family/Maria01.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-1s" }} />
-      <image className="wk-maria-pose" href="/family/Maria02.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-1.67s" }} />
-      <image className="wk-maria-pose" href="/family/Maria10.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-2.33s" }} />
-      <image className="wk-maria-pose" href="/family/Maria11.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-3s" }} />
-      <image className="wk-maria-pose" href="/family/Maria12.png" x="1270" y="310" width="200" height="362" style={{ animationDelay: "-3.67s" }} />
+      {/* Maria - right - standing pose with mouth animation */}
+      <image href="/family/Maria00.png" x="1270" y={FLOOR - 362} width="200" height="362" />
 
       {/* Painting */}
       <image href="/family/Painting.png" x="400" y="200" width="150" height="120" />
