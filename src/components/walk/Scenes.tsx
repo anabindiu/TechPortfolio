@@ -1295,7 +1295,7 @@ function Laviart({ id }: SceneProps) {
 
   // Coordinate system: groundY is where characters' feet are
   const groundY = FLOOR;
-  const charHeadY = groundY - 362; // Characters are 362px tall
+  const charHeadY = groundY - 343; // Characters are 362px tall, positioned 19px lower to align with shadows
   const charCenterX = { ovi: 330, lavinia: 850, maria: 1370 }; // Character center positions
 
   // Table positioning (centered between Lavinia and Maria)
@@ -1448,7 +1448,7 @@ function Laviart({ id }: SceneProps) {
       <image
         href={getCharacterSprite("ovi", state.oviPose, state.activeSpeaker === "ovi" ? currentMouth : 0)}
         x="230"
-        y={FLOOR - 362}
+        y={FLOOR - 343}
         width="200"
         height="362"
       />
@@ -1457,7 +1457,7 @@ function Laviart({ id }: SceneProps) {
       <image
         href={getCharacterSprite("lavinia", state.laviniaPose, state.activeSpeaker === "lavinia" ? currentMouth : 0)}
         x="750"
-        y={FLOOR - 362}
+        y={FLOOR - 343}
         width="200"
         height="362"
       />
@@ -1466,7 +1466,7 @@ function Laviart({ id }: SceneProps) {
       <image
         href={getCharacterSprite("maria", state.mariaPose, state.activeSpeaker === "maria" ? currentMouth : 0)}
         x="1270"
-        y={FLOOR - 362}
+        y={FLOOR - 343}
         width="200"
         height="362"
       />
