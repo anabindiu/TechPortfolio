@@ -22,9 +22,9 @@ export const photography: HobbyGallery = {
   eyebrow: "Looking slowly",
   title: "Photography",
   intro:
-    "I love photography. I like the unhurried look: light, color, and the ordinary moment that turns out to be the one worth keeping.",
+    "I shoot light and moments — the kind that feel slow and deliberate. Architecture, nature, the ordinary that becomes worth keeping when you frame it right. It's how I look.",
   photos: [
-    { file: "photography/photo-1.jpg", label: "Morning light", alt: "A photograph by Ana Bindiu" },
+    { file: "photography/photo-1.webp", label: "Morning light", alt: "A photograph by Ana Bindiu" },
     { file: "photography/photo-2.jpg", label: "A quiet street", alt: "A photograph by Ana Bindiu" },
   ],
 };
@@ -34,9 +34,9 @@ export const painting: HobbyGallery = {
   eyebrow: "Color on a surface",
   title: "Painting",
   intro:
-    "I love painting. These frames are for the canvases I want to keep nearby — studies, small pieces, and work still in progress.",
+    "I paint to think. Colors, studies, work that sits half-finished and waits. These are the pieces I want near me.",
   photos: [
-    { file: "painting/painting-1.jpg", label: "A study in color", alt: "A painting by Ana Bindiu" },
+    { file: "painting/painting-1.webp", label: "A study in color", alt: "A painting by Ana Bindiu" },
   ],
 };
 
@@ -55,11 +55,11 @@ export const outdoors = {
   eyebrow: "Away from the screen",
   title: "Outdoors & Nature",
   intro:
-    "I like being outside. Camping, trails, and short hikes are how I leave the desk for a while and come back clearer.",
+    "I need to be outside. Hiking the mountains, trails that make me leave the laptop behind. That's how I come back clearer — pushing up a ridge, surrounded by wild, good air.",
   photos: [
-    { file: "outdoors/outdoors-1.jpg", label: "A trail", alt: "A photo from time outdoors" },
-    { file: "outdoors/outdoors-2.jpg", label: "Camp", alt: "A photo from time outdoors" },
-    { file: "outdoors/outdoors-3.jpg", label: "Open sky", alt: "A photo from time outdoors" },
+    { file: "outdoors/outdoors-1.webp", label: "A trail", alt: "A photo from time outdoors" },
+    { file: "outdoors/outdoors-2.webp", label: "Camp", alt: "A photo from time outdoors" },
+    { file: "outdoors/outdoors-3.webp", label: "Open sky", alt: "A photo from time outdoors" },
   ] satisfies HobbyPhoto[],
 };
 
