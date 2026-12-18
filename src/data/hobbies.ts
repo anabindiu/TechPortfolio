@@ -24,8 +24,8 @@ export const photography: HobbyGallery = {
   intro:
     "I've always loved documenting my life. There's something so special about being able to look back at a photograph and remember exactly how you felt in that moment. I'm particularly drawn to architecture, nature, humans and the little details we often overlook in our everyday lives.",
   photos: [
-    { file: "photography/photo-1.webp", label: "Morning light", alt: "A photograph by Ana Bindiu" },
-    { file: "photography/photo-2.jpg", label: "A quiet street", alt: "A photograph by Ana Bindiu" },
+    { file: "photography/photo-1.webp", label: "", alt: "A photograph by Ana Bindiu" },
+    { file: "photography/photo-2.jpg", label: "", alt: "A photograph by Ana Bindiu" },
   ],
 };
 
@@ -36,7 +36,7 @@ export const painting: HobbyGallery = {
   intro:
     "I've always been a very creative person, and painting is one of the ways I get to express that side of myself. I especially love painting somewhere surrounded by nature, preferably in a little cabin in the mountains with music playing in the background.",
   photos: [
-    { file: "painting/painting-1.webp", label: "A study in color", alt: "A painting by Ana Bindiu" },
+    { file: "painting/painting-1.webp", label: "", alt: "A painting by Ana Bindiu" },
   ],
 };
 
@@ -57,9 +57,9 @@ export const outdoors = {
   intro:
     "Living in Alberta has definitely made me appreciate how beautiful the world around us is. I love hiking, discovering new places and spending weekends in the mountains. There's something about being surrounded by nature that puts everything into perspective for me.",
   photos: [
-    { file: "outdoors/outdoors-1.webp", label: "A trail", alt: "A photo from time outdoors" },
-    { file: "outdoors/outdoors-2.webp", label: "Camp", alt: "A photo from time outdoors" },
-    { file: "outdoors/outdoors-3.webp", label: "Open sky", alt: "A photo from time outdoors" },
+    { file: "outdoors/outdoors-1.webp", label: "", alt: "A photo from time outdoors" },
+    { file: "outdoors/outdoors-2.webp", label: "", alt: "A photo from time outdoors" },
+    { file: "outdoors/outdoors-3.webp", label: "", alt: "A photo from time outdoors" },
   ] satisfies HobbyPhoto[],
 };
 
