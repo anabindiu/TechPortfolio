@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /*
  * Illustrated places from Ana's story. Every scene shares one coordinate space:
@@ -1284,83 +1285,98 @@ function MarsWorx({ id }: SceneProps) {
 
 /* 16. laviart Interiors/Inspired: family business with interior design and customer service. */
 function Laviart({ id }: SceneProps) {
+  const [animationTime, setAnimationTime] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const animationFrameRef = useRef<number | null>(null);
+  const startTimeRef = useRef<number | null>(null);
+
+  // Animation sequence: 0-8 seconds
+  const ANIMATION_DURATION = 8000; // ms
+
+  // Timeline events
+  const getAnimationState = (time: number) => {
+    // 0-2s: Lavinia speaks (pose 0), Ovi/Maria watching
+    // 2-4.3s: Ovi speaks (pose 0 -> 1), Lavinia turns
+    // 4.3-6.5s: Maria speaks (pose 0 -> 1), Ovi keeps pose 1
+    // 6.5-8s: Lavinia responds (pose 0)
+
+    return {
+      laviniaPose: time < 2000 ? 0 : time < 4400 ? 1 : 0,
+      oviPose: time < 2000 ? 0 : time < 3250 ? 0 : 1,
+      mariaPose: time < 4300 ? 0 : time < 5500 ? 0 : 1,
+      wallColor: time < 2000 ? "#f5e6d1" : time < 2625 ? interpolateColor("#f5e6d1", "#bad9ab", (time - 2000) / 625) : "#bad9ab",
+      paintingOpacity: time < 3250 ? 0 : 1,
+      paintingX: time < 3250 ? 400 : time < 3750 ? 400 + (650 - 400) * ((time - 3250) / 500) : 650,
+      paintingY: time < 3250 ? 200 : time < 3750 ? 200 - 100 * ((time - 3250) / 500) : 100,
+      plantOpacity: time < 5500 ? 0 : 1,
+      plantX: time < 5500 ? 1150 : time < 6000 ? 1150 - (150) * ((time - 5500) / 500) : 1000,
+      plantY: time < 5500 ? 230 : time < 6000 ? 230 + (270) * ((time - 5500) / 500) : 500,
+      activeSpeaker: time < 2000 ? "lavinia" : time < 4300 ? "ovi" : time < 6500 ? "maria" : "lavinia",
+    };
+  };
+
+  const interpolateColor = (from: string, to: string, t: number) => {
+    const fromRGB = hexToRgb(from);
+    const toRGB = hexToRgb(to);
+    const r = Math.round(fromRGB.r + (toRGB.r - fromRGB.r) * t);
+    const g = Math.round(fromRGB.g + (toRGB.g - fromRGB.g) * t);
+    const b = Math.round(fromRGB.b + (toRGB.b - fromRGB.b) * t);
+    return `rgb(${r},${g},${b})`;
+  };
+
+  const hexToRgb = (hex: string) => {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    return result ? {
+      r: parseInt(result[1], 16),
+      g: parseInt(result[2], 16),
+      b: parseInt(result[3], 16),
+    } : { r: 245, g: 230, b: 209 };
+  };
+
+  useEffect(() => {
+    if (!isAnimating) return;
+
+    const startTime = startTimeRef.current || performance.now();
+    startTimeRef.current = startTime;
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      setAnimationTime(elapsed % ANIMATION_DURATION);
+
+      if (elapsed < ANIMATION_DURATION) {
+        animationFrameRef.current = requestAnimationFrame(tick);
+      } else {
+        setIsAnimating(false);
+        startTimeRef.current = null;
+      }
+    };
+
+    animationFrameRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
+    };
+  }, [isAnimating]);
+
+  const state = getAnimationState(animationTime);
+  const mouthFrame = Math.floor((animationTime / 83) % 12); // 12 FPS = 83ms per frame
+
+  // Get mouth variation (0, 1, or 2)
+  const mouthSequence = [0, 1, 2, 1, 0, 2, 1, 0, 1, 2, 0, 0];
+  const currentMouth = mouthSequence[mouthFrame] || 0;
+
+  // Get current sprite for each character
+  const getCharacterSprite = (character: string, pose: number, mouth: number) => {
+    if (character === "ovi") return `/family/Ovi${pose}${mouth}.png`;
+    if (character === "lavinia") return `/family/Lavinia${pose}${mouth}.png`;
+    if (character === "maria") return `/family/Maria${pose}${mouth}.png`;
+    return "";
+  };
+
   return (
     <g>
-      <defs>
-        <style>{`
-          @keyframes wallColor {
-            0% { fill: #f5e6d1; }
-            25% { fill: #f5e6d1; }
-            32.8% { fill: #bad9ab; }
-            100% { fill: #bad9ab; }
-          }
-          @keyframes laviniaAnim {
-            0% { opacity: 1; }
-            25% { opacity: 1; }
-            26% { opacity: 0; }
-            50% { opacity: 0; }
-            51% { opacity: 1; }
-            54% { opacity: 1; }
-            55% { opacity: 0; }
-            81% { opacity: 0; }
-            82% { opacity: 1; }
-            100% { opacity: 1; }
-          }
-          @keyframes oviAnim {
-            0% { opacity: 0; }
-            25% { opacity: 1; }
-            40% { opacity: 1; }
-            41% { opacity: 0; }
-            100% { opacity: 0; }
-          }
-          @keyframes mariaAnim {
-            0% { opacity: 0; }
-            54% { opacity: 0; }
-            55% { opacity: 1; }
-            69% { opacity: 1; }
-            70% { opacity: 0; }
-            100% { opacity: 0; }
-          }
-          @keyframes dialogLavinia1 {
-            0% { opacity: 1; }
-            25% { opacity: 1; }
-            26% { opacity: 0; }
-            100% { opacity: 0; }
-          }
-          @keyframes dialogOvi {
-            0% { opacity: 0; }
-            25% { opacity: 0; }
-            26% { opacity: 1; }
-            41% { opacity: 1; }
-            42% { opacity: 0; }
-            100% { opacity: 0; }
-          }
-          @keyframes dialogMaria {
-            0% { opacity: 0; }
-            54% { opacity: 0; }
-            55% { opacity: 1; }
-            69% { opacity: 1; }
-            70% { opacity: 0; }
-            100% { opacity: 0; }
-          }
-          @keyframes dialogLavinia2 {
-            0% { opacity: 0; }
-            81% { opacity: 0; }
-            82% { opacity: 1; }
-            100% { opacity: 1; }
-          }
-          .wk-wall { animation: wallColor 8s infinite; }
-          .wk-lavinia-speak { animation: laviniaAnim 8s infinite; }
-          .wk-ovi-speak { animation: oviAnim 8s infinite; }
-          .wk-maria-speak { animation: mariaAnim 8s infinite; }
-          .wk-dialog-lavinia-1 { animation: dialogLavinia1 8s infinite; }
-          .wk-dialog-ovi { animation: dialogOvi 8s infinite; }
-          .wk-dialog-maria { animation: dialogMaria 8s infinite; }
-          .wk-dialog-lavinia-2 { animation: dialogLavinia2 8s infinite; }
-        `}</style>
-      </defs>
-      {/* Background - transforms from beige to sage green */}
-      <rect className="wk-wall" x={L} y="0" width={W} height={FLOOR} />
+      {/* Background - transitions from beige to sage green */}
+      <rect x={L} y="0" width={W} height={FLOOR} fill={state.wallColor} />
 
       {/* Floor with circular gradient */}
       <ellipse cx={L + W / 2} cy={FLOOR - 60} rx={W / 2} ry="140" fill="#d9b8a0" opacity="0.4" />
@@ -1370,36 +1386,108 @@ function Laviart({ id }: SceneProps) {
       <rect x="970" y="530" width="15" height="140" fill="#6a5a3a" rx="2" />
       <rect x="1070" y="530" width="15" height="140" fill="#6a5a3a" rx="2" />
 
-      {/* Ovi - talking while holding painting (0-3.75s), then pointing (3.25-4.3s) */}
-      <image className="wk-ovi-speak" href="/family/Ovi02.png" x="230" y={FLOOR - 362} width="200" height="362" />
-      <image className="wk-ovi-speak" href="/family/Ovi12.png" x="230" y={FLOOR - 362} width="200" height="362" style={{ animationDelay: "-0.5s" }} />
+      {/* Characters with sprite animation */}
+      {/* Ovi - left */}
+      <image
+        href={getCharacterSprite("ovi", state.oviPose, state.activeSpeaker === "ovi" ? currentMouth : 0)}
+        x="230"
+        y={FLOOR - 362}
+        width="200"
+        height="362"
+      />
 
-      {/* Lavinia - talking (0-2s), turning (2-5.5s), responding (6.5-8s) */}
-      <image className="wk-lavinia-speak" href="/family/Lavinia02.png" x="750" y={FLOOR - 362} width="200" height="362" />
-      <image className="wk-lavinia-speak" href="/family/Lavinia11.png" x="750" y={FLOOR - 362} width="200" height="362" style={{ animationDelay: "-0.5s" }} />
-      <image className="wk-lavinia-speak" href="/family/Lavinia02.png" x="750" y={FLOOR - 362} width="200" height="362" style={{ animationDelay: "-1s" }} />
+      {/* Lavinia - center */}
+      <image
+        href={getCharacterSprite("lavinia", state.laviniaPose, state.activeSpeaker === "lavinia" ? currentMouth : 0)}
+        x="750"
+        y={FLOOR - 362}
+        width="200"
+        height="362"
+      />
 
-      {/* Maria - speaking (4.3-5.5s), clasped hands (5.5-6.5s) */}
-      <image className="wk-maria-speak" href="/family/Maria02.png" x="1270" y={FLOOR - 362} width="200" height="362" />
-      <image className="wk-maria-speak" href="/family/Maria11.png" x="1270" y={FLOOR - 362} width="200" height="362" style={{ animationDelay: "-0.5s" }} />
+      {/* Maria - right */}
+      <image
+        href={getCharacterSprite("maria", state.mariaPose, state.activeSpeaker === "maria" ? currentMouth : 0)}
+        x="1270"
+        y={FLOOR - 362}
+        width="200"
+        height="362"
+      />
 
-      {/* Painting */}
-      <image href="/family/Painting.png" x="400" y="200" width="150" height="120" />
+      {/* Painting - animates from hand to wall */}
+      {state.paintingOpacity > 0 && (
+        <image
+          href="/family/Painting.png"
+          x={state.paintingX}
+          y={state.paintingY}
+          width="150"
+          height="120"
+          opacity={state.paintingOpacity}
+        />
+      )}
 
-      {/* Plant */}
-      <image href="/family/Plant.png" x="1150" y="230" width="120" height="140" />
+      {/* Plant - animates from hand to table */}
+      {state.plantOpacity > 0 && (
+        <image
+          href="/family/Plant.png"
+          x={state.plantX}
+          y={state.plantY}
+          width="120"
+          height="140"
+          opacity={state.plantOpacity}
+        />
+      )}
 
-      {/* Dialogue - Lavinia starts */}
-      <text className="wk-dialog-lavinia-1" x="800" y="150" textAnchor="middle" fontSize="18" fontWeight="600" fill="#553b43" fontFamily="sans-serif">How about sage green?</text>
+      {/* Dialogue bubbles */}
+      {state.activeSpeaker === "lavinia" && animationTime < 2000 && (
+        <g>
+          <rect x="650" y="80" width="300" height="50" rx="8" fill="white" stroke="#999" strokeWidth="2" />
+          <polygon points="750,130 740,145 760,145" fill="white" stroke="#999" strokeWidth="2" />
+          <text x="800" y="115" textAnchor="middle" fontSize="16" fontWeight="600" fill="#333">
+            How about sage green?
+          </text>
+        </g>
+      )}
 
-      {/* Dialogue - Ovi responds */}
-      <text className="wk-dialog-ovi" x="600" y="150" textAnchor="middle" fontSize="18" fontWeight="600" fill="#553b43" fontFamily="sans-serif">It matches the hills in this painting.</text>
+      {state.activeSpeaker === "ovi" && animationTime >= 2000 && animationTime < 4300 && (
+        <g>
+          <rect x="400" y="80" width="400" height="60" rx="8" fill="white" stroke="#999" strokeWidth="2" />
+          <polygon points="500,140 490,160 510,160" fill="white" stroke="#999" strokeWidth="2" />
+          <text x="600" y="110" textAnchor="middle" fontSize="15" fontWeight="600" fill="#333">
+            It matches the hills in
+          </text>
+          <text x="600" y="130" textAnchor="middle" fontSize="15" fontWeight="600" fill="#333">
+            this painting.
+          </text>
+        </g>
+      )}
 
-      {/* Dialogue - Maria speaks */}
-      <text className="wk-dialog-maria" x="1200" y="150" textAnchor="middle" fontSize="18" fontWeight="600" fill="#553b43" fontFamily="sans-serif">I'll put the plant right here.</text>
+      {state.activeSpeaker === "maria" && animationTime >= 4300 && animationTime < 6500 && (
+        <g>
+          <rect x="1050" y="80" width="300" height="50" rx="8" fill="white" stroke="#999" strokeWidth="2" />
+          <polygon points="1200,130 1190,145 1210,145" fill="white" stroke="#999" strokeWidth="2" />
+          <text x="1200" y="115" textAnchor="middle" fontSize="16" fontWeight="600" fill="#333">
+            I'll put the plant right here.
+          </text>
+        </g>
+      )}
 
-      {/* Dialogue - Lavinia responds */}
-      <text className="wk-dialog-lavinia-2" x="800" y="150" textAnchor="middle" fontSize="18" fontWeight="600" fill="#553b43" fontFamily="sans-serif">Now it feels like home!</text>
+      {state.activeSpeaker === "lavinia" && animationTime >= 6500 && (
+        <g>
+          <rect x="600" y="80" width="400" height="50" rx="8" fill="white" stroke="#999" strokeWidth="2" />
+          <polygon points="800,130 790,145 810,145" fill="white" stroke="#999" strokeWidth="2" />
+          <text x="800" y="115" textAnchor="middle" fontSize="16" fontWeight="600" fill="#333">
+            Now it feels like home!
+          </text>
+        </g>
+      )}
+
+      {/* Interaction trigger button */}
+      {!isAnimating && (
+        <g onClick={() => setIsAnimating(true)} style={{ cursor: "pointer" }}>
+          <circle cx="800" cy="450" r="30" fill="#e4a8c0" opacity="0.3" />
+        </g>
+      )}
 
       <Floor id={id} top="#c79d7b" bottom="#b8956a" />
     </g>
