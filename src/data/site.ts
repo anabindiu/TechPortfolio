@@ -216,52 +216,39 @@ export const experience: ExperienceItem[] = [
 export const skills = [
   {
     id: "languages",
-    title: "Languages & Frameworks",
+    title: "Programming Languages",
     icon: "code" as const,
-    items:
-      "Python, Java, C, C++, C#, JavaScript, TypeScript, HTML, CSS, .NET, React, Blazor WebAssembly, Flutter, Vue.js, Phaser 3, Firebase",
+    items: "C#, Python, JavaScript, TypeScript, Java, C++, Dart, SQL",
+  },
+  {
+    id: "frameworks",
+    title: "Frameworks & Web Development",
+    icon: "code" as const,
+    items: ".NET, Blazor WebAssembly, React, Flutter, HTML5, REST APIs",
   },
   {
     id: "testing",
     title: "Testing & Automation",
     icon: "bug" as const,
-    items:
-      "Selenium IDE, Selenium WebDriver, xUnit, bUnit, Moq, Postman, Automated UI Testing, Integration Testing",
+    items: "Selenium WebDriver, xUnit, bUnit, Moq, Postman, UI Testing, Integration Testing, API Testing",
   },
   {
-    id: "web",
-    title: "Web & API Development",
-    icon: "code" as const,
-    items:
-      "REST APIs, HTTP, TCP/IP, UDP, Responsive Web Development, WordPress",
+    id: "ai",
+    title: "AI & Machine Learning",
+    icon: "spark" as const,
+    items: "LLM Evaluation, AI Training, Data Annotation, Prompt Evaluation, Code Review, Data Augmentation",
   },
   {
     id: "cloud",
     title: "Cloud & Developer Tools",
     icon: "cloud" as const,
-    items:
-      "Azure Functions, Azure Blob Storage, Azure Event Grid, Git, GitLab, QuestPDF, Firebase, DynamoDB",
+    items: "Azure Functions, Azure Blob Storage, Azure Event Grid, AWS Amplify, Git, GitLab",
   },
   {
     id: "databases",
     title: "Databases & Systems",
     icon: "database" as const,
-    items:
-      "MySQL, DynamoDB, Firebase, Linux, Windows 10/11",
-  },
-  {
-    id: "software",
-    title: "Software Engineering",
-    icon: "spark" as const,
-    items:
-      "Data Structures and Algorithms, Object-Oriented Programming, Agile Development, Software Testing, AI Model Evaluation & Training",
-  },
-  {
-    id: "languages-spoken",
-    title: "Languages",
-    icon: "code" as const,
-    items:
-      "Fluent in English and Romanian",
+    items: "MySQL, Firebase Firestore, Linux, NoSQL",
   },
 ];
 
