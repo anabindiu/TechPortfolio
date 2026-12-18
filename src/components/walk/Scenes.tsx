@@ -1299,8 +1299,10 @@ function Laviart({ id }: SceneProps) {
   const charCenterX = { ovi: 330, lavinia: 850, maria: 1370 }; // Character center positions
 
   // Table positioning (centered between Lavinia and Maria)
-  const tableTopY = groundY - 30; // Table top is 30px above ground
-  const tableBottomY = groundY; // Legs go to ground level
+  // Table height is about 180px (half of character height 362px)
+  const tableHeight = 180;
+  const tableTopY = groundY - tableHeight; // Table top at y=600 (780-180)
+  const tableBottomY = groundY; // Table legs reach ground level at y=780
   const tableCenterX = (charCenterX.lavinia + charCenterX.maria) / 2;
   const tableWidth = 240;
   const tableLeftX = tableCenterX - tableWidth / 2;
@@ -1318,7 +1320,7 @@ function Laviart({ id }: SceneProps) {
       paintingY: time < 3250 ? 200 : time < 3750 ? 200 - 100 * ((time - 3250) / 500) : 100,
       plantOpacity: time < 5500 ? 0 : 1,
       plantX: time < 5500 ? 1150 : time < 6000 ? 1150 - 100 * ((time - 5500) / 500) : 1050,
-      plantY: time < 5500 ? 230 : time < 6000 ? 230 + 110 * ((time - 5500) / 500) : 340, // Lands on table at y=~710
+      plantY: time < 5500 ? 230 : time < 6000 ? 230 + 100 * ((time - 5500) / 500) : 330, // Lands on table surface
       activeSpeaker: time < 2000 ? "lavinia" : time < 4300 ? "ovi" : time < 6500 ? "maria" : "lavinia",
     };
   };
@@ -1415,8 +1417,8 @@ function Laviart({ id }: SceneProps) {
       {/* LAYER 2: Baseboard - cream colored line at floor */}
       <rect x={L} y={FLOOR - 12} width={W} height="12" fill="#f5e6d1" />
 
-      {/* LAYER 3: Floor */}
-      <rect x={L} y={FLOOR} width={W} height="120" fill="#c79d7b" />
+      {/* LAYER 3: Floor - thin strip extending beyond viewport */}
+      <rect x={L} y={FLOOR} width={W} height="200" fill="#c79d7b" />
 
       {/* LAYER 4: Carpet - wide ellipse on the floor */}
       <ellipse cx="800" cy={FLOOR + 55} rx="680" ry="85" fill="#d9c4b8" />
@@ -1543,8 +1545,6 @@ function Laviart({ id }: SceneProps) {
           <circle cx="800" cy="450" r="30" fill="#e4a8c0" opacity="0.3" />
         </g>
       )}
-
-      <Floor id={id} top="#c79d7b" bottom="#b8956a" />
     </g>
   );
 }
