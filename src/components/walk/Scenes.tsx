@@ -1239,9 +1239,9 @@ function MarsWorx({ id }: SceneProps) {
       <rect x="1320" y="618" width="14" height="162" fill="#c7ab86" />
       <rect x="1610" y="618" width="14" height="162" fill="#c7ab86" />
       <path d="M1380 600 L1386 530 L1470 530 L1464 600 Z" fill="#3a3f4b" />
-      <Person x={1530} y={FLOOR} s={0.9} shirt="#6b7280" hair="#7a7a84" seated />
-      <Person x={1380} y={FLOOR} s={0.88} shirt="#d36b4c" hair="#8b6f47" long seated />
-      <Person x={820} y={FLOOR} s={0.95} shirt="#8a9cb5" hair="#8a8a92" />
+      <Person x={1530} y={FLOOR} s={0.9} shirt="#6b7280" hair="#7a7a84" seated back />
+      <Person x={1380} y={FLOOR} s={0.88} shirt="#d36b4c" hair="#8b6f47" long seated back />
+      <Person x={820} y={FLOOR} s={0.95} shirt="#8a9cb5" hair="#8a8a92" seated back />
       <Floor id={id} top="#b9b2a8" bottom="#9a9389" />
       <rect x={L} y={FLOOR - 20} width={W} height="120" fill="#8a8a96" opacity="0.15" />
     </g>
