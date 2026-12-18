@@ -159,7 +159,7 @@ export function PersonaSwitcher() {
             <div
               role="group"
               aria-label="Meet Ana mode"
-              className="inline-flex rounded-full bg-white p-1 shadow-sm ring-1 ring-black/5"
+              className="inline-flex rounded-full bg-white p-1.5 shadow-md ring-2 ring-black/10"
             >
               <ModeButton
                 active={mode === "explore"}
@@ -245,8 +245,8 @@ function ModeButton({
       data-mode-toggle="true"
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition ${
-        active ? "text-white shadow-sm" : "text-[#4e4658] hover:text-ink"
+      className={`min-h-12 rounded-full px-6 py-2.5 text-base font-semibold transition ${
+        active ? "text-white shadow-md" : "text-[#4e4658] hover:text-ink"
       }`}
       style={active ? { backgroundColor: accent } : undefined}
     >

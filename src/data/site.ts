@@ -381,7 +381,7 @@ export const missions: Mission[] = [
     prompt:
       "It's Friday afternoon, and a new feature keeps failing before release. Who should investigate and test it?",
     highlight:
-      "Correct answer! ✨ +100 XP\nYou picked the right Ana! During my time at MARSworx, I wrote automated tests using Selenium, C# and bUnit to help catch issues before release.",
+      "Correct answer! ✨\nYou picked the right Ana! During my time at MARSworx, I wrote automated tests using Selenium, C# and bUnit to help catch issues before release.",
     hints: {
       engineer: "I could build it, but this needs the testing detective.",
       trainer: "I can evaluate models later. This one needs the QA engineer.",
@@ -395,7 +395,7 @@ export const missions: Mission[] = [
     prompt:
       "You have an idea for a travel app, but someone needs to bring it to life.",
     highlight:
-      "Correct answer! ✨ +100 XP\nYou picked the right Ana! I co-founded WanderQuest, a gamified travel application, where I helped lead development using Flutter and Firebase. I've also built full-stack solutions with C#, .NET, and Blazor at MARSworx.",
+      "Correct answer! ✨\nYou picked the right Ana! I co-founded WanderQuest, a gamified travel application, where I helped lead development using Flutter and Firebase. I've also built full-stack solutions with C#, .NET, and Blazor at MARSworx.",
     hints: {
       tester: "I can test it, but this needs the builder.",
       trainer: "The workshop can wait. This needs the engineer.",
@@ -409,7 +409,7 @@ export const missions: Mission[] = [
     prompt:
       "An AI model is confidently giving incorrect answers. Someone needs to evaluate its reasoning and provide feedback.",
     highlight:
-      "Correct answer! ✨ +100 XP\nYou picked the right Ana! Through DataAnnotation, I evaluated and improved large language model (LLM) responses, assessed their accuracy and reasoning, debugged AI-generated code and provided structured feedback to improve model performance.",
+      "Correct answer! ✨\nYou picked the right Ana! Through DataAnnotation, I evaluated and improved large language model (LLM) responses, assessed their accuracy and reasoning, debugged AI-generated code and provided structured feedback to improve model performance.",
     hints: {
       engineer: "I can build it. This needs the AI trainer.",
       tester: "I can test it. This needs the AI evaluator.",
@@ -423,7 +423,7 @@ export const missions: Mission[] = [
     prompt:
       "You've discovered a video game from the 1980s and want to understand how it was programmed.",
     highlight:
-      "Correct answer! ✨ +100 XP\nYou picked the right Ana! As a Research Assistant at the University of Calgary, I worked alongside a professor to reverse-engineer Atari 2600 games, exploring how early video games were programmed and how their underlying systems worked.",
+      "Correct answer! ✨\nYou picked the right Ana! As a Research Assistant at the University of Calgary, I worked alongside a professor to reverse-engineer Atari 2600 games, exploring how early video games were programmed and how their underlying systems worked.",
     hints: {
       engineer: "I can code it. This needs the researcher.",
       tester: "I can test it. This needs the researcher.",
@@ -437,7 +437,7 @@ export const missions: Mission[] = [
     prompt:
       "With AI becoming part of everyday life, you're looking for someone eager to explore how to make these systems more secure.",
     highlight:
-      "Correct answer! ✨ +100 XP\nYou picked the right Ana! I'm particularly interested in cybersecurity and how we can protect increasingly intelligent systems, especially as artificial intelligence becomes more integrated into our everyday lives. I'm also looking to deepen my understanding of DevOps, cloud architecture and AI engineering.",
+      "Correct answer! ✨\nYou picked the right Ana! I'm particularly interested in cybersecurity and how we can protect increasingly intelligent systems, especially as artificial intelligence becomes more integrated into our everyday lives. I'm also looking to deepen my understanding of DevOps, cloud architecture and AI engineering.",
     hints: {
       engineer: "I ship the app. This future work needs the emerging specialist.",
       tester: "I catch bugs today. This growth needs future-Ana.",
