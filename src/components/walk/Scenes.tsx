@@ -1340,32 +1340,34 @@ function Laviart({ id }: SceneProps) {
       {/* Painting on wall */}
       <image href="/family/Painting.png" x="80" y="120" width="220" height="200" />
 
-      {/* Ovi - boy pointing - animated */}
-      <image className="wk-ovi-pose" href="/family/Ovi00.png" x="300" y="350" width="180" height="280" />
-      <image className="wk-ovi-pose" href="/family/Ovi01.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-0.67s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi02.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-1.33s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi10.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-2s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi11.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-2.67s" }} />
-      <image className="wk-ovi-pose" href="/family/Ovi12.png" x="300" y="350" width="180" height="280" style={{ animationDelay: "-3.33s" }} />
+      {/* Ovi - boy with painting on left - animated */}
+      <image className="wk-ovi-pose" href="/family/Ovi00.png" x="300" y="380" width="160" height="260" />
+      <image className="wk-ovi-pose" href="/family/Ovi01.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-0.67s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi02.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-1.33s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi10.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-2s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi11.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-2.67s" }} />
+      <image className="wk-ovi-pose" href="/family/Ovi12.png" x="300" y="380" width="160" height="260" style={{ animationDelay: "-3.33s" }} />
 
-      {/* Maria - sister - animated */}
-      <image className="wk-maria-pose" href="/family/Maria00.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-0.33s" }} />
-      <image className="wk-maria-pose" href="/family/Maria01.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-1s" }} />
-      <image className="wk-maria-pose" href="/family/Maria02.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-1.67s" }} />
-      <image className="wk-maria-pose" href="/family/Maria10.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-2.33s" }} />
-      <image className="wk-maria-pose" href="/family/Maria11.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-3s" }} />
-      <image className="wk-maria-pose" href="/family/Maria12.png" x="750" y="340" width="180" height="300" style={{ animationDelay: "-3.67s" }} />
+      {/* Ana - center with color swatches - animated */}
+      <image className="wk-maria-pose" href="/family/Maria00.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-0.33s" }} />
+      <image className="wk-maria-pose" href="/family/Maria01.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-1s" }} />
+      <image className="wk-maria-pose" href="/family/Maria02.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-1.67s" }} />
+      <image className="wk-maria-pose" href="/family/Maria10.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-2.33s" }} />
+      <image className="wk-maria-pose" href="/family/Maria11.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-3s" }} />
+      <image className="wk-maria-pose" href="/family/Maria12.png" x="800" y="360" width="160" height="280" style={{ animationDelay: "-3.67s" }} />
 
-      {/* Lavinia - mother - animated */}
-      <image className="wk-lavinia-pose" href="/family/Lavinia00.png" x="1180" y="340" width="180" height="300" />
-      <image className="wk-lavinia-pose" href="/family/Lavinia01.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-0.67s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia02.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-1.33s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia10.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-2s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia11.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-2.67s" }} />
-      <image className="wk-lavinia-pose" href="/family/Lavinia12.png" x="1180" y="340" width="180" height="300" style={{ animationDelay: "-3.33s" }} />
+      {/* Lavinia - right with plant - animated */}
+      <image className="wk-lavinia-pose" href="/family/Lavinia00.png" x="1240" y="360" width="160" height="280" />
+      <image className="wk-lavinia-pose" href="/family/Lavinia01.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-0.67s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia02.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-1.33s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia10.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-2s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia11.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-2.67s" }} />
+      <image className="wk-lavinia-pose" href="/family/Lavinia12.png" x="1240" y="360" width="160" height="280" style={{ animationDelay: "-3.33s" }} />
 
-      {/* Plant */}
-      <image href="/family/Plant.png" x="1340" y="380" width="100" height="140" />
+      {/* Design table in center */}
+      <rect x="950" y="560" width="140" height="50" fill="#8b7a5a" rx="2" />
+      <rect x="985" y="610" width="12" height="70" fill="#6b5a3a" />
+      <rect x="1070" y="610" width="12" height="70" fill="#6b5a3a" />
       
       {/* Design materials/workspace in background */}
       <rect x="1450" y="150" width="220" height="300" fill="#f5e6d3" stroke="#d4a574" strokeWidth="3" rx="4" />
