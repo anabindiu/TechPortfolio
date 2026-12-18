@@ -12,12 +12,12 @@ export function Hobbies() {
   return (
     <div className="bg-[#FDF6F8] px-6 pb-20 pt-6 sm:px-8">
       <div className="mx-auto max-w-6xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a85d7c]">Off the clock</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a85d7c]">Beyond technology</p>
         <h1 className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-[1.15] text-[#9a4d6c] sm:text-5xl">
-          The things I love when I close the editor.
+          A little more about me.
         </h1>
         <p className="mt-5 max-w-3xl text-base leading-7 text-[#4a3f55] sm:text-lg">
-          Photography, painting, music with my sister, and time outside.
+          As much as I love technology, there's a whole other side of me that loves art, music, travelling and spending time in nature. I've always had too many interests to settle on just one, and honestly, I quite like it that way.
         </p>
 
         <Gallery
@@ -36,6 +36,9 @@ export function Hobbies() {
         />
         <Music />
         <Outdoors />
+        <footer className="mt-20 border-t border-[#e8d5df] pt-8 text-center text-sm text-[#8a7a8a]">
+          Designed and developed by Ana, with a little imagination. ♡
+        </footer>
       </div>
     </div>
   );
@@ -131,7 +134,7 @@ function Music() {
   return (
     <section className="mt-16" aria-labelledby="music-heading">
       <article className="rounded-[28px] border border-[#f3d7e4] bg-white px-6 py-8 shadow-card sm:px-10 sm:py-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#a85d7c]">With Maria</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#a85d7c]">{music.eyebrow}</p>
         <h2 id="music-heading" className="mt-3 font-serif text-3xl font-medium text-ink sm:text-4xl">
           {music.title}
         </h2>

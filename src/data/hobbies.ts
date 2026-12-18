@@ -19,10 +19,10 @@ export type HobbyGallery = {
  */
 export const photography: HobbyGallery = {
   id: "photography",
-  eyebrow: "Looking slowly",
+  eyebrow: "Through my lens",
   title: "Photography",
   intro:
-    "I shoot light and moments — the kind that feel slow and deliberate. Architecture, nature, the ordinary that becomes worth keeping when you frame it right. It's how I look.",
+    "I've always loved documenting my life. There's something so special about being able to look back at a photograph and remember exactly how you felt in that moment. I'm particularly drawn to architecture, nature, humans and the little details we often overlook in our everyday lives.",
   photos: [
     { file: "photography/photo-1.webp", label: "Morning light", alt: "A photograph by Ana Bindiu" },
     { file: "photography/photo-2.jpg", label: "A quiet street", alt: "A photograph by Ana Bindiu" },
@@ -31,31 +31,31 @@ export const photography: HobbyGallery = {
 
 export const painting: HobbyGallery = {
   id: "painting",
-  eyebrow: "Color on a surface",
+  eyebrow: "My creative side",
   title: "Painting",
   intro:
-    "I paint to think. Colors, studies, work that sits half-finished and waits. These are the pieces I want near me.",
+    "I've always been a very creative person, and painting is one of the ways I get to express that side of myself. I especially love painting somewhere surrounded by nature, preferably in a little cabin in the mountains with music playing in the background.",
   photos: [
     { file: "painting/painting-1.webp", label: "A study in color", alt: "A painting by Ana Bindiu" },
   ],
 };
 
 export const music = {
+  eyebrow: "Something we share",
   title: "Music with My Sister",
-  intro:
-    "Some of my favorite hours are spent making music with my sister, Maria. In 2025 we released “subside” as Maria Bindiu & Ana Bindiu.",
+  intro: "One of the things I'm most grateful for is sharing my love for music with my sister, Maria. In 2025, we released a song together called subside. It's a little piece of us that I'm very happy to share with you.",
   track: "subside",
   artists: "Maria Bindiu & Ana Bindiu",
   year: "2025",
   url: "https://open.spotify.com/track/2Qshm80abnq2kHtPkSgf2z",
-  cta: 'Listen to "subside" on Spotify',
+  cta: "Listen to \"subside\" on Spotify",
 };
 
 export const outdoors = {
-  eyebrow: "Away from the screen",
+  eyebrow: "My happy place",
   title: "Outdoors & Nature",
   intro:
-    "I need to be outside. Hiking the mountains, trails that make me leave the laptop behind. That's how I come back clearer — pushing up a ridge, surrounded by wild, good air.",
+    "Living in Alberta has definitely made me appreciate how beautiful the world around us is. I love hiking, discovering new places and spending weekends in the mountains. There's something about being surrounded by nature that puts everything into perspective for me.",
   photos: [
     { file: "outdoors/outdoors-1.webp", label: "A trail", alt: "A photo from time outdoors" },
     { file: "outdoors/outdoors-2.webp", label: "Camp", alt: "A photo from time outdoors" },
