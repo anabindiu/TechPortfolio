@@ -36,15 +36,15 @@ If you would rather use a PNG or a different filename, update the path in `src/d
 
 When a portrait file is missing or fails to load, the frame falls back to a built-in illustration instead of a broken image.
 
-The Meet Ana switcher uses four illustrated character portraits in `public/images/personas/`. Those files are part of the story section (software engineer, QA, AI trainer, and a “leveling up” card). Replacing the hero or About photos does not change them.
+The Meet Ana switcher uses five illustrated character portraits in `public/images/personas/`. Those files are part of the story section (software engineer, QA, AI trainer, researcher, and a “leveling up” card). Replacing the hero or About photos does not change them.
 
 ## Meet Ana
 
 Just under the hero, a toggle switches two modes.
 
-**Explore** is the story switcher. Visitors move through four personas with the arrow buttons, the role pills, or the left and right arrow keys while that section is focused. Each persona has its own short story, tags, and a link down to Projects, Experience, or Contact.
+**Explore** is the story switcher. Visitors move through five personas with the arrow buttons, the role pills, or the left and right arrow keys while that section is focused. Each persona has its own short story, tags, and a link down to Projects, Articles, Experience, or Contact.
 
-**Play** is a four-round quest. Dress Ana in the outfit that fits the mission and press **Send Ana In!** (or Enter). A correct outfit earns 25 XP and unlocks that badge. A wrong outfit gets a hint and keeps the score. After all four rounds, the section shows a 100 XP celebration with Play again and a link to Contact.
+**Play** is a five-round quest. Dress Ana in the outfit that fits the mission and press **Send Ana In!** (or Enter). A correct outfit earns 20 XP and unlocks that badge. A wrong outfit gets a hint and keeps the score. After all five rounds, the section shows a 100 XP celebration with Play again and a link to Contact.
 
 The stories live in `personas`, and the missions live in `missions`, both in `src/data/site.ts`.
 
