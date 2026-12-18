@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { missions, personas, type Mission, type Persona } from "../data/site";
+import { missions, personas, XP_PER_ROUND, type Mission, type Persona } from "../data/site";
 import { Reveal } from "./Reveal";
 
 type Mode = "explore" | "play";
@@ -86,7 +86,7 @@ export function PersonaSwitcher() {
     if (mode !== "play" || victory || solved || !mission || !persona) return;
     if (persona.id === mission.personaId) {
       setSolved(true);
-      setScore((current) => current + 25);
+      setScore((current) => current + XP_PER_ROUND);
       setUnlocked((current) =>
         current.includes(persona.id) ? current : [...current, persona.id],
       );
@@ -180,12 +180,12 @@ export function PersonaSwitcher() {
 
           <div className="mb-5 mt-4 h-[3px] w-12 rounded-full" style={{ backgroundColor: persona.accentDeep }} aria-hidden="true" />
           <h2 className="max-w-xl font-serif text-4xl font-medium leading-[1.12] text-ink sm:text-5xl">
-            {mode === "explore" ? "Same person, four ways of working." : "Send Ana in."}
+            {mode === "explore" ? "Same person, five ways of working." : "Send Ana in."}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#3f3848] sm:text-lg">
             {mode === "explore"
               ? "Slide through the hats I wear, and the one I'm still growing into."
-              : "Dress Ana for the mission, then send her in. Four rounds, four hats."}
+              : "Dress Ana for the mission, then send her in. Five rounds, five hats."}
           </p>
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
@@ -350,11 +350,11 @@ function PlayPanel({
     <div id="persona-panel" className="rounded-[28px] border border-white/80 bg-white px-6 py-7 shadow-card sm:px-8 sm:py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold tracking-wide text-rose-deep">
-          {victory ? "Quest complete" : `Round ${round + 1} / 4`}
+          {victory ? "Quest complete" : `Round ${round + 1} / ${missions.length}`}
         </p>
         <p className="text-sm font-semibold text-ink" aria-live="polite">
           {score} XP
-          {celebrating ? <span className="ml-2 text-rose-deep">+25 XP</span> : null}
+          {celebrating ? <span className="ml-2 text-rose-deep">+{XP_PER_ROUND} XP</span> : null}
         </p>
       </div>
       <ul className="mt-4 flex flex-wrap gap-2" aria-label="Collected persona badges">
@@ -380,10 +380,10 @@ function PlayPanel({
       {victory ? (
         <div className="mt-6">
           <h3 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-[2.15rem]">
-            All 4 Hats Mastered! · 100 XP
+            All {missions.length} Hats Mastered! · {missions.length * XP_PER_ROUND} XP
           </h3>
           <p className="mt-4 text-[1.02rem] leading-7 text-[#3f3848]">
-            Every outfit found its mission. The builder, the detective, the teacher, and the one still leveling up.
+            Every outfit found its mission. The builder, the detective, the teacher, the researcher, and the one still leveling up.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button

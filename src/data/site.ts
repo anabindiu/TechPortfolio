@@ -276,7 +276,7 @@ export const personas: Persona[] = [
   {
     id: "engineer",
     shortLabel: "Engineer",
-    badge: "01 / 04 · Software Engineer",
+    badge: "01 / 05 · Software Engineer",
     title: "Software Engineer",
     paragraphs: [
       "I like building software that feels clear in the hands and sensible to change later. Clean interfaces, readable code, and the quiet systems underneath.",
@@ -293,7 +293,7 @@ export const personas: Persona[] = [
   {
     id: "tester",
     shortLabel: "QA",
-    badge: "02 / 04 · QA & Test Engineer",
+    badge: "02 / 05 · QA & Test Engineer",
     title: "QA & Test Engineer",
     paragraphs: [
       "I like catching the odd path before anyone using the product has to. A good test is how careful work stays careful.",
@@ -310,7 +310,7 @@ export const personas: Persona[] = [
   {
     id: "trainer",
     shortLabel: "AI Lead",
-    badge: "03 / 04 · AI Trainer & Community Lead",
+    badge: "03 / 05 · AI Trainer & Community Lead",
     title: "AI Trainer & Community Lead",
     paragraphs: [
       "I like reading what a model wrote and asking whether the reasoning actually holds. Teaching feels like the same instinct, just out loud.",
@@ -325,9 +325,26 @@ export const personas: Persona[] = [
     accentSoft: "#f8e8f0",
   },
   {
+    id: "researcher",
+    shortLabel: "Researcher",
+    badge: "04 / 05 · Researcher",
+    title: "Researcher",
+    paragraphs: [
+      "I like taking something apart until the mechanism is clear, then writing down what I found so someone else can see it too.",
+      "As a summer Research Assistant at the University of Calgary I reverse-engineered Atari 2600 games with a professor. In the Knee MRI Abnormality Detection hackathon I explored medical imaging machine learning, including data augmentation and label review. On Substack I write about how AI meets human creativity, ethics, and everyday life.",
+    ],
+    tags: ["Atari 2600", "Research Assistant", "Knee MRI", "Medical imaging ML", "Substack"],
+    cta: { label: "Read the writing", href: "/articles" },
+    image: "/images/personas/persona-researcher.jpg",
+    alt: "Illustrated Ana as a researcher, in a cream cardigan, holding glasses and a notebook of sketches",
+    band: "#f4eaf3",
+    accentDeep: "#6b3d6e",
+    accentSoft: "#f7e8f3",
+  },
+  {
     id: "leveling",
     shortLabel: "Next Level",
-    badge: "04 / 04 · Currently Leveling Up",
+    badge: "05 / 05 · Currently Leveling Up",
     title: "Next Level",
     paragraphs: [
       "This card is the quest log. I'm not finished with these paths. I'm excited to grow into them.",
@@ -353,7 +370,10 @@ export type Mission = {
   hints: Record<string, string>;
 };
 
-/** Four rounds, in play order. The correct outfit is `personaId`. */
+/** XP awarded for each correct outfit. Five rounds land on 100 XP. */
+export const XP_PER_ROUND = 20;
+
+/** Five rounds, in play order. The correct outfit is `personaId`. */
 export const missions: Mission[] = [
   {
     id: "qa-friday",
@@ -365,6 +385,7 @@ export const missions: Mission[] = [
     hints: {
       engineer: "I could stare at it over coffee, or try my QA detective coat!",
       trainer: "I can sharpen a model later. This Friday flake wants the magnifying glass.",
+      researcher: "The Atari cartridge can wait. This Friday flake wants the magnifying glass.",
       leveling: "Love a bonus quest, but this flaky checkout wants the detective coat first.",
     },
   },
@@ -378,6 +399,7 @@ export const missions: Mission[] = [
     hints: {
       tester: "I can test it once it exists. This one wants the laptop-and-coffee builder.",
       trainer: "The workshop can wait. Send the full-stack sweater.",
+      researcher: "I'd read the notebook. This one wants the laptop-and-coffee builder.",
       leveling: "Future-me loves a pipeline. Today this wants the engineer with the laptop.",
     },
   },
@@ -391,7 +413,22 @@ export const missions: Mission[] = [
     hints: {
       engineer: "I can build the app. The model and the workshop want the rose blazer.",
       tester: "I'd file the bug. Teaching the model wants the AI lead.",
+      researcher: "The MRI labels can wait. The model and the workshop want the rose blazer.",
       leveling: "End-to-end AI is the bonus path. This round wants the workshop lead.",
+    },
+  },
+  {
+    id: "atari-lab",
+    personaId: "researcher",
+    prompt:
+      "A classic Atari 2600 cartridge needs reverse-engineering, and a set of knee MRI labels needs a careful review — who do you send in?",
+    highlight:
+      "As a summer Research Assistant at the University of Calgary, Ana reverse-engineered Atari 2600 games with a professor. In the Knee MRI Abnormality Detection hackathon she worked on data augmentation and label review, and she writes about AI, ethics, and being human on Substack.",
+    hints: {
+      engineer: "I can ship the feature. This cartridge and these labels want the researcher with the notebook.",
+      tester: "I'd test the build. Reading the game and the scans wants the research notes.",
+      trainer: "I can workshop the model later. This round wants the Atari researcher.",
+      leveling: "Future quests can wait. Send the lavender notebook.",
     },
   },
   {
@@ -405,6 +442,7 @@ export const missions: Mission[] = [
       engineer: "I ship the app. The bonus quest wants the jacket with the lock and the cloud.",
       tester: "I hunt flakes. This bonus quest wants the futuristic coat.",
       trainer: "I lead the workshop. The bonus quest is the leveling-up jacket.",
+      researcher: "I reverse-engineer the cartridge. The bonus quest wants the leveling-up jacket.",
     },
   },
 ];
