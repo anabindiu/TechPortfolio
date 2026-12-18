@@ -191,24 +191,22 @@ export const experience: ExperienceItem[] = [
   {
     id: "samaritan",
     organization: "Samaritan's Purse Canada",
-    role: "Volunteer · Calgary, AB",
+    role: "Volunteer",
     dates: "Nov 2025 – Dec 2025",
     points: [
-      "Organized, sorted, and prepared donated items for international relief distribution.",
-      "Collaborated with volunteers to pack supplies efficiently in a high-volume environment.",
-      "Performed logistics and quality checks to ensure donated items met shipping standards.",
+      "Sorted and packed donated supplies for international relief efforts.",
+      "Conducted quality checks to ensure items met shipping standards.",
     ],
   },
   {
     id: "wavemakers",
     organization: "Wavemakers",
-    role: "Cohort 17 Student · Certificate of Completion",
+    role: "Cohort 17 Participant",
     dates: "Feb 2023 – Mar 2023",
     link: "https://credentials.wavemakers.network/verifier?id=233f9d64-eccc-41ea-8f3a-f46d4c2a3b9c&dbl=to",
     points: [
-      "Completed immersive training focused on social and environmental initiatives, project management, teamwork, and problem-solving.",
-      "Led a project exploring sustainable and affordable approaches to improving urban infrastructure in Canada.",
-      "Helped organize a community contest that encouraged participants to develop innovative infrastructure design ideas.",
+      "Led a project exploring sustainable and affordable urban infrastructure solutions in Canada.",
+      "Co-organized a community contest encouraging innovative infrastructure designs.",
     ],
   },
 ];
