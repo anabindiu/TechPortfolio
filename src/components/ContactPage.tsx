@@ -151,6 +151,94 @@ export function ContactPage() {
         </div>
       </section>
 
+      {/* Email Contact Form */}
+      <section className="bg-[#f6f7fb] px-6 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-2xl">
+          <Reveal className="mb-12">
+            <h2 className="font-serif text-3xl font-medium text-[#1b2836] sm:text-4xl">
+              Send me a Message
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#3f3848]">
+              Have a project or opportunity in mind? Fill out the form below and I'll get back to you as soon as possible.
+            </p>
+          </Reveal>
+
+          <Reveal>
+            <form
+              action={`https://formsubmit.co/${profile.email}`}
+              method="POST"
+              className="space-y-5 rounded-xl border border-[#e5e1e6] bg-white p-8"
+            >
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_next" value={`${window.location.origin}/contact?success=true`} />
+
+              <div>
+                <label htmlFor="name" className="block text-sm font-semibold text-[#1b2836]">
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="John Doe"
+                  className="mt-2 w-full rounded-lg border border-[#d9ccfb] bg-white px-4 py-3 text-[#1b2836] placeholder-[#999] focus:border-[#5336c7] focus:outline-none focus:ring-2 focus:ring-[#5336c7] focus:ring-opacity-20"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="email" className="block text-sm font-semibold text-[#1b2836]">
+                  Your Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="you@example.com"
+                  className="mt-2 w-full rounded-lg border border-[#d9ccfb] bg-white px-4 py-3 text-[#1b2836] placeholder-[#999] focus:border-[#5336c7] focus:outline-none focus:ring-2 focus:ring-[#5336c7] focus:ring-opacity-20"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="subject" className="block text-sm font-semibold text-[#1b2836]">
+                  Subject
+                </label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  required
+                  placeholder="Project opportunity, question, etc."
+                  className="mt-2 w-full rounded-lg border border-[#d9ccfb] bg-white px-4 py-3 text-[#1b2836] placeholder-[#999] focus:border-[#5336c7] focus:outline-none focus:ring-2 focus:ring-[#5336c7] focus:ring-opacity-20"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-semibold text-[#1b2836]">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={6}
+                  placeholder="Tell me about your project, opportunity, or question..."
+                  className="mt-2 w-full rounded-lg border border-[#d9ccfb] bg-white px-4 py-3 text-[#1b2836] placeholder-[#999] focus:border-[#5336c7] focus:outline-none focus:ring-2 focus:ring-[#5336c7] focus:ring-opacity-20"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full rounded-lg bg-[#5336c7] px-6 py-3 font-semibold text-white transition hover:bg-[#432aa0]"
+              >
+                Send Message
+              </button>
+            </form>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Additional Info */}
       <section className="px-6 py-16 sm:px-8 sm:py-20">
         <Reveal className="mx-auto max-w-3xl text-center">
