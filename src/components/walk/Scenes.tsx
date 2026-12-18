@@ -1324,7 +1324,7 @@ function Laviart({ id }: SceneProps) {
   const plantHeight = 130;
   // Calculate plant position centered on table, sitting on top surface
   const plantFinalX = tableLeftX + (tableWidth - plantWidth) / 2;
-  const plantFinalY = tableTopY - plantHeight;
+  const plantFinalY = tableTopY - plantHeight + 11; // 11px lower to sit flush on tabletop
 
   // Timeline events
   const getAnimationState = (time: number) => {
