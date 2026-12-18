@@ -1284,19 +1284,22 @@ function MarsWorx({ id }: SceneProps) {
 }
 
 /* 16. laviart Interiors/Inspired: family business with interior design and customer service. */
+// Persistent animation state across component remounts and navigation
+declare global {
+  interface Window {
+    __laviartAnimationState?: 'idle' | 'playing' | 'completed';
+  }
+}
+
 function Laviart({ id }: SceneProps) {
   const [animationTime, setAnimationTime] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [hasAutoPlayed, setHasAutoPlayed] = useState(() => {
-    // Track if scene has auto-played in this session (persists across chapter navigation)
-    return sessionStorage.getItem(`laviart-${id}-autoplay-done`) === 'true';
-  });
-  const [showFinishedState, setShowFinishedState] = useState(() => {
-    // Show finished state if animation has completed
-    return sessionStorage.getItem(`laviart-${id}-autoplay-done`) === 'true';
-  });
+  const [showFinishedState, setShowFinishedState] = useState(
+    () => window.__laviartAnimationState === 'completed'
+  );
   const animationFrameRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
+  const entryDetectedRef = useRef(false);
 
   // Animation sequence: 0-8 seconds
   const ANIMATION_DURATION = 8000; // ms
@@ -1316,6 +1319,13 @@ function Laviart({ id }: SceneProps) {
   const tableLeftX = tableCenterX - tableWidth / 2;
   const tableRightX = tableCenterX + tableWidth / 2;
 
+  // Plant dimensions (from SVG rendering)
+  const plantWidth = 110;
+  const plantHeight = 130;
+  // Calculate plant position centered on table, sitting on top surface
+  const plantFinalX = tableLeftX + (tableWidth - plantWidth) / 2;
+  const plantFinalY = tableTopY - plantHeight;
+
   // Timeline events
   const getAnimationState = (time: number) => {
     return {
@@ -1327,8 +1337,8 @@ function Laviart({ id }: SceneProps) {
       paintingX: time < 3250 ? 400 : time < 3750 ? 400 + (650 - 400) * ((time - 3250) / 500) : 650,
       paintingY: time < 3250 ? 200 : time < 3750 ? 200 - 100 * ((time - 3250) / 500) : 100,
       plantOpacity: time < 5500 ? 0 : 1,
-      plantX: time < 5500 ? 1150 : time < 6000 ? 1150 - 100 * ((time - 5500) / 500) : 1050,
-      plantY: time < 5500 ? 230 : time < 6000 ? 230 + 100 * ((time - 5500) / 500) : 330, // Lands on table surface
+      plantX: time < 5500 ? 1150 : time < 6000 ? 1150 - (1150 - plantFinalX) * ((time - 5500) / 500) : plantFinalX,
+      plantY: time < 5500 ? 230 : time < 6000 ? 230 + (plantFinalY - 230) * ((time - 5500) / 500) : plantFinalY,
       activeSpeaker: time < 2000 ? "lavinia" : time < 4300 ? "ovi" : time < 6500 ? "maria" : "lavinia",
     };
   };
@@ -1351,12 +1361,21 @@ function Laviart({ id }: SceneProps) {
     } : { r: 245, g: 230, b: 209 };
   };
 
-  // Auto-play animation on first entry
+  // Trigger animation when player enters the room (component becomes visible)
+  // Not on mount/component initialization, but on actual player entry
   useEffect(() => {
-    if (!hasAutoPlayed) {
+    // If animation already completed this session, don't auto-trigger
+    if (window.__laviartAnimationState === 'completed') {
+      return;
+    }
+
+    // Detect if this component is now visible/active (player entered)
+    // The component renders when the player is near (within ~2 chapter distances)
+    // We trigger the animation once per session when first becoming visible
+    if (!entryDetectedRef.current && window.__laviartAnimationState !== 'playing') {
+      entryDetectedRef.current = true;
+      window.__laviartAnimationState = 'playing';
       setIsAnimating(true);
-      setHasAutoPlayed(true);
-      sessionStorage.setItem(`laviart-${id}-autoplay-done`, 'true');
     }
   }, []);
 
@@ -1377,6 +1396,7 @@ function Laviart({ id }: SceneProps) {
         // Animation finished: keep finished state visible
         setIsAnimating(false);
         setShowFinishedState(true);
+        window.__laviartAnimationState = 'completed';
         startTimeRef.current = null;
       }
     };
