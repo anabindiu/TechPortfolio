@@ -1239,9 +1239,6 @@ function MarsWorx({ id }: SceneProps) {
       {/* Table legs extending to ground */}
       <rect x="880" y={FLOOR - 190} width="15" height="190" fill="#6b4927" />
       <rect x="1310" y={FLOOR - 190} width="15" height="190" fill="#6b4927" />
-      {/* COBS bread box on table */}
-      <rect x="1070" y={FLOOR - 245} width="90" height="65" fill="#f4d896" stroke="#d4a856" strokeWidth="2" rx="2" />
-      <text x="1115" y={FLOOR - 208} textAnchor="middle" fontSize="18" fontWeight="700" fill="#8b6239">COBS</text>
       {/* 7 chairs around table - positioned for sitting */}
       {/* Chair 1 - left side */}
       <rect x="820" y={FLOOR - 180} width="40" height="45" fill="#5a4a3a" rx="3" />
