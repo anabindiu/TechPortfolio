@@ -1235,35 +1235,35 @@ function MarsWorx({ id }: SceneProps) {
       ))}
       <text x="1200" y="510" textAnchor="middle" fontSize="28">⭐</text>
       {/* Large break table on ground */}
-      <rect x="850" y="560" width="500" height="25" fill="#8a6239" rx="4" />
+      <rect x="850" y={FLOOR - 25} width="500" height="25" fill="#8a6239" rx="4" />
       {/* Table legs */}
-      <rect x="880" y="585" width="15" height="135" fill="#6b4927" />
-      <rect x="1310" y="585" width="15" height="135" fill="#6b4927" />
+      <rect x="880" y={FLOOR} width="15" height="20" fill="#6b4927" />
+      <rect x="1310" y={FLOOR} width="15" height="20" fill="#6b4927" />
       {/* COBS bread box on table */}
-      <rect x="1070" y="490" width="90" height="65" fill="#f4d896" stroke="#d4a856" strokeWidth="2" rx="2" />
-      <text x="1115" y="528" textAnchor="middle" fontSize="18" fontWeight="700" fill="#8b6239">COBS</text>
+      <rect x="1070" y={FLOOR - 95} width="90" height="65" fill="#f4d896" stroke="#d4a856" strokeWidth="2" rx="2" />
+      <text x="1115" y={FLOOR - 58} textAnchor="middle" fontSize="18" fontWeight="700" fill="#8b6239">COBS</text>
       {/* 7 chairs around table - positioned for sitting */}
       {/* Chair 1 - left side */}
-      <rect x="820" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
-      <rect x="823" y="555" width="34" height="12" fill="#4a3a2a" />
+      <rect x="820" y={FLOOR - 65} width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="823" y={FLOOR - 20} width="34" height="20" fill="#4a3a2a" />
       {/* Chair 2 */}
-      <rect x="890" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
-      <rect x="893" y="555" width="34" height="12" fill="#4a3a2a" />
+      <rect x="890" y={FLOOR - 65} width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="893" y={FLOOR - 20} width="34" height="20" fill="#4a3a2a" />
       {/* Chair 3 */}
-      <rect x="960" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
-      <rect x="963" y="555" width="34" height="12" fill="#4a3a2a" />
+      <rect x="960" y={FLOOR - 65} width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="963" y={FLOOR - 20} width="34" height="20" fill="#4a3a2a" />
       {/* Chair 4 - center */}
-      <rect x="1030" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
-      <rect x="1033" y="555" width="34" height="12" fill="#4a3a2a" />
+      <rect x="1030" y={FLOOR - 65} width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="1033" y={FLOOR - 20} width="34" height="20" fill="#4a3a2a" />
       {/* Chair 5 */}
-      <rect x="1100" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
-      <rect x="1103" y="555" width="34" height="12" fill="#4a3a2a" />
+      <rect x="1100" y={FLOOR - 65} width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="1103" y={FLOOR - 20} width="34" height="20" fill="#4a3a2a" />
       {/* Chair 6 */}
-      <rect x="1170" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
-      <rect x="1173" y="555" width="34" height="12" fill="#4a3a2a" />
+      <rect x="1170" y={FLOOR - 65} width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="1173" y={FLOOR - 20} width="34" height="20" fill="#4a3a2a" />
       {/* Chair 7 - right side */}
-      <rect x="1240" y="510" width="40" height="45" fill="#5a4a3a" rx="3" />
-      <rect x="1243" y="555" width="34" height="12" fill="#4a3a2a" />
+      <rect x="1240" y={FLOOR - 65} width="40" height="45" fill="#5a4a3a" rx="3" />
+      <rect x="1243" y={FLOOR - 20} width="34" height="20" fill="#4a3a2a" />
       {/* 7 people sitting around table: 1 girl + 6 boys */}
       {/* Girl (Ana) with long hair - position 1 */}
       <Person x={840} y={FLOOR - 85} s={0.88} shirt="#d36b4c" hair="#8b6f47" long seated back />
